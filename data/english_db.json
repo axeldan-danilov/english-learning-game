@@ -1,0 +1,752 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "subject": "English",
+    "lastUpdated": "2026-12-18",
+    "totalClasses": 10,
+    "totalQuarters": 40,
+    "totalWords": 400
+  },
+  "classes": {
+    "2": {
+      "className": "2 класс",
+      "level": "Pre-A1",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Знакомство и приветствия",
+          "words": [
+            { "id": "2-1-1", "english": "Hello", "translation": "Привет", "phrase": "Hello, my name is...", "phraseTranslation": "Привет, меня зовут...", "category": "greeting", "difficulty": 1 },
+            { "id": "2-1-2", "english": "Hi", "translation": "Привет", "phrase": "Hi, how are you?", "phraseTranslation": "Привет, как дела?", "category": "greeting", "difficulty": 1 },
+            { "id": "2-1-3", "english": "Goodbye", "translation": "До свидания", "phrase": "Goodbye, see you tomorrow!", "phraseTranslation": "До свидания, увидимся завтра!", "category": "greeting", "difficulty": 1 },
+            { "id": "2-1-4", "english": "Bye", "translation": "Пока", "phrase": "Bye, see you later!", "phraseTranslation": "Пока, увидимся позже!", "category": "greeting", "difficulty": 1 },
+            { "id": "2-1-5", "english": "My name is", "translation": "Меня зовут", "phrase": "My name is Ivan.", "phraseTranslation": "Меня зовут Иван.", "category": "introduction", "difficulty": 1 },
+            { "id": "2-1-6", "english": "I am", "translation": "Я есть", "phrase": "I am 8 years old.", "phraseTranslation": "Мне 8 лет.", "category": "introduction", "difficulty": 1 },
+            { "id": "2-1-7", "english": "How are you", "translation": "Как дела", "phrase": "How are you today?", "phraseTranslation": "Как дела сегодня?", "category": "question", "difficulty": 2 },
+            { "id": "2-1-8", "english": "I am fine, thank you", "translation": "Я в порядке, спасибо", "phrase": "I am fine, thank you, and you?", "phraseTranslation": "Я в порядке, спасибо, а ты?", "category": "response", "difficulty": 2 },
+            { "id": "2-1-9", "english": "Good morning", "translation": "Доброе утро", "phrase": "Good morning, teacher!", "phraseTranslation": "Доброе утро, учитель!", "category": "greeting", "difficulty": 1 },
+            { "id": "2-1-10", "english": "Nice to meet you", "translation": "Приятно познакомиться", "phrase": "Nice to meet you too.", "phraseTranslation": "Мне тоже приятно познакомиться.", "category": "introduction", "difficulty": 2 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Моя семья и игрушки",
+          "words": [
+            { "id": "2-2-1", "english": "Mother", "translation": "Мама", "phrase": "This is my mum.", "phraseTranslation": "Это моя мама.", "category": "family", "difficulty": 1 },
+            { "id": "2-2-2", "english": "Mum", "translation": "Мама", "phrase": "I love my mum.", "phraseTranslation": "Я люблю свою маму.", "category": "family", "difficulty": 1 },
+            { "id": "2-2-3", "english": "Father", "translation": "Папа", "phrase": "My dad is tall.", "phraseTranslation": "Мой папа высокий.", "category": "family", "difficulty": 1 },
+            { "id": "2-2-4", "english": "Dad", "translation": "Папа", "phrase": "This is my dad.", "phraseTranslation": "Это мой папа.", "category": "family", "difficulty": 1 },
+            { "id": "2-2-5", "english": "Sister", "translation": "Сестра", "phrase": "I have a sister.", "phraseTranslation": "У меня есть сестра.", "category": "family", "difficulty": 1 },
+            { "id": "2-2-6", "english": "Brother", "translation": "Брат", "phrase": "He is my brother.", "phraseTranslation": "Он мой брат.", "category": "family", "difficulty": 1 },
+            { "id": "2-2-7", "english": "I have got", "translation": "У меня есть", "phrase": "I have got a cat.", "phraseTranslation": "У меня есть кошка.", "category": "possession", "difficulty": 2 },
+            { "id": "2-2-8", "english": "Toy", "translation": "Игрушка", "phrase": "It is my favourite toy.", "phraseTranslation": "Это моя любимая игрушка.", "category": "toys", "difficulty": 1 },
+            { "id": "2-2-9", "english": "Bear", "translation": "Медведь", "phrase": "The bear is brown.", "phraseTranslation": "Медведь коричневый.", "category": "toys", "difficulty": 1 },
+            { "id": "2-2-10", "english": "Doll", "translation": "Кукла", "phrase": "Let's play with a doll!", "phraseTranslation": "Давай играть с куклой!", "category": "toys", "difficulty": 1 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Животные и цвета",
+          "words": [
+            { "id": "2-3-1", "english": "Cat", "translation": "Кошка", "phrase": "The cat is small.", "phraseTranslation": "Кошка маленькая.", "category": "animals", "difficulty": 1 },
+            { "id": "2-3-2", "english": "Dog", "translation": "Собака", "phrase": "I like dogs.", "phraseTranslation": "Мне нравятся собаки.", "category": "animals", "difficulty": 1 },
+            { "id": "2-3-3", "english": "Fox", "translation": "Лиса", "phrase": "The fox is red.", "phraseTranslation": "Лиса красная.", "category": "animals", "difficulty": 1 },
+            { "id": "2-3-4", "english": "Hare", "translation": "Заяц", "phrase": "The hare is fast.", "phraseTranslation": "Заяц быстрый.", "category": "animals", "difficulty": 1 },
+            { "id": "2-3-5", "english": "Red", "translation": "Красный", "phrase": "It is a red ball.", "phraseTranslation": "Это красный мяч.", "category": "colors", "difficulty": 1 },
+            { "id": "2-3-6", "english": "Blue", "translation": "Синий", "phrase": "The sky is blue.", "phraseTranslation": "Небо синее.", "category": "colors", "difficulty": 1 },
+            { "id": "2-3-7", "english": "Green", "translation": "Зеленый", "phrase": "The tree is green.", "phraseTranslation": "Дерево зеленое.", "category": "colors", "difficulty": 1 },
+            { "id": "2-3-8", "english": "Yellow", "translation": "Желтый", "phrase": "The sun is yellow.", "phraseTranslation": "Солнце желтое.", "category": "colors", "difficulty": 1 },
+            { "id": "2-3-9", "english": "What colour is it", "translation": "Какого это цвета", "phrase": "What colour is your pen?", "phraseTranslation": "Какого цвета твоя ручка?", "category": "question", "difficulty": 2 },
+            { "id": "2-3-10", "english": "I like", "translation": "Мне нравится", "phrase": "I like dogs.", "phraseTranslation": "Мне нравятся собаки.", "category": "preference", "difficulty": 1 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Еда и счет",
+          "words": [
+            { "id": "2-4-1", "english": "Apple", "translation": "Яблоко", "phrase": "I like apples.", "phraseTranslation": "Мне нравятся яблоки.", "category": "food", "difficulty": 1 },
+            { "id": "2-4-2", "english": "Banana", "translation": "Банан", "phrase": "The banana is yellow.", "phraseTranslation": "Банан желтый.", "category": "food", "difficulty": 1 },
+            { "id": "2-4-3", "english": "Milk", "translation": "Молоко", "phrase": "I want some milk.", "phraseTranslation": "Я хочу немного молока.", "category": "food", "difficulty": 1 },
+            { "id": "2-4-4", "english": "Juice", "translation": "Сок", "phrase": "A packet of juice, please.", "phraseTranslation": "Пачку сока, пожалуйста.", "category": "food", "difficulty": 1 },
+            { "id": "2-4-5", "english": "One, two, three", "translation": "Один, два, три", "phrase": "I have two apples.", "phraseTranslation": "У меня два яблока.", "category": "numbers", "difficulty": 1 },
+            { "id": "2-4-6", "english": "How many", "translation": "Сколько", "phrase": "How many dogs can you see?", "phraseTranslation": "Сколько собак ты видишь?", "category": "question", "difficulty": 2 },
+            { "id": "2-4-7", "english": "I am hungry", "translation": "Я голоден", "phrase": "I am hungry, let's eat.", "phraseTranslation": "Я голоден, давай есть.", "category": "feeling", "difficulty": 2 },
+            { "id": "2-4-8", "english": "I want", "translation": "Я хочу", "phrase": "I want a banana, please.", "phraseTranslation": "Я хочу банан, пожалуйста.", "category": "desire", "difficulty": 1 },
+            { "id": "2-4-9", "english": "Please", "translation": "Пожалуйста", "phrase": "Here you are. Thank you!", "phraseTranslation": "Вот, пожалуйста. Спасибо!", "category": "politeness", "difficulty": 1 },
+            { "id": "2-4-10", "english": "Thank you", "translation": "Спасибо", "phrase": "Thank you very much!", "phraseTranslation": "Большое спасибо!", "category": "politeness", "difficulty": 1 }
+          ]
+        }
+      }
+    },
+    "3": {
+      "className": "3 класс",
+      "level": "A1",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Школа и класс",
+          "words": [
+            { "id": "3-1-1", "english": "School", "translation": "Школа", "phrase": "I am at school.", "phraseTranslation": "Я в школе.", "category": "school", "difficulty": 1 },
+            { "id": "3-1-2", "english": "Classroom", "translation": "Класс", "phrase": "Our classroom is big.", "phraseTranslation": "Наш класс большой.", "category": "school", "difficulty": 1 },
+            { "id": "3-1-3", "english": "Book", "translation": "Книга", "phrase": "Open your book, please.", "phraseTranslation": "Откройте вашу книгу, пожалуйста.", "category": "school", "difficulty": 1 },
+            { "id": "3-1-4", "english": "Pen", "translation": "Ручка", "phrase": "Give me your pen.", "phraseTranslation": "Дай мне свою ручку.", "category": "school", "difficulty": 1 },
+            { "id": "3-1-5", "english": "Pencil", "translation": "Карандаш", "phrase": "I have a new pencil.", "phraseTranslation": "У меня новый карандаш.", "category": "school", "difficulty": 1 },
+            { "id": "3-1-6", "english": "Bag", "translation": "Портфель", "phrase": "My bag is new.", "phraseTranslation": "Мой портфель новый.", "category": "school", "difficulty": 1 },
+            { "id": "3-1-7", "english": "Listen to me", "translation": "Послушай меня", "phrase": "Listen to me and repeat.", "phraseTranslation": "Послушай меня и повтори.", "category": "instruction", "difficulty": 2 },
+            { "id": "3-1-8", "english": "Look at the board", "translation": "Посмотри на доску", "phrase": "Look at the board, children.", "phraseTranslation": "Посмотрите на доску, дети.", "category": "instruction", "difficulty": 2 },
+            { "id": "3-1-9", "english": "Write down", "translation": "Запиши", "phrase": "Write down the new words.", "phraseTranslation": "Запиши новые слова.", "category": "instruction", "difficulty": 2 },
+            { "id": "3-1-10", "english": "I can read", "translation": "Я умею читать", "phrase": "I can read English books.", "phraseTranslation": "Я умею читать английские книги.", "category": "ability", "difficulty": 2 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Мой дом",
+          "words": [
+            { "id": "3-2-1", "english": "House", "translation": "Дом", "phrase": "This is my house.", "phraseTranslation": "Это мой дом.", "category": "home", "difficulty": 1 },
+            { "id": "3-2-2", "english": "Room", "translation": "Комната", "phrase": "My room is clean.", "phraseTranslation": "Моя комната чистая.", "category": "home", "difficulty": 1 },
+            { "id": "3-2-3", "english": "Kitchen", "translation": "Кухня", "phrase": "I am in the kitchen.", "phraseTranslation": "Я на кухне.", "category": "home", "difficulty": 1 },
+            { "id": "3-2-4", "english": "Bedroom", "translation": "Спальня", "phrase": "My bedroom is small.", "phraseTranslation": "Моя спальня маленькая.", "category": "home", "difficulty": 1 },
+            { "id": "3-2-5", "english": "There is", "translation": "Там есть", "phrase": "There is a table in the room.", "phraseTranslation": "В комнате есть стол.", "category": "existence", "difficulty": 2 },
+            { "id": "3-2-6", "english": "There are", "translation": "Там есть", "phrase": "There are two chairs.", "phraseTranslation": "Там два стула.", "category": "existence", "difficulty": 2 },
+            { "id": "3-2-7", "english": "On the table", "translation": "На столе", "phrase": "The book is on the table.", "phraseTranslation": "Книга на столе.", "category": "preposition", "difficulty": 2 },
+            { "id": "3-2-8", "english": "Under the bed", "translation": "Под кроватью", "phrase": "The cat is under the bed.", "phraseTranslation": "Кошка под кроватью.", "category": "preposition", "difficulty": 2 },
+            { "id": "3-2-9", "english": "In the house", "translation": "В доме", "phrase": "We are happy in our house.", "phraseTranslation": "Мы счастливы в нашем доме.", "category": "preposition", "difficulty": 2 },
+            { "id": "3-2-10", "english": "I live in", "translation": "Я живу в", "phrase": "I live in a big house.", "phraseTranslation": "Я живу в большом доме.", "category": "location", "difficulty": 2 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Внешность и одежда",
+          "words": [
+            { "id": "3-3-1", "english": "Hair", "translation": "Волосы", "phrase": "She has got blue eyes.", "phraseTranslation": "У нее голубые глаза.", "category": "appearance", "difficulty": 2 },
+            { "id": "3-3-2", "english": "Eyes", "translation": "Глаза", "phrase": "His eyes are brown.", "phraseTranslation": "Его глаза карие.", "category": "appearance", "difficulty": 2 },
+            { "id": "3-3-3", "english": "He has got", "translation": "У него есть", "phrase": "He has got short hair.", "phraseTranslation": "У него короткие волосы.", "category": "possession", "difficulty": 2 },
+            { "id": "3-3-4", "english": "She has got", "translation": "У нее есть", "phrase": "She has got long hair.", "phraseTranslation": "У нее длинные волосы.", "category": "possession", "difficulty": 2 },
+            { "id": "3-3-5", "english": "Tall", "translation": "Высокий", "phrase": "My dad is tall.", "phraseTranslation": "Мой папа высокий.", "category": "appearance", "difficulty": 1 },
+            { "id": "3-3-6", "english": "Short", "translation": "Низкий", "phrase": "He is short but strong.", "phraseTranslation": "Он низкий, но сильный.", "category": "appearance", "difficulty": 1 },
+            { "id": "3-3-7", "english": "T-shirt", "translation": "Футболка", "phrase": "I am wearing a T-shirt.", "phraseTranslation": "Я ношу футболку.", "category": "clothing", "difficulty": 1 },
+            { "id": "3-3-8", "english": "Jeans", "translation": "Джинсы", "phrase": "These jeans are new.", "phraseTranslation": "Эти джинсы новые.", "category": "clothing", "difficulty": 1 },
+            { "id": "3-3-9", "english": "Put on", "translation": "Надень", "phrase": "Put on your jacket, it is cold.", "phraseTranslation": "Надень свою куртку, холодно.", "category": "action", "difficulty": 2 },
+            { "id": "3-3-10", "english": "Take off", "translation": "Сними", "phrase": "Take off your shoes, please.", "phraseTranslation": "Сними свою обувь, пожалуйста.", "category": "action", "difficulty": 2 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Погода и времена года",
+          "words": [
+            { "id": "3-4-1", "english": "Weather", "translation": "Погода", "phrase": "What is the weather like?", "phraseTranslation": "Какая погода?", "category": "weather", "difficulty": 2 },
+            { "id": "3-4-2", "english": "Sunny", "translation": "Солнечно", "phrase": "It is sunny today.", "phraseTranslation": "Сегодня солнечно.", "category": "weather", "difficulty": 1 },
+            { "id": "3-4-3", "english": "Rainy", "translation": "Дождливо", "phrase": "It is rainy and cold.", "phraseTranslation": "Дождливо и холодно.", "category": "weather", "difficulty": 1 },
+            { "id": "3-4-4", "english": "Snow", "translation": "Снег", "phrase": "It is snowing outside.", "phraseTranslation": "На улице идет снег.", "category": "weather", "difficulty": 1 },
+            { "id": "3-4-5", "english": "Wind", "translation": "Ветер", "phrase": "The wind is strong.", "phraseTranslation": "Ветер сильный.", "category": "weather", "difficulty": 1 },
+            { "id": "3-4-6", "english": "Hot", "translation": "Жарко", "phrase": "It is hot in summer.", "phraseTranslation": "Летом жарко.", "category": "weather", "difficulty": 1 },
+            { "id": "3-4-7", "english": "Cold", "translation": "Холодно", "phrase": "It is cold in winter.", "phraseTranslation": "Зимой холодно.", "category": "weather", "difficulty": 1 },
+            { "id": "3-4-8", "english": "In summer", "translation": "Летом", "phrase": "I swim in summer.", "phraseTranslation": "Я плаваю летом.", "category": "season", "difficulty": 2 },
+            { "id": "3-4-9", "english": "In winter", "translation": "Зимой", "phrase": "I can ski in winter.", "phraseTranslation": "Я могу кататься на лыжах зимой.", "category": "season", "difficulty": 2 },
+            { "id": "3-4-10", "english": "My favourite season", "translation": "Мое любимое время года", "phrase": "My favourite season is spring.", "phraseTranslation": "Мое любимое время года - весна.", "category": "preference", "difficulty": 2 }
+          ]
+        }
+      }
+    },
+    "4": {
+      "className": "4 класс",
+      "level": "A1+",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Каникулы и путешествия",
+          "words": [
+            { "id": "4-1-1", "english": "Holiday", "translation": "Каникулы", "phrase": "I love summer holidays.", "phraseTranslation": "Я люблю летние каникулы.", "category": "time", "difficulty": 2 },
+            { "id": "4-1-2", "english": "Travel", "translation": "Путешествие", "phrase": "We love to travel.", "phraseTranslation": "Мы любим путешествовать.", "category": "activity", "difficulty": 2 },
+            { "id": "4-1-3", "english": "Sea", "translation": "Море", "phrase": "We went to the sea.", "phraseTranslation": "Мы ездили на море.", "category": "place", "difficulty": 2 },
+            { "id": "4-1-4", "english": "Mountains", "translation": "Горы", "phrase": "The mountains are beautiful.", "phraseTranslation": "Горы красивые.", "category": "place", "difficulty": 2 },
+            { "id": "4-1-5", "english": "By plane", "translation": "На самолете", "phrase": "We travelled by plane.", "phraseTranslation": "Мы путешествовали на самолете.", "category": "transport", "difficulty": 2 },
+            { "id": "4-1-6", "english": "By train", "translation": "На поезде", "phrase": "We travelled by train.", "phraseTranslation": "Мы путешествовали на поезде.", "category": "transport", "difficulty": 2 },
+            { "id": "4-1-7", "english": "Last summer", "translation": "Прошлым летом", "phrase": "Last summer I was in Sochi.", "phraseTranslation": "Прошлым летом я был в Сочи.", "category": "time", "difficulty": 2 },
+            { "id": "4-1-8", "english": "I went to", "translation": "Я ездил в", "phrase": "I went to the mountains.", "phraseTranslation": "Я ездил в горы.", "category": "past tense", "difficulty": 3 },
+            { "id": "4-1-9", "english": "It was", "translation": "Это было", "phrase": "It was great fun.", "phraseTranslation": "Это было очень весело.", "category": "past tense", "difficulty": 3 },
+            { "id": "4-1-10", "english": "Did you like", "translation": "Тебе понравилось", "phrase": "Did you like your holiday?", "phraseTranslation": "Тебе понравились твои каникулы?", "category": "question", "difficulty": 3 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Распорядок дня",
+          "words": [
+            { "id": "4-2-1", "english": "Get up", "translation": "Вставать", "phrase": "I get up at 7 o'clock.", "phraseTranslation": "Я встаю в 7 часов.", "category": "routine", "difficulty": 2 },
+            { "id": "4-2-2", "english": "Have breakfast", "translation": "Завтракать", "phrase": "I have breakfast at home.", "phraseTranslation": "Я завтракаю дома.", "category": "routine", "difficulty": 2 },
+            { "id": "4-2-3", "english": "Go to school", "translation": "Идти в школу", "phrase": "I go to school by bus.", "phraseTranslation": "Я иду в школу на автобусе.", "category": "routine", "difficulty": 2 },
+            { "id": "4-2-4", "english": "Do homework", "translation": "Делать уроки", "phrase": "I do my homework in the evening.", "phraseTranslation": "Я делаю уроки вечером.", "category": "routine", "difficulty": 2 },
+            { "id": "4-2-5", "english": "Go to bed", "translation": "Ложиться спать", "phrase": "I go to bed at 9 pm.", "phraseTranslation": "Я ложусь спать в 9 вечера.", "category": "routine", "difficulty": 2 },
+            { "id": "4-2-6", "english": "Every day", "translation": "Каждый день", "phrase": "I play football every day.", "phraseTranslation": "Я играю в футбол каждый день.", "category": "frequency", "difficulty": 2 },
+            { "id": "4-2-7", "english": "Usually", "translation": "Обычно", "phrase": "I usually read books.", "phraseTranslation": "Я обычно читаю книги.", "category": "frequency", "difficulty": 2 },
+            { "id": "4-2-8", "english": "What time is it", "translation": "Который час", "phrase": "What time is it now?", "phraseTranslation": "Который час сейчас?", "category": "question", "difficulty": 2 },
+            { "id": "4-2-9", "english": "I have to", "translation": "Я должен", "phrase": "I have to help my mum.", "phraseTranslation": "Я должен помочь маме.", "category": "obligation", "difficulty": 3 },
+            { "id": "4-2-10", "english": "Half past", "translation": "Половина", "phrase": "It is half past six.", "phraseTranslation": "Сейчас половина седьмого.", "category": "time", "difficulty": 3 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Профессии",
+          "words": [
+            { "id": "4-3-1", "english": "Doctor", "translation": "Врач", "phrase": "My mum is a doctor.", "phraseTranslation": "Моя мама врач.", "category": "profession", "difficulty": 2 },
+            { "id": "4-3-2", "english": "Teacher", "translation": "Учитель", "phrase": "My dad is a teacher.", "phraseTranslation": "Мой папа учитель.", "category": "profession", "difficulty": 2 },
+            { "id": "4-3-3", "english": "Driver", "translation": "Водитель", "phrase": "He works as a driver.", "phraseTranslation": "Он работает водителем.", "category": "profession", "difficulty": 2 },
+            { "id": "4-3-4", "english": "Pilot", "translation": "Пилот", "phrase": "I want to be a pilot.", "phraseTranslation": "Я хочу быть пилотом.", "category": "profession", "difficulty": 2 },
+            { "id": "4-3-5", "english": "Hospital", "translation": "Больница", "phrase": "She works at a hospital.", "phraseTranslation": "Она работает в больнице.", "category": "place", "difficulty": 2 },
+            { "id": "4-3-6", "english": "School", "translation": "Школа", "phrase": "He works at a school.", "phraseTranslation": "Он работает в школе.", "category": "place", "difficulty": 2 },
+            { "id": "4-3-7", "english": "Help people", "translation": "Помогать людям", "phrase": "Doctors help people.", "phraseTranslation": "Врачи помогают людям.", "category": "action", "difficulty": 2 },
+            { "id": "4-3-8", "english": "What do you want to be", "translation": "Кем ты хочешь стать", "phrase": "What do you want to be?", "phraseTranslation": "Кем ты хочешь стать?", "category": "question", "difficulty": 3 },
+            { "id": "4-3-9", "english": "It is interesting", "translation": "Это интересно", "phrase": "My father's job is interesting.", "phraseTranslation": "Работа моего папы интересная.", "category": "description", "difficulty": 2 },
+            { "id": "4-3-10", "english": "Work hard", "translation": "Много работать", "phrase": "You have to work hard.", "phraseTranslation": "Ты должен много работать.", "category": "action", "difficulty": 2 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Покупки и город",
+          "words": [
+            { "id": "4-4-1", "english": "Shop", "translation": "Магазин", "phrase": "Let's go to the shop.", "phraseTranslation": "Пойдем в магазин.", "category": "place", "difficulty": 2 },
+            { "id": "4-4-2", "english": "Supermarket", "translation": "Супермаркет", "phrase": "The supermarket is big.", "phraseTranslation": "Супермаркет большой.", "category": "place", "difficulty": 2 },
+            { "id": "4-4-3", "english": "Buy", "translation": "Покупать", "phrase": "I want to buy some bread.", "phraseTranslation": "Я хочу купить немного хлеба.", "category": "action", "difficulty": 2 },
+            { "id": "4-4-4", "english": "Sell", "translation": "Продавать", "phrase": "They sell fresh fruit.", "phraseTranslation": "Они продают свежие фрукты.", "category": "action", "difficulty": 2 },
+            { "id": "4-4-5", "english": "How much is it", "translation": "Сколько это стоит", "phrase": "How much is this toy?", "phraseTranslation": "Сколько стоит эта игрушка?", "category": "question", "difficulty": 3 },
+            { "id": "4-4-6", "english": "I would like", "translation": "Я бы хотел", "phrase": "I would like a packet of milk.", "phraseTranslation": "Я бы хотел пачку молока.", "category": "politeness", "difficulty": 3 },
+            { "id": "4-4-7", "english": "Here you are", "translation": "Вот, пожалуйста", "phrase": "Here you are. Thank you.", "phraseTranslation": "Вот, пожалуйста. Спасибо.", "category": "politeness", "difficulty": 2 },
+            { "id": "4-4-8", "english": "Expensive", "translation": "Дорогой", "phrase": "This book is expensive.", "phraseTranslation": "Эта книга дорогая.", "category": "description", "difficulty": 2 },
+            { "id": "4-4-9", "english": "Cheap", "translation": "Дешевый", "phrase": "This book is cheap.", "phraseTranslation": "Эта книга дешевая.", "category": "description", "difficulty": 2 },
+            { "id": "4-4-10", "english": "A kilo of", "translation": "Килограмм", "phrase": "A kilo of apples, please.", "phraseTranslation": "Килограмм яблок, пожалуйста.", "category": "quantity", "difficulty": 2 }
+          ]
+        }
+      }
+    },
+    "5": {
+      "className": "5 класс",
+      "level": "A2",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Лето и новая школа",
+          "words": [
+            { "id": "5-1-1", "english": "Summer holidays", "translation": "Летние каникулы", "phrase": "I spent my summer holidays well.", "phraseTranslation": "Я хорошо провел летние каникулы.", "category": "time", "difficulty": 3 },
+            { "id": "5-1-2", "english": "Classmates", "translation": "Одноклассники", "phrase": "My new classmates are friendly.", "phraseTranslation": "Мои новые одноклассники дружелюбные.", "category": "people", "difficulty": 3 },
+            { "id": "5-1-3", "english": "Let me introduce", "translation": "Позвольте представить", "phrase": "Let me introduce my friend.", "phraseTranslation": "Позвольте представить моего друга.", "category": "introduction", "difficulty": 3 },
+            { "id": "5-1-4", "english": "We are in the same class", "translation": "Мы в одном классе", "phrase": "We are in the 5th form.", "phraseTranslation": "Мы в 5 классе.", "category": "school", "difficulty": 3 },
+            { "id": "5-1-5", "english": "My favourite subject", "translation": "Мой любимый предмет", "phrase": "My favourite subject is History.", "phraseTranslation": "Мой любимый предмет - История.", "category": "school", "difficulty": 3 },
+            { "id": "5-1-6", "english": "I am good at", "translation": "Я хорош в", "phrase": "I am good at Maths.", "phraseTranslation": "Я хорош в математике.", "category": "ability", "difficulty": 3 },
+            { "id": "5-1-7", "english": "It was great", "translation": "Это было здорово", "phrase": "My trip to the village was great.", "phraseTranslation": "Моя поездка в деревню была отличной.", "category": "past tense", "difficulty": 3 },
+            { "id": "5-1-8", "english": "Nice to see you again", "translation": "Рад видеть тебя снова", "phrase": "Hello, nice to see you again!", "phraseTranslation": "Привет, рад видеть тебя снова!", "category": "greeting", "difficulty": 3 },
+            { "id": "5-1-9", "english": "School timetable", "translation": "Школьное расписание", "phrase": "Let's look at the timetable.", "phraseTranslation": "Давай посмотрим на расписание.", "category": "school", "difficulty": 3 },
+            { "id": "5-1-10", "english": "I am ready for", "translation": "Я готов к", "phrase": "I am ready for the new school year.", "phraseTranslation": "Я готов к новому учебному году.", "category": "readiness", "difficulty": 3 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Семья и домашние обязанности",
+          "words": [
+            { "id": "5-2-1", "english": "Family tree", "translation": "Семейное древо", "phrase": "Let's make a family tree.", "phraseTranslation": "Давай сделаем семейное древо.", "category": "family", "difficulty": 3 },
+            { "id": "5-2-2", "english": "Parents", "translation": "Родители", "phrase": "I love my parents.", "phraseTranslation": "Я люблю своих родителей.", "category": "family", "difficulty": 2 },
+            { "id": "5-2-3", "english": "Grandparents", "translation": "Бабушки и дедушки", "phrase": "I love my grandparents.", "phraseTranslation": "Я люблю своих бабушку и дедушку.", "category": "family", "difficulty": 2 },
+            { "id": "5-2-4", "english": "Housework", "translation": "Домашняя работа", "phrase": "I help my parents with housework.", "phraseTranslation": "Я помогаю родителям с домашней работой.", "category": "responsibility", "difficulty": 3 },
+            { "id": "5-2-5", "english": "Make the bed", "translation": "Застилать кровать", "phrase": "I make my bed every morning.", "phraseTranslation": "Я застилаю свою кровать каждое утро.", "category": "routine", "difficulty": 3 },
+            { "id": "5-2-6", "english": "Wash the dishes", "translation": "Мыть посуду", "phrase": "It is my turn to wash the dishes.", "phraseTranslation": "Моя очередь мыть посуду.", "category": "routine", "difficulty": 3 },
+            { "id": "5-2-7", "english": "I have to help", "translation": "Я должен помогать", "phrase": "I have to help my mum.", "phraseTranslation": "Я должен помочь маме.", "category": "obligation", "difficulty": 3 },
+            { "id": "5-2-8", "english": "We do it together", "translation": "Мы делаем это вместе", "phrase": "We clean the house together.", "phraseTranslation": "Мы убираем дом вместе.", "category": "cooperation", "difficulty": 3 },
+            { "id": "5-2-9", "english": "I don't mind", "translation": "Я не возражаю", "phrase": "I don't mind helping you.", "phraseTranslation": "Я не возражаю помочь тебе.", "category": "attitude", "difficulty": 3 },
+            { "id": "5-2-10", "english": "Take care of", "translation": "Заботиться о", "phrase": "I take care of my little brother.", "phraseTranslation": "Я забочусь о своем младшем брате.", "category": "responsibility", "difficulty": 3 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Свободное время и хобби",
+          "words": [
+            { "id": "5-3-1", "english": "Free time", "translation": "Свободное время", "phrase": "What do you do in your free time?", "phraseTranslation": "Что ты делаешь в свободное время?", "category": "time", "difficulty": 3 },
+            { "id": "5-3-2", "english": "Spare time", "translation": "Свободное время", "phrase": "I read books in my spare time.", "phraseTranslation": "Я читаю книги в свободное время.", "category": "time", "difficulty": 3 },
+            { "id": "5-3-3", "english": "Hobby", "translation": "Хобби", "phrase": "My hobby is collecting stamps.", "phraseTranslation": "Мое хобби - коллекционирование марок.", "category": "interest", "difficulty": 3 },
+            { "id": "5-3-4", "english": "Play the guitar", "translation": "Играть на гитаре", "phrase": "I can play the guitar well.", "phraseTranslation": "Я хорошо умею играть на гитаре.", "category": "activity", "difficulty": 3 },
+            { "id": "5-3-5", "english": "Go in for sports", "translation": "Заниматься спортом", "phrase": "I go in for sports twice a week.", "phraseTranslation": "Я занимаюсь спортом два раза в неделю.", "category": "activity", "difficulty": 3 },
+            { "id": "5-3-6", "english": "I am interested in", "translation": "Мне интересно", "phrase": "I am interested in history.", "phraseTranslation": "Мне интересна история.", "category": "interest", "difficulty": 3 },
+            { "id": "5-3-7", "english": "I enjoy doing", "translation": "Я наслаждаюсь", "phrase": "I enjoy reading books.", "phraseTranslation": "Я наслаждаюсь чтением книг.", "category": "preference", "difficulty": 3 },
+            { "id": "5-3-8", "english": "It is exciting", "translation": "Это захватывающе", "phrase": "Playing football is exciting.", "phraseTranslation": "Играть в футбол захватывающе.", "category": "emotion", "difficulty": 3 },
+            { "id": "5-3-9", "english": "What about you", "translation": "А как насчет тебя", "phrase": "I like music. What about you?", "phraseTranslation": "Мне нравится музыка. А как насчет тебя?", "category": "question", "difficulty": 3 },
+            { "id": "5-3-10", "english": "Join a club", "translation": "Вступить в клуб", "phrase": "I want to join a dance club.", "phraseTranslation": "Я хочу вступить в танцевальный клуб.", "category": "activity", "difficulty": 3 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Мой город и достопримечательности",
+          "words": [
+            { "id": "5-4-1", "english": "City", "translation": "Город", "phrase": "I live in a beautiful city.", "phraseTranslation": "Я живу в красивом городе.", "category": "place", "difficulty": 2 },
+            { "id": "5-4-2", "english": "Town", "translation": "Городок", "phrase": "It is a small town.", "phraseTranslation": "Это маленький городок.", "category": "place", "difficulty": 2 },
+            { "id": "5-4-3", "english": "Street", "translation": "Улица", "phrase": "Our school is on this street.", "phraseTranslation": "Наша школа на этой улице.", "category": "place", "difficulty": 2 },
+            { "id": "5-4-4", "english": "Square", "translation": "Площадь", "phrase": "Let's meet at the square.", "phraseTranslation": "Давай встретимся на площади.", "category": "place", "difficulty": 2 },
+            { "id": "5-4-5", "english": "Museum", "translation": "Музей", "phrase": "Let's visit the museum.", "phraseTranslation": "Давай посетим музей.", "category": "place", "difficulty": 2 },
+            { "id": "5-4-6", "english": "Park", "translation": "Парк", "phrase": "The park is beautiful in spring.", "phraseTranslation": "Парк красив весной.", "category": "place", "difficulty": 2 },
+            { "id": "5-4-7", "english": "There is a lot to see", "translation": "Там много что посмотреть", "phrase": "It is an old city, there is a lot to see.", "phraseTranslation": "Это старый город, там много что посмотреть.", "category": "description", "difficulty": 3 },
+            { "id": "5-4-8", "english": "It is located in", "translation": "Это расположено в", "phrase": "My city is located in Russia.", "phraseTranslation": "Мой город расположен в России.", "category": "location", "difficulty": 3 },
+            { "id": "5-4-9", "english": "It is famous for", "translation": "Это знаменито", "phrase": "It is famous for its parks.", "phraseTranslation": "Он знаменит своими парками.", "category": "description", "difficulty": 3 },
+            { "id": "5-4-10", "english": "You can visit", "translation": "Ты можешь посетить", "phrase": "You can visit the art gallery.", "phraseTranslation": "Ты можешь посетить художественную галерею.", "category": "suggestion", "difficulty": 3 }
+          ]
+        }
+      }
+    },
+    "6": {
+      "className": "6 класс",
+      "level": "A2+",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Повседневная жизнь и школа",
+          "words": [
+            { "id": "6-1-1", "english": "Daily routine", "translation": "Распорядок дня", "phrase": "My daily routine is busy.", "phraseTranslation": "Мой распорядок дня напряженный.", "category": "routine", "difficulty": 3 },
+            { "id": "6-1-2", "english": "Subject", "translation": "Школьный предмет", "phrase": "My favourite subject is English.", "phraseTranslation": "Мой любимый предмет - английский.", "category": "school", "difficulty": 3 },
+            { "id": "6-1-3", "english": "Timetable", "translation": "Расписание", "phrase": "Look at the timetable.", "phraseTranslation": "Посмотри на расписание.", "category": "school", "difficulty": 3 },
+            { "id": "6-1-4", "english": "Break time", "translation": "Перемена", "phrase": "We have a break at 11 o'clock.", "phraseTranslation": "У нас перемена в 11 часов.", "category": "school", "difficulty": 3 },
+            { "id": "6-1-5", "english": "After school", "translation": "После школы", "phrase": "I play football after school.", "phraseTranslation": "Я играю в футбол после школы.", "category": "time", "difficulty": 3 },
+            { "id": "6-1-6", "english": "Usually", "translation": "Обычно", "phrase": "I usually wake up at 7.", "phraseTranslation": "Я обычно просыпаюсь в 7.", "category": "frequency", "difficulty": 3 },
+            { "id": "6-1-7", "english": "Sometimes", "translation": "Иногда", "phrase": "Sometimes I read books.", "phraseTranslation": "Иногда я читаю книги.", "category": "frequency", "difficulty": 3 },
+            { "id": "6-1-8", "english": "Never", "translation": "Никогда", "phrase": "I never skip breakfast.", "phraseTranslation": "Я никогда не пропускаю завтрак.", "category": "frequency", "difficulty": 3 },
+            { "id": "6-1-9", "english": "Always", "translation": "Всегда", "phrase": "I always do my homework.", "phraseTranslation": "Я всегда делаю домашнюю работу.", "category": "frequency", "difficulty": 3 },
+            { "id": "6-1-10", "english": "How often", "translation": "Как часто", "phrase": "How often do you go swimming?", "phraseTranslation": "Как часто ты плаваешь?", "category": "question", "difficulty": 3 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Покупки и деньги",
+          "words": [
+            { "id": "6-2-1", "english": "Pocket money", "translation": "Карманные деньги", "phrase": "I get pocket money every week.", "phraseTranslation": "Я получаю карманные деньги каждую неделю.", "category": "money", "difficulty": 3 },
+            { "id": "6-2-2", "english": "Save money", "translation": "Копить деньги", "phrase": "I save money for a new phone.", "phraseTranslation": "Я коплю на новый телефон.", "category": "money", "difficulty": 3 },
+            { "id": "6-2-3", "english": "Spend money", "translation": "Тратить деньги", "phrase": "I spend money on books.", "phraseTranslation": "Я трачу деньги на книги.", "category": "money", "difficulty": 3 },
+            { "id": "6-2-4", "english": "Shopping centre", "translation": "Торговый центр", "phrase": "Let's go to the shopping centre.", "phraseTranslation": "Пойдем в торговый центр.", "category": "place", "difficulty": 3 },
+            { "id": "6-2-5", "english": "Discount", "translation": "Скидка", "phrase": "There is a 20% discount.", "phraseTranslation": "Есть скидка 20%.", "category": "shopping", "difficulty": 3 },
+            { "id": "6-2-6", "english": "Receipt", "translation": "Чек", "phrase": "Can I have a receipt, please?", "phraseTranslation": "Можно мне чек, пожалуйста?", "category": "shopping", "difficulty": 3 },
+            { "id": "6-2-7", "english": "Cash", "translation": "Наличные", "phrase": "I pay in cash.", "phraseTranslation": "Я плачу наличными.", "category": "money", "difficulty": 3 },
+            { "id": "6-2-8", "english": "Credit card", "translation": "Кредитная карта", "phrase": "Do you accept credit cards?", "phraseTranslation": "Вы принимаете кредитные карты?", "category": "money", "difficulty": 3 },
+            { "id": "6-2-9", "english": "Try on", "translation": "Примерять", "phrase": "Can I try on this dress?", "phraseTranslation": "Можно примерить это платье?", "category": "shopping", "difficulty": 3 },
+            { "id": "6-2-10", "english": "Size", "translation": "Размер", "phrase": "What size do you need?", "phraseTranslation": "Какой размер вам нужен?", "category": "shopping", "difficulty": 3 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Здоровье и спорт",
+          "words": [
+            { "id": "6-3-1", "english": "Healthy lifestyle", "translation": "Здоровый образ жизни", "phrase": "I lead a healthy lifestyle.", "phraseTranslation": "Я веду здоровый образ жизни.", "category": "health", "difficulty": 3 },
+            { "id": "6-3-2", "english": "Keep fit", "translation": "Быть в форме", "phrase": "I do sports to keep fit.", "phraseTranslation": "Я занимаюсь спортом, чтобы быть в форме.", "category": "health", "difficulty": 3 },
+            { "id": "6-3-3", "english": "Headache", "translation": "Головная боль", "phrase": "I have a headache.", "phraseTranslation": "У меня болит голова.", "category": "health", "difficulty": 3 },
+            { "id": "6-3-4", "english": "Temperature", "translation": "Температура", "phrase": "She has a high temperature.", "phraseTranslation": "У нее высокая температура.", "category": "health", "difficulty": 3 },
+            { "id": "6-3-5", "english": "Take medicine", "translation": "Принимать лекарство", "phrase": "You should take medicine.", "phraseTranslation": "Тебе нужно принимать лекарство.", "category": "health", "difficulty": 3 },
+            { "id": "6-3-6", "english": "See a doctor", "translation": "Обратиться к врачу", "phrase": "I need to see a doctor.", "phraseTranslation": "Мне нужно обратиться к врачу.", "category": "health", "difficulty": 3 },
+            { "id": "6-3-7", "english": "Competition", "translation": "Соревнование", "phrase": "We won the competition.", "phraseTranslation": "Мы выиграли соревнование.", "category": "sport", "difficulty": 3 },
+            { "id": "6-3-8", "english": "Champion", "translation": "Чемпион", "phrase": "He is the champion.", "phraseTranslation": "Он чемпион.", "category": "sport", "difficulty": 3 },
+            { "id": "6-3-9", "english": "Score", "translation": "Счет", "phrase": "The score is 2:1.", "phraseTranslation": "Счет 2:1.", "category": "sport", "difficulty": 3 },
+            { "id": "6-3-10", "english": "Win", "translation": "Побеждать", "phrase": "It's important to win.", "phraseTranslation": "Важно побеждать.", "category": "sport", "difficulty": 3 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Путешествия в англоязычные страны",
+          "words": [
+            { "id": "6-4-1", "english": "Abroad", "translation": "За границей", "phrase": "I want to travel abroad.", "phraseTranslation": "Я хочу путешествовать за границей.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-2", "english": "Passport", "translation": "Паспорт", "phrase": "Don't forget your passport.", "phraseTranslation": "Не забудь свой паспорт.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-3", "english": "Luggage", "translation": "Багаж", "phrase": "My luggage is heavy.", "phraseTranslation": "Мой багаж тяжелый.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-4", "english": "Check in", "translation": "Регистрироваться", "phrase": "Let's check in at the hotel.", "phraseTranslation": "Давай зарегистрируемся в отеле.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-5", "english": "Sightseeing", "translation": "Осмотр достопримечательностей", "phrase": "We went sightseeing in London.", "phraseTranslation": "Мы осматривали достопримечательности Лондона.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-6", "english": "Souvenir", "translation": "Сувенир", "phrase": "I bought a souvenir.", "phraseTranslation": "Я купил сувенир.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-7", "english": "Foreign language", "translation": "Иностранный язык", "phrase": "I speak a foreign language.", "phraseTranslation": "Я говорю на иностранном языке.", "category": "travel", "difficulty": 3 },
+            { "id": "6-4-8", "english": "Culture", "translation": "Культура", "phrase": "I love British culture.", "phraseTranslation": "Я люблю британскую культуру.", "category": "culture", "difficulty": 3 },
+            { "id": "6-4-9", "english": "Traditional", "translation": "Традиционный", "phrase": "It is a traditional dish.", "phraseTranslation": "Это традиционное блюдо.", "category": "culture", "difficulty": 3 },
+            { "id": "6-4-10", "english": "Customs", "translation": "Обычаи", "phrase": "Every country has its customs.", "phraseTranslation": "В каждой стране свои обычаи.", "category": "culture", "difficulty": 3 }
+          ]
+        }
+      }
+    },
+    "7": {
+      "className": "7 класс",
+      "level": "B1",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "СМИ и технологии",
+          "words": [
+            { "id": "7-1-1", "english": "Mass media", "translation": "Средства массовой информации", "phrase": "Mass media influence people.", "phraseTranslation": "СМИ влияют на людей.", "category": "media", "difficulty": 4 },
+            { "id": "7-1-2", "english": "Newspaper", "translation": "Газета", "phrase": "I read a newspaper every day.", "phraseTranslation": "Я читаю газету каждый день.", "category": "media", "difficulty": 4 },
+            { "id": "7-1-3", "english": "Headline", "translation": "Заголовок", "phrase": "The headline is interesting.", "phraseTranslation": "Заголовок интересный.", "category": "media", "difficulty": 4 },
+            { "id": "7-1-4", "english": "Article", "translation": "Статья", "phrase": "I wrote an article.", "phraseTranslation": "Я написал статью.", "category": "media", "difficulty": 4 },
+            { "id": "7-1-5", "english": "Interview", "translation": "Интервью", "phrase": "The journalist gave an interview.", "phraseTranslation": "Журналист дал интервью.", "category": "media", "difficulty": 4 },
+            { "id": "7-1-6", "english": "Advertisement", "translation": "Реклама", "phrase": "I don't like advertisements.", "phraseTranslation": "Мне не нравится реклама.", "category": "media", "difficulty": 4 },
+            { "id": "7-1-7", "english": "Social network", "translation": "Социальная сеть", "phrase": "I use social networks.", "phraseTranslation": "Я пользуюсь социальными сетями.", "category": "technology", "difficulty": 4 },
+            { "id": "7-1-8", "english": "Download", "translation": "Скачивать", "phrase": "I download music online.", "phraseTranslation": "Я скачиваю музыку онлайн.", "category": "technology", "difficulty": 4 },
+            { "id": "7-1-9", "english": "Upload", "translation": "Загружать", "phrase": "I upload photos to the internet.", "phraseTranslation": "Я загружаю фото в интернет.", "category": "technology", "difficulty": 4 },
+            { "id": "7-1-10", "english": "Website", "translation": "Веб-сайт", "phrase": "This website is useful.", "phraseTranslation": "Этот сайт полезный.", "category": "technology", "difficulty": 4 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Экология и природа",
+          "words": [
+            { "id": "7-2-1", "english": "Environment", "translation": "Окружающая среда", "phrase": "We must protect the environment.", "phraseTranslation": "Мы должны защищать окружающую среду.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-2", "english": "Pollution", "translation": "Загрязнение", "phrase": "Air pollution is a big problem.", "phraseTranslation": "Загрязнение воздуха - большая проблема.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-3", "english": "Global warming", "translation": "Глобальное потепление", "phrase": "Global warming is dangerous.", "phraseTranslation": "Глобальное потепление опасно.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-4", "english": "Recycle", "translation": "Перерабатывать", "phrase": "We should recycle plastic.", "phraseTranslation": "Мы должны перерабатывать пластик.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-5", "english": "Endangered species", "translation": "Вымирающие виды", "phrase": "Tigers are endangered species.", "phraseTranslation": "Тигры - вымирающий вид.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-6", "english": "Wildlife", "translation": "Дикая природа", "phrase": "We love wildlife.", "phraseTranslation": "Мы любим дикую природу.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-7", "english": "Rainforest", "translation": "Тропический лес", "phrase": "Rainforests are disappearing.", "phraseTranslation": "Тропические леса исчезают.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-8", "english": "Protect", "translation": "Защищать", "phrase": "We must protect nature.", "phraseTranslation": "Мы должны защищать природу.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-9", "english": "Save", "translation": "Спасать", "phrase": "Let's save the planet.", "phraseTranslation": "Давайте спасем планету.", "category": "ecology", "difficulty": 4 },
+            { "id": "7-2-10", "english": "Eco-friendly", "translation": "Экологически чистый", "phrase": "This product is eco-friendly.", "phraseTranslation": "Этот продукт экологически чистый.", "category": "ecology", "difficulty": 4 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Профессии будущего",
+          "words": [
+            { "id": "7-3-1", "english": "Career", "translation": "Карьера", "phrase": "I want to build a career.", "phraseTranslation": "Я хочу построить карьеру.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-2", "english": "Profession", "translation": "Профессия", "phrase": "Teaching is a noble profession.", "phraseTranslation": "Преподавание - благородная профессия.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-3", "english": "Experience", "translation": "Опыт", "phrase": "I need work experience.", "phraseTranslation": "Мне нужен опыт работы.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-4", "english": "Skill", "translation": "Навык", "phrase": "I have good communication skills.", "phraseTranslation": "У меня хорошие навыки общения.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-5", "english": "Qualification", "translation": "Квалификация", "phrase": "She has high qualifications.", "phraseTranslation": "У нее высокая квалификация.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-6", "english": "Apply for a job", "translation": "Подавать заявление на работу", "phrase": "I applied for a job.", "phraseTranslation": "Я подал заявление на работу.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-7", "english": "Salary", "translation": "Зарплата", "phrase": "The salary is good.", "phraseTranslation": "Зарплата хорошая.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-8", "english": "Manager", "translation": "Менеджер", "phrase": "He works as a manager.", "phraseTranslation": "Он работает менеджером.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-9", "english": "Engineer", "translation": "Инженер", "phrase": "My brother is an engineer.", "phraseTranslation": "Мой брат - инженер.", "category": "career", "difficulty": 4 },
+            { "id": "7-3-10", "english": "Programmer", "translation": "Программист", "phrase": "I want to be a programmer.", "phraseTranslation": "Я хочу быть программистом.", "category": "career", "difficulty": 4 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Культура англоязычных стран",
+          "words": [
+            { "id": "7-4-1", "english": "Tradition", "translation": "Традиция", "phrase": "It is a British tradition.", "phraseTranslation": "Это британская традиция.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-2", "english": "Celebration", "translation": "Празднование", "phrase": "We had a great celebration.", "phraseTranslation": "У нас было отличное празднование.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-3", "english": "Festival", "translation": "Фестиваль", "phrase": "The music festival was amazing.", "phraseTranslation": "Музыкальный фестиваль был потрясающим.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-4", "english": "Custom", "translation": "Обычай", "phrase": "Every country has its customs.", "phraseTranslation": "В каждой стране свои обычаи.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-5", "english": "Heritage", "translation": "Наследие", "phrase": "We protect our cultural heritage.", "phraseTranslation": "Мы защищаем наше культурное наследие.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-6", "english": "Folk", "translation": "Народный", "phrase": "I love folk music.", "phraseTranslation": "Я люблю народную музыку.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-7", "english": "Monument", "translation": "Памятник", "phrase": "This monument is very old.", "phraseTranslation": "Этот памятник очень старый.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-8", "english": "Museum", "translation": "Музей", "phrase": "We visited the British Museum.", "phraseTranslation": "Мы посетили Британский музей.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-9", "english": "Gallery", "translation": "Галерея", "phrase": "The art gallery is beautiful.", "phraseTranslation": "Художественная галерея красивая.", "category": "culture", "difficulty": 4 },
+            { "id": "7-4-10", "english": "Exhibition", "translation": "Выставка", "phrase": "There is an exhibition at the museum.", "phraseTranslation": "В музее есть выставка.", "category": "culture", "difficulty": 4 }
+          ]
+        }
+      }
+    },
+    "8": {
+      "className": "8 класс",
+      "level": "B1+",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Общество и законы",
+          "words": [
+            { "id": "8-1-1", "english": "Society", "translation": "Общество", "phrase": "We live in a modern society.", "phraseTranslation": "Мы живем в современном обществе.", "category": "society", "difficulty": 4 },
+            { "id": "8-1-2", "english": "Law", "translation": "Закон", "phrase": "We must obey the law.", "phraseTranslation": "Мы должны соблюдать закон.", "category": "law", "difficulty": 4 },
+            { "id": "8-1-3", "english": "Government", "translation": "Правительство", "phrase": "The government makes decisions.", "phraseTranslation": "Правительство принимает решения.", "category": "society", "difficulty": 4 },
+            { "id": "8-1-4", "english": "Citizen", "translation": "Гражданин", "phrase": "Every citizen has rights.", "phraseTranslation": "Каждый гражданин имеет права.", "category": "society", "difficulty": 4 },
+            { "id": "8-1-5", "english": "Right", "translation": "Право", "phrase": "We have the right to education.", "phraseTranslation": "Мы имеем право на образование.", "category": "law", "difficulty": 4 },
+            { "id": "8-1-6", "english": "Duty", "translation": "Обязанность", "phrase": "It is my duty to help.", "phraseTranslation": "Моя обязанность - помогать.", "category": "law", "difficulty": 4 },
+            { "id": "8-1-7", "english": "Justice", "translation": "Справедливость", "phrase": "We believe in justice.", "phraseTranslation": "Мы верим в справедливость.", "category": "law", "difficulty": 4 },
+            { "id": "8-1-8", "english": "Crime", "translation": "Преступление", "phrase": "Crime must be punished.", "phraseTranslation": "Преступление должно быть наказано.", "category": "law", "difficulty": 4 },
+            { "id": "8-1-9", "english": "Punishment", "translation": "Наказание", "phrase": "The punishment was fair.", "phraseTranslation": "Наказание было справедливым.", "category": "law", "difficulty": 4 },
+            { "id": "8-1-10", "english": "Responsibility", "translation": "Ответственность", "phrase": "Take responsibility for your actions.", "phraseTranslation": "Неси ответственность за свои действия.", "category": "society", "difficulty": 4 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Глобальные проблемы",
+          "words": [
+            { "id": "8-2-1", "english": "Global problem", "translation": "Глобальная проблема", "phrase": "Poverty is a global problem.", "phraseTranslation": "Бедность - глобальная проблема.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-2", "english": "Poverty", "translation": "Бедность", "phrase": "We must fight poverty.", "phraseTranslation": "Мы должны бороться с бедностью.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-3", "english": "Hunger", "translation": "Голод", "phrase": "Many people suffer from hunger.", "phraseTranslation": "Многие люди страдают от голода.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-4", "english": "Disease", "translation": "Болезнь", "phrase": "We fight against diseases.", "phraseTranslation": "Мы боремся с болезнями.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-5", "english": "War", "translation": "Война", "phrase": "War brings suffering.", "phraseTranslation": "Война приносит страдания.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-6", "english": "Peace", "translation": "Мир", "phrase": "We want to live in peace.", "phraseTranslation": "Мы хотим жить в мире.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-7", "english": "Solution", "translation": "Решение", "phrase": "We need to find a solution.", "phraseTranslation": "Нам нужно найти решение.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-8", "english": "Charity", "translation": "Благотворительность", "phrase": "I donate to charity.", "phraseTranslation": "Я жертвую на благотворительность.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-9", "english": "Volunteer", "translation": "Волонтер", "phrase": "I work as a volunteer.", "phraseTranslation": "Я работаю волонтером.", "category": "problems", "difficulty": 4 },
+            { "id": "8-2-10", "english": "Cooperation", "translation": "Сотрудничество", "phrase": "International cooperation is important.", "phraseTranslation": "Международное сотрудничество важно.", "category": "problems", "difficulty": 4 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Наука и открытия",
+          "words": [
+            { "id": "8-3-1", "english": "Science", "translation": "Наука", "phrase": "Science changes our lives.", "phraseTranslation": "Наука меняет нашу жизнь.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-2", "english": "Discovery", "translation": "Открытие", "phrase": "It was a great discovery.", "phraseTranslation": "Это было великое открытие.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-3", "english": "Invention", "translation": "Изобретение", "phrase": "The telephone is a useful invention.", "phraseTranslation": "Телефон - полезное изобретение.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-4", "english": "Research", "translation": "Исследование", "phrase": "Scientists do research.", "phraseTranslation": "Ученые проводят исследования.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-5", "english": "Experiment", "translation": "Эксперимент", "phrase": "We did an experiment.", "phraseTranslation": "Мы провели эксперимент.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-6", "english": "Theory", "translation": "Теория", "phrase": "This theory is correct.", "phraseTranslation": "Эта теория верна.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-7", "english": "Evidence", "translation": "Доказательство", "phrase": "We need more evidence.", "phraseTranslation": "Нам нужно больше доказательств.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-8", "english": "Laboratory", "translation": "Лаборатория", "phrase": "He works in a laboratory.", "phraseTranslation": "Он работает в лаборатории.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-9", "english": "Scientist", "translation": "Ученый", "phrase": "She is a famous scientist.", "phraseTranslation": "Она известный ученый.", "category": "science", "difficulty": 4 },
+            { "id": "8-3-10", "english": "Breakthrough", "translation": "Прорыв", "phrase": "It was a scientific breakthrough.", "phraseTranslation": "Это был научный прорыв.", "category": "science", "difficulty": 4 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Технологии будущего",
+          "words": [
+            { "id": "8-4-1", "english": "Artificial intelligence", "translation": "Искусственный интеллект", "phrase": "AI is developing fast.", "phraseTranslation": "ИИ развивается быстро.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-2", "english": "Robot", "translation": "Робот", "phrase": "Robots help people.", "phraseTranslation": "Роботы помогают людям.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-3", "english": "Innovation", "translation": "Инновация", "phrase": "Innovation drives progress.", "phraseTranslation": "Инновации движут прогресс.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-4", "english": "Device", "translation": "Устройство", "phrase": "This device is useful.", "phraseTranslation": "Это устройство полезное.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-5", "english": "Software", "translation": "Программное обеспечение", "phrase": "I develop software.", "phraseTranslation": "Я разрабатываю ПО.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-6", "english": "Hardware", "translation": "Аппаратное обеспечение", "phrase": "The hardware is modern.", "phraseTranslation": "Аппаратное обеспечение современное.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-7", "english": "Virtual reality", "translation": "Виртуальная реальность", "phrase": "VR is very popular.", "phraseTranslation": "ВР очень популярна.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-8", "english": "Space exploration", "translation": "Исследование космоса", "phrase": "Space exploration is expensive.", "phraseTranslation": "Исследование космоса дорогое.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-9", "english": "Satellite", "translation": "Спутник", "phrase": "The satellite is in orbit.", "phraseTranslation": "Спутник на орбите.", "category": "technology", "difficulty": 4 },
+            { "id": "8-4-10", "english": "Future", "translation": "Будущее", "phrase": "The future is unpredictable.", "phraseTranslation": "Будущее непредсказуемо.", "category": "technology", "difficulty": 4 }
+          ]
+        }
+      }
+    },
+    "9": {
+      "className": "9 класс",
+      "level": "B2",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Литература и искусство",
+          "words": [
+            { "id": "9-1-1", "english": "Literature", "translation": "Литература", "phrase": "English literature is rich.", "phraseTranslation": "Английская литература богата.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-2", "english": "Novel", "translation": "Роман", "phrase": "I read an interesting novel.", "phraseTranslation": "Я прочитал интересный роман.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-3", "english": "Author", "translation": "Автор", "phrase": "Shakespeare is a famous author.", "phraseTranslation": "Шекспир - известный автор.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-4", "english": "Character", "translation": "Персонаж", "phrase": "The main character is brave.", "phraseTranslation": "Главный персонаж смелый.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-5", "english": "Plot", "translation": "Сюжет", "phrase": "The plot is exciting.", "phraseTranslation": "Сюжет увлекательный.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-6", "english": "Painting", "translation": "Картина", "phrase": "This painting is beautiful.", "phraseTranslation": "Эта картина красивая.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-7", "english": "Sculpture", "translation": "Скульптура", "phrase": "The sculpture is impressive.", "phraseTranslation": "Скульптура впечатляет.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-8", "english": "Masterpiece", "translation": "Шедевр", "phrase": "It is a true masterpiece.", "phraseTranslation": "Это настоящий шедевр.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-9", "english": "Inspiration", "translation": "Вдохновение", "phrase": "Nature is my inspiration.", "phraseTranslation": "Природа - мое вдохновение.", "category": "art", "difficulty": 5 },
+            { "id": "9-1-10", "english": "Creative", "translation": "Творческий", "phrase": "She is a creative person.", "phraseTranslation": "Она творческий человек.", "category": "art", "difficulty": 5 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Подростковые проблемы",
+          "words": [
+            { "id": "9-2-1", "english": "Generation gap", "translation": "Разрыв поколений", "phrase": "The generation gap is real.", "phraseTranslation": "Разрыв поколений реален.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-2", "english": "Peer pressure", "translation": "Давление сверстников", "phrase": "Peer pressure can be harmful.", "phraseTranslation": "Давление сверстников может быть вредным.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-3", "english": "Self-esteem", "translation": "Самооценка", "phrase": "I have high self-esteem.", "phraseTranslation": "У меня высокая самооценка.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-4", "english": "Confidence", "translation": "Уверенность", "phrase": "You need confidence.", "phraseTranslation": "Тебе нужна уверенность.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-5", "english": "Independence", "translation": "Независимость", "phrase": "I want independence.", "phraseTranslation": "Я хочу независимости.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-6", "english": "Relationship", "translation": "Отношения", "phrase": "We have good relationships.", "phraseTranslation": "У нас хорошие отношения.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-7", "english": "Argument", "translation": "Спор", "phrase": "We had an argument.", "phraseTranslation": "У нас был спор.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-8", "english": "Compromise", "translation": "Компромисс", "phrase": "We reached a compromise.", "phraseTranslation": "Мы достигли компромисса.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-9", "english": "Support", "translation": "Поддержка", "phrase": "Thank you for your support.", "phraseTranslation": "Спасибо за твою поддержку.", "category": "teen", "difficulty": 5 },
+            { "id": "9-2-10", "english": "Understanding", "translation": "Понимание", "phrase": "Mutual understanding is important.", "phraseTranslation": "Взаимопонимание важно.", "category": "teen", "difficulty": 5 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Выбор профессии и образование",
+          "words": [
+            { "id": "9-3-1", "english": "Higher education", "translation": "Высшее образование", "phrase": "I want higher education.", "phraseTranslation": "Я хочу высшее образование.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-2", "english": "University", "translation": "Университет", "phrase": "I study at university.", "phraseTranslation": "Я учусь в университете.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-3", "english": "Degree", "translation": "Степень", "phrase": "I have a bachelor's degree.", "phraseTranslation": "У меня степень бакалавра.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-4", "english": "Scholarship", "translation": "Стипендия", "phrase": "I got a scholarship.", "phraseTranslation": "Я получил стипендию.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-5", "english": "Entrance exam", "translation": "Вступительный экзамен", "phrase": "I passed the entrance exam.", "phraseTranslation": "Я сдал вступительный экзамен.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-6", "english": "Major", "translation": "Специальность", "phrase": "My major is economics.", "phraseTranslation": "Моя специальность - экономика.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-7", "english": "Internship", "translation": "Стажировка", "phrase": "I have an internship.", "phraseTranslation": "У меня стажировка.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-8", "english": "Resume", "translation": "Резюме", "phrase": "I wrote a resume.", "phraseTranslation": "Я написал резюме.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-9", "english": "Interview", "translation": "Собеседование", "phrase": "I have a job interview.", "phraseTranslation": "У меня собеседование.", "category": "education", "difficulty": 5 },
+            { "id": "9-3-10", "english": "Opportunity", "translation": "Возможность", "phrase": "This is a great opportunity.", "phraseTranslation": "Это отличная возможность.", "category": "education", "difficulty": 5 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Подготовка к экзаменам",
+          "words": [
+            { "id": "9-4-1", "english": "Exam", "translation": "Экзамен", "phrase": "I am preparing for an exam.", "phraseTranslation": "Я готовлюсь к экзамену.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-2", "english": "Test", "translation": "Тест", "phrase": "The test was difficult.", "phraseTranslation": "Тест был сложным.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-3", "english": "Pass", "translation": "Сдать", "phrase": "I passed the exam.", "phraseTranslation": "Я сдал экзамен.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-4", "english": "Fail", "translation": "Провалить", "phrase": "I don't want to fail.", "phraseTranslation": "Я не хочу провалить.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-5", "english": "Grade", "translation": "Оценка", "phrase": "I got a good grade.", "phraseTranslation": "Я получил хорошую оценку.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-6", "english": "Revise", "translation": "Повторять материал", "phrase": "I need to revise for the exam.", "phraseTranslation": "Мне нужно повторить материал к экзамену.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-7", "english": "Prepare", "translation": "Готовиться", "phrase": "I prepare carefully.", "phraseTranslation": "Я тщательно готовлюсь.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-8", "english": "Knowledge", "translation": "Знание", "phrase": "Knowledge is power.", "phraseTranslation": "Знание - сила.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-9", "english": "Skill", "translation": "Навык", "phrase": "I improved my skills.", "phraseTranslation": "Я улучшил свои навыки.", "category": "exam", "difficulty": 5 },
+            { "id": "9-4-10", "english": "Achievement", "translation": "Достижение", "phrase": "It is a great achievement.", "phraseTranslation": "Это великое достижение.", "category": "exam", "difficulty": 5 }
+          ]
+        }
+      }
+    },
+    "10": {
+      "className": "10 класс",
+      "level": "B2+",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Политика и экономика",
+          "words": [
+            { "id": "10-1-1", "english": "Politics", "translation": "Политика", "phrase": "Politics affects our lives.", "phraseTranslation": "Политика влияет на нашу жизнь.", "category": "politics", "difficulty": 5 },
+            { "id": "10-1-2", "english": "Economy", "translation": "Экономика", "phrase": "The economy is growing.", "phraseTranslation": "Экономика растет.", "category": "economy", "difficulty": 5 },
+            { "id": "10-1-3", "english": "Democracy", "translation": "Демократия", "phrase": "We live in a democracy.", "phraseTranslation": "Мы живем в демократии.", "category": "politics", "difficulty": 5 },
+            { "id": "10-1-4", "english": "Election", "translation": "Выборы", "phrase": "The election was fair.", "phraseTranslation": "Выборы были честными.", "category": "politics", "difficulty": 5 },
+            { "id": "10-1-5", "english": "President", "translation": "Президент", "phrase": "The president made a speech.", "phraseTranslation": "Президент выступил с речью.", "category": "politics", "difficulty": 5 },
+            { "id": "10-1-6", "english": "Parliament", "translation": "Парламент", "phrase": "Parliament passed the law.", "phraseTranslation": "Парламент принял закон.", "category": "politics", "difficulty": 5 },
+            { "id": "10-1-7", "english": "Inflation", "translation": "Инфляция", "phrase": "Inflation is high.", "phraseTranslation": "Инфляция высокая.", "category": "economy", "difficulty": 5 },
+            { "id": "10-1-8", "english": "Investment", "translation": "Инвестиция", "phrase": "It is a good investment.", "phraseTranslation": "Это хорошая инвестиция.", "category": "economy", "difficulty": 5 },
+            { "id": "10-1-9", "english": "Budget", "translation": "Бюджет", "phrase": "The budget is balanced.", "phraseTranslation": "Бюджет сбалансирован.", "category": "economy", "difficulty": 5 },
+            { "id": "10-1-10", "english": "Trade", "translation": "Торговля", "phrase": "International trade is important.", "phraseTranslation": "Международная торговля важна.", "category": "economy", "difficulty": 5 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Международные отношения",
+          "words": [
+            { "id": "10-2-1", "english": "Diplomacy", "translation": "Дипломатия", "phrase": "Diplomacy solves conflicts.", "phraseTranslation": "Дипломатия решает конфликты.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-2", "english": "Negotiation", "translation": "Переговоры", "phrase": "The negotiations were successful.", "phraseTranslation": "Переговоры были успешными.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-3", "english": "Agreement", "translation": "Соглашение", "phrase": "We signed an agreement.", "phraseTranslation": "Мы подписали соглашение.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-4", "english": "Treaty", "translation": "Договор", "phrase": "The treaty was signed.", "phraseTranslation": "Договор был подписан.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-5", "english": "Alliance", "translation": "Союз", "phrase": "The countries formed an alliance.", "phraseTranslation": "Страны создали союз.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-6", "english": "Conflict", "translation": "Конфликт", "phrase": "We must avoid conflicts.", "phraseTranslation": "Мы должны избегать конфликтов.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-7", "english": "Embassy", "translation": "Посольство", "phrase": "The embassy is in the capital.", "phraseTranslation": "Посольство находится в столице.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-8", "english": "Ambassador", "translation": "Посол", "phrase": "The ambassador arrived.", "phraseTranslation": "Посол прибыл.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-9", "english": "Summit", "translation": "Саммит", "phrase": "The summit was productive.", "phraseTranslation": "Саммит был продуктивным.", "category": "relations", "difficulty": 5 },
+            { "id": "10-2-10", "english": "Globalization", "translation": "Глобализация", "phrase": "Globalization connects countries.", "phraseTranslation": "Глобализация соединяет страны.", "category": "relations", "difficulty": 5 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Философия и этика",
+          "words": [
+            { "id": "10-3-1", "english": "Philosophy", "translation": "Философия", "phrase": "Philosophy makes us think.", "phraseTranslation": "Философия заставляет нас думать.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-2", "english": "Ethics", "translation": "Этика", "phrase": "Ethics is important.", "phraseTranslation": "Этика важна.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-3", "english": "Morality", "translation": "Мораль", "phrase": "We follow moral values.", "phraseTranslation": "Мы следуем моральным ценностям.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-4", "english": "Value", "translation": "Ценность", "phrase": "Family values are important.", "phraseTranslation": "Семейные ценности важны.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-5", "english": "Principle", "translation": "Принцип", "phrase": "I follow my principles.", "phraseTranslation": "Я следую своим принципам.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-6", "english": "Conscience", "translation": "Совесть", "phrase": "My conscience is clear.", "phraseTranslation": "Моя совесть чиста.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-7", "english": "Wisdom", "translation": "Мудрость", "phrase": "Wisdom comes with age.", "phraseTranslation": "Мудрость приходит с возрастом.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-8", "english": "Truth", "translation": "Истина", "phrase": "The truth will come out.", "phraseTranslation": "Истина выйдет наружу.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-9", "english": "Belief", "translation": "Вера", "phrase": "I believe in goodness.", "phraseTranslation": "Я верю в добро.", "category": "philosophy", "difficulty": 5 },
+            { "id": "10-3-10", "english": "Meaning of life", "translation": "Смысл жизни", "phrase": "What is the meaning of life?", "phraseTranslation": "В чем смысл жизни?", "category": "philosophy", "difficulty": 5 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Медиа и коммуникации",
+          "words": [
+            { "id": "10-4-1", "english": "Communication", "translation": "Коммуникация", "phrase": "Communication is essential.", "phraseTranslation": "Коммуникация необходима.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-2", "english": "Broadcast", "translation": "Транслировать", "phrase": "The news is broadcast live.", "phraseTranslation": "Новости транслируются в прямом эфире.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-3", "english": "Journalist", "translation": "Журналист", "phrase": "The journalist wrote an article.", "phraseTranslation": "Журналист написал статью.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-4", "english": "Editor", "translation": "Редактор", "phrase": "The editor approved the article.", "phraseTranslation": "Редактор одобрил статью.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-5", "english": "Publisher", "translation": "Издатель", "phrase": "The publisher released the book.", "phraseTranslation": "Издатель выпустил книгу.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-6", "english": "Audience", "translation": "Аудитория", "phrase": "The audience was large.", "phraseTranslation": "Аудитория была большой.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-7", "english": "Media literacy", "translation": "Медиаграмотность", "phrase": "Media literacy is important.", "phraseTranslation": "Медиаграмотность важна.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-8", "english": "Fake news", "translation": "Фейковые новости", "phrase": "We must fight fake news.", "phraseTranslation": "Мы должны бороться с фейковыми новостями.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-9", "english": "Censorship", "translation": "Цензура", "phrase": "Censorship limits freedom.", "phraseTranslation": "Цензура ограничивает свободу.", "category": "media", "difficulty": 5 },
+            { "id": "10-4-10", "english": "Freedom of speech", "translation": "Свобода слова", "phrase": "Freedom of speech is essential.", "phraseTranslation": "Свобода слова необходима.", "category": "media", "difficulty": 5 }
+          ]
+        }
+      }
+    },
+    "11": {
+      "className": "11 класс",
+      "level": "C1",
+      "quarters": {
+        "1": {
+          "quarterName": "1 четверть",
+          "period": "Сентябрь – Октябрь",
+          "theme": "Подготовка к ЕГЭ: сложные темы",
+          "words": [
+            { "id": "11-1-1", "english": "Controversial", "translation": "Спорный", "phrase": "It is a controversial issue.", "phraseTranslation": "Это спорный вопрос.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-2", "english": "Significant", "translation": "Значительный", "phrase": "It is a significant change.", "phraseTranslation": "Это значительное изменение.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-3", "english": "Essential", "translation": "Существенный", "phrase": "It is essential to know.", "phraseTranslation": "Существенно знать это.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-4", "english": "Fundamental", "translation": "Фундаментальный", "phrase": "It is a fundamental right.", "phraseTranslation": "Это фундаментальное право.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-5", "english": "Comprehensive", "translation": "Всеобъемлющий", "phrase": "We need a comprehensive approach.", "phraseTranslation": "Нам нужен всеобъемлющий подход.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-6", "english": "Sophisticated", "translation": "Изысканный", "phrase": "It is a sophisticated system.", "phraseTranslation": "Это сложная система.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-7", "english": "Outstanding", "translation": "Выдающийся", "phrase": "She is an outstanding student.", "phraseTranslation": "Она выдающаяся студентка.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-8", "english": "Remarkable", "translation": "Замечательный", "phrase": "It is a remarkable achievement.", "phraseTranslation": "Это замечательное достижение.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-9", "english": "Influential", "translation": "Влиятельный", "phrase": "He is an influential person.", "phraseTranslation": "Он влиятельный человек.", "category": "advanced", "difficulty": 5 },
+            { "id": "11-1-10", "english": "Beneficial", "translation": "Полезный", "phrase": "It is beneficial for health.", "phraseTranslation": "Это полезно для здоровья.", "category": "advanced", "difficulty": 5 }
+          ]
+        },
+        "2": {
+          "quarterName": "2 четверть",
+          "period": "Ноябрь – Декабрь",
+          "theme": "Эссе и аргументация",
+          "words": [
+            { "id": "11-2-1", "english": "Argue", "translation": "Аргументировать", "phrase": "I can argue this point.", "phraseTranslation": "Я могу аргументировать эту точку зрения.", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-2", "english": "Claim", "translation": "Утверждать", "phrase": "Scientists claim that...", "phraseTranslation": "Ученые утверждают, что...", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-3", "english": "Evidence", "translation": "Доказательство", "phrase": "There is strong evidence.", "phraseTranslation": "Есть сильные доказательства.", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-4", "english": "Counterargument", "translation": "Контраргумент", "phrase": "We must consider counterarguments.", "phraseTranslation": "Мы должны учитывать контраргументы.", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-5", "english": "Conclusion", "translation": "Заключение", "phrase": "In conclusion, I believe...", "phraseTranslation": "В заключение, я считаю...", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-6", "english": "Furthermore", "translation": "Более того", "phrase": "Furthermore, it is important...", "phraseTranslation": "Более того, важно...", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-7", "english": "However", "translation": "Однако", "phrase": "However, there are problems.", "phraseTranslation": "Однако есть проблемы.", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-8", "english": "Therefore", "translation": "Поэтому", "phrase": "Therefore, we must act.", "phraseTranslation": "Поэтому мы должны действовать.", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-9", "english": "Moreover", "translation": "Кроме того", "phrase": "Moreover, it is cheap.", "phraseTranslation": "Кроме того, это дешево.", "category": "essay", "difficulty": 5 },
+            { "id": "11-2-10", "english": "In my opinion", "translation": "По моему мнению", "phrase": "In my opinion, this is true.", "phraseTranslation": "По моему мнению, это правда.", "category": "essay", "difficulty": 5 }
+          ]
+        },
+        "3": {
+          "quarterName": "3 четверть",
+          "period": "Январь – Февраль",
+          "theme": "Актуальные мировые проблемы",
+          "words": [
+            { "id": "11-3-1", "english": "Sustainable development", "translation": "Устойчивое развитие", "phrase": "We need sustainable development.", "phraseTranslation": "Нам нужно устойчивое развитие.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-2", "english": "Climate change", "translation": "Изменение климата", "phrase": "Climate change is a threat.", "phraseTranslation": "Изменение климата - угроза.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-3", "english": "Renewable energy", "translation": "Возобновляемая энергия", "phrase": "We use renewable energy.", "phraseTranslation": "Мы используем возобновляемую энергию.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-4", "english": "Carbon footprint", "translation": "Углеродный след", "phrase": "Reduce your carbon footprint.", "phraseTranslation": "Уменьши свой углеродный след.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-5", "english": "Biodiversity", "translation": "Биоразнообразие", "phrase": "Biodiversity is decreasing.", "phraseTranslation": "Биоразнообразие уменьшается.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-6", "english": "Migration", "translation": "Миграция", "phrase": "Migration is a global issue.", "phraseTranslation": "Миграция - глобальная проблема.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-7", "english": "Refugee", "translation": "Беженец", "phrase": "Refugees need help.", "phraseTranslation": "Беженцам нужна помощь.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-8", "english": "Human rights", "translation": "Права человека", "phrase": "We protect human rights.", "phraseTranslation": "Мы защищаем права человека.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-9", "english": "Equality", "translation": "Равенство", "phrase": "We strive for equality.", "phraseTranslation": "Мы стремимся к равенству.", "category": "global", "difficulty": 5 },
+            { "id": "11-3-10", "english": "Tolerance", "translation": "Толерантность", "phrase": "Tolerance is important.", "phraseTranslation": "Толерантность важна.", "category": "global", "difficulty": 5 }
+          ]
+        },
+        "4": {
+          "quarterName": "4 четверть",
+          "period": "Апрель – Май",
+          "theme": "Будущее и самореализация",
+          "words": [
+            { "id": "11-4-1", "english": "Self-realization", "translation": "Самореализация", "phrase": "I want self-realization.", "phraseTranslation": "Я хочу самореализации.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-2", "english": "Goal", "translation": "Цель", "phrase": "I have a clear goal.", "phraseTranslation": "У меня четкая цель.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-3", "english": "Ambition", "translation": "Амбиция", "phrase": "I have big ambitions.", "phraseTranslation": "У меня большие амбиции.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-4", "english": "Success", "translation": "Успех", "phrase": "I want to achieve success.", "phraseTranslation": "Я хочу достичь успеха.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-5", "english": "Failure", "translation": "Неудача", "phrase": "Failure is part of learning.", "phraseTranslation": "Неудача - часть обучения.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-6", "english": "Perseverance", "translation": "Настойчивость", "phrase": "Perseverance leads to success.", "phraseTranslation": "Настойчивость ведет к успеху.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-7", "english": "Determination", "translation": "Решимость", "phrase": "I have strong determination.", "phraseTranslation": "У меня сильная решимость.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-8", "english": "Challenge", "translation": "Вызов", "phrase": "I accept the challenge.", "phraseTranslation": "Я принимаю вызов.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-9", "english": "Potential", "translation": "Потенциал", "phrase": "You have great potential.", "phraseTranslation": "У тебя большой потенциал.", "category": "future", "difficulty": 5 },
+            { "id": "11-4-10", "english": "Dream", "translation": "Мечта", "phrase": "Follow your dreams.", "phraseTranslation": "Следуй за своими мечтами.", "category": "future", "difficulty": 5 }
+          ]
+        }
+      }
+    }
+  }
+}

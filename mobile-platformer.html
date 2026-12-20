@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Super English Mario</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { 
+  width:100%; height:100%; overflow:hidden; 
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:#000;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#gameCanvas { 
+  display:block; 
+  width:100%; 
+  height:100%;
+  background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+}
+/* Тач-контролы */
+.touch-controls {
+  position:fixed;
+  bottom:20px;
+  left:0;
+  right:0;
+  display:flex;
+  justify-content:space-between;
+  padding:0 20px;
+  pointer-events:none;
+  z-index:100;
+}
+.touch-btn {
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  border:3px solid rgba(255,255,255,0.6);
+  color:white;
+  font-size:28px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:auto;
+  touch-action:none;
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+.touch-btn:active {
+  background:rgba(255,255,255,0.6);
+  transform:scale(0.95);
+}
+.touch-btn.mic {
+  width:90px;
+  height:90px;
+  background:rgba(255,100,100,0.5);
+  border-color:rgba(255,100,100,0.8);
+  font-size:36px;
+}
+.touch-btn.mic.listening {
+  background:rgba(255,50,50,0.8);
+  animation:pulse 1s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.1); }
+}
+/* HUD */
+.hud {
+  position:fixed;
+  top:10px;
+  left:10px;
+  right:10px;
+  background:rgba(255,255,255,0.9);
+  padding:10px 15px;
+  border-radius:12px;
+  font-size:14px;
+  z-index:100;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.hud .score { font-size:18px; font-weight:bold; color:#667eea; }
+.hud .task { color:#333; margin-top:4px; font-size:13px; }
+.hud .progress { margin-top:6px; background:#e0e0e0; border-radius:6px; height:8px; overflow:hidden; }
+.hud .progress-fill { height:100%; background:linear-gradient(90deg,#667eea,#764ba2); transition:width 0.3s; }
+/* Экраны */
+.screen {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  padding:20px;
+  z-index:200;
+}
+.screen h1 { font-size:32px; margin-bottom:15px; }
+.screen p { font-size:16px; margin-bottom:20px; max-width:400px; }
+.screen select {
+  padding:12px 20px;
+  font-size:16px;
+  border-radius:10px;
+  border:2px solid #667eea;
+  margin:10px;
+  min-width:250px;
+  background:white;
+  color:#333;
+}
+.screen button {
+  padding:14px 40px;
+  font-size:18px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:white;
+  cursor:pointer;
+  margin-top:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+.screen button:active { transform:scale(0.95); }
+/* Обратная связь */
+.feedback {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:48px;
+  font-weight:bold;
+  opacity:0;
+  pointer-events:none;
+  text-shadow:0 0 20px rgba(0,0,0,0.8);
+  transition:opacity 0.3s;
+  z-index:150;
+}
+.feedback.show { opacity:1; }
+.feedback.ok { color:#00ff88; }
+.feedback.bad { color:#ff4466; }
+/* Голосовой барьер */
+.speech-bubble {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:20px 30px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+  text-align:center;
+  z-index:120;
+  display:none;
+  min-width:280px;
+}
+.speech-bubble.show { display:block; }
+.speech-bubble .word { font-size:28px; font-weight:bold; color:#333; margin-bottom:10px; }
+.speech-bubble .hint { font-size:14px; color:#666; margin-bottom:15px; }
+.speech-bubble .status { font-size:16px; color:#667eea; min-height:24px; }
+/* Звёзды */
+.stars { font-size:40px; margin:15px 0; }
+.star { color:#ddd; }
+.star.filled { color:#FFD93D; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+
+<!-- HUD -->
+<div class="hud" id="hud" style="display:none;">
+  <div class="score">⭐ <span id="score">0</span> | ❤️ <span id="lives">3</span></div>
+  <div class="task" id="task">Загрузка...</div>
+  <div class="progress"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<!-- Тач-контролы -->
+<div class="touch-controls" id="touchControls" style="display:none;">
+  <div style="display:flex; gap:15px;">
+    <div class="touch-btn" id="btnLeft">◀</div>
+    <div class="touch-btn" id="btnRight">▶</div>
+  </div>
+  <div style="display:flex; gap:15px;">
+    <div class="touch-btn mic" id="btnMic">🎤</div>
+    <div class="touch-btn" id="btnJump">▲</div>
+  </div>
+</div>
+
+<!-- Обратная связь -->
+<div class="feedback" id="feedback"></div>
+
+<!-- Голосовой барьер -->
+<div class="speech-bubble" id="speechBubble">
+  <div class="word" id="bubbleWord">Слово</div>
+  <div class="hint" id="bubbleHint">Перевод</div>
+  <div class="status" id="bubbleStatus">Нажмите 🎤 и произнесите</div>
+</div>
+
+<!-- Стартовый экран -->
+<div class="screen" id="startScreen">
+  <h1>🏃 Super English Mario</h1>
+  <p>Мобильный платформер с голосовым управлением. Произносите английские слова, чтобы проходить барьеры!</p>
+  <select id="classSelect">
+    <option value="2">2 класс — Знакомство</option>
+    <option value="3">3 класс — Школа</option>
+    <option value="4">4 класс — Путешествия</option>
+    <option value="5">5 класс — Хобби</option>
+    <option value="6">6 класс — Повседневная жизнь</option>
+    <option value="7">7 класс — СМИ и экология</option>
+    <option value="8">8 класс — Общество и наука</option>
+    <option value="9">9 класс — Литература</option>
+    <option value="10">10 класс — Политика</option>
+    <option value="11">11 класс — ЕГЭ</option>
+  </select>
+  <select id="quarterSelect">
+    <option value="1">1 четверть</option>
+    <option value="2">2 четверть</option>
+    <option value="3">3 четверть</option>
+    <option value="4">4 четверть</option>
+  </select>
+  <button id="startBtn">🚀 Начать уровень</button>
+  <p style="font-size:12px; margin-top:20px; opacity:0.7;">
+    Управление: ◀▶ — движение, ▲ — прыжок, 🎤 — произнести слово
+  </p>
+</div>
+
+<!-- Экран победы -->
+<div class="screen" id="winScreen" style="display:none;">
+  <h1 id="winTitle">🎉 Уровень пройден!</h1>
+  <div class="stars" id="starsDisplay">
+    <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+  </div>
+  <p id="winText">Отличная работа!</p>
+  <div style="font-size:20px; margin:15px;">⭐ Очки: <span id="finalScore">0</span></div>
+  <button id="nextBtn">➡️ Следующий уровень</button>
+</div>
+
+<script src="js/EnglishLearningDB.js"></script>
+<script>
+/* ============================================================
+   MOBILE PLATFORMER — Super English Mario
+   ============================================================ */
+
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+// Адаптивный размер canvas
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+// ---------- ФИЗИКА ----------
+const PHYS = {
+  gravity: 0.6,
+  jumpPower: 13,
+  maxSpeed: 5,
+  accel: 0.8,
+  friction: 0.85,
+};
+
+// ---------- СОСТОЯНИЕ ----------
+const state = {
+  classNum: '2',
+  quarter: '1',
+  score: 0,
+  lives: 3,
+  errors: 0,
+  running: false,
+  camera: { x: 0, y: 0 },
+  worldWidth: 0,
+  barriers: [],
+  platforms: [],
+  decorations: [],
+  finishX: 0,
+  currentBarrier: 0,
+  totalBarriers: 0,
+};
+
+// ---------- ИГРОК ----------
+const player = {
+  x: 100, y: 400, w: 40, h: 60,
+  vx: 0, vy: 0,
+  onGround: false,
+  facing: 1,
+  color: '#FF6B6B',
+};
+
+// ---------- ВВОД ----------
+const input = { left: false, right: false, jump: false, mic: false };
+
+// Тач-события
+function setupTouch(id, key) {
+  const btn = document.getElementById(id);
+  btn.addEventListener('touchstart', e => { e.preventDefault(); input[key] = true; });
+  btn.addEventListener('touchend', e => { e.preventDefault(); input[key] = false; });
+  btn.addEventListener('mousedown', e => { input[key] = true; });
+  btn.addEventListener('mouseup', e => { input[key] = false; });
+}
+setupTouch('btnLeft', 'left');
+setupTouch('btnRight', 'right');
+setupTouch('btnJump', 'jump');
+setupTouch('btnMic', 'mic');
+
+// Клавиатура (для тестирования на ПК)
+window.addEventListener('keydown', e => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = true;
+  if (e.code === 'KeyM') input.mic = true;
+});
+window.addEventListener('keyup', e => {
+  if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
+  if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = false;
+  if (e.code === 'KeyM') input.mic = false;
+});
+
+// ---------- РАСПОЗНАВАНИЕ РЕЧИ ----------
+const speech = {
+  recognition: null,
+  listening: false,
+  currentWord: null,
+  init() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      console.warn('Speech API недоступен');
+      return false;
+    }
+    this.recognition = new SR();
+    this.recognition.lang = 'en-US';
+    this.recognition.continuous = false;
+    this.recognition.interimResults = false;
+    
+    this.recognition.onresult = (e) => {
+      const spoken = e.results[0][0].transcript.toLowerCase().trim();
+      this.checkAnswer(spoken);
+    };
+    this.recognition.onerror = (e) => {
+      console.error('Speech error:', e.error);
+      this.stopListening();
+      document.getElementById('bubbleStatus').textContent = 'Ошибка. Попробуйте ещё раз.';
+    };
+    this.recognition.onend = () => {
+      this.listening = false;
+      document.getElementById('btnMic').classList.remove('listening');
+    };
+    return true;
+  },
+  startListening(word) {
+    if (!this.recognition) return;
+    this.currentWord = word;
+    this.listening = true;
+    document.getElementById('btnMic').classList.add('listening');
+    document.getElementById('bubbleStatus').textContent = '🎧 Слушаю...';
+    try {
+      this.recognition.start();
+    } catch (e) {
+      console.error(e);
+    }
+  },
+  stopListening() {
+    this.listening = false;
+    document.getElementById('btnMic').classList.remove('listening');
+    try {
+      if (this.recognition) this.recognition.stop();
+    } catch (e) {}
+  },
+  checkAnswer(spoken) {
+    if (!this.currentWord) return;
+    const correct = this.currentWord.english.toLowerCase().replace(/[.,!?]/g, '').trim();
+    const s = spoken.replace(/[.,!?]/g, '').trim();
+    
+    if (s === correct || s.includes(correct) || this.calculateSimilarity(s, correct) > 0.8) {
+      this.handleCorrect();
+    } else {
+      this.handleWrong();
+    }
+  },
+  calculateSimilarity(str1, str2) {
+    const longer = str1.length > str2.length ? str1 : str2;
+    const shorter = str1.length > str2.length ? str2 : str1;
+    if (longer.length === 0) return 1;
+    const costs = [];
+    for (let i = 0; i <= longer.length; i++) {
+      let lastValue = i;
+      for (let j = 0; j <= shorter.length; j++) {
+        if (i === 0) costs[j] = j;
+        else if (j > 0) {
+          let nv = costs[j-1];
+          if (longer.charAt(i-1) !== shorter.charAt(j-1)) nv = Math.min(Math.min(nv, lastValue), costs[j]) + 1;
+          costs[j-1] = lastValue;
+          lastValue = nv;
+        }
+      }
+      if (i > 0) costs[shorter.length] = lastValue;
+    }
+    return (longer.length - costs[shorter.length]) / longer.length;
+  },
+  handleCorrect() {
+    this.stopListening();
+    state.score += 10;
+    document.getElementById('score').textContent = state.score;
+    showFeedback('✓ Верно!', 'ok');
+    document.getElementById('speechBubble').classList.remove('show');
+    state.barriers[state.currentBarrier].passed = true;
+    state.currentBarrier++;
+    updateProgress();
+    if (state.currentBarrier >= state.totalBarriers) {
+      setTimeout(winLevel, 1000);
+    }
+  },
+  handleWrong() {
+    state.errors++;
+    document.getElementById('bubbleStatus').textContent = `✗ "${this.currentWord.english}". Попробуйте ещё раз.`;
+    showFeedback('✗ Неверно', 'bad');
+  }
+};
+
+// ---------- ЗАГРУЗКА БД ----------
+async function loadDB() {
+  const ok = await englishDB.loadFromFile('data/english_db.json');
+  if (!ok) { alert('Не удалось загрузить БД!'); return false; }
+  return true;
+}
+
+// ---------- ГЕНЕРАЦИЯ УРОВНЯ ----------
+function generateLevel(classNum, quarter) {
+  const words = englishDB.getWordsByQuarter(classNum, quarter);
+  if (words.length === 0) return null;
+
+  // Очищаем
+  state.barriers = [];
+  state.platforms = [];
+  state.decorations = [];
+
+  // Ширина мира зависит от количества слов
+  const barrierSpacing = 400;
+  state.worldWidth = words.length * barrierSpacing + 800;
+  state.finishX = state.worldWidth - 200;
+
+  // Пол
+  state.platforms.push({ x: 0, y: canvas.height - 60, w: state.worldWidth, h: 60, color: '#8B4513' });
+
+  // Платформы между барьерами
+  for (let i = 0; i < words.length; i++) {
+    const x = 300 + i * barrierSpacing;
+    // Случайные платформы
+    if (i % 2 === 0) {
+      state.platforms.push({ x: x + 100, y: canvas.height - 180, w: 120, h: 20, color: '#4CAF50' });
+    } else {
+      state.platforms.push({ x: x + 150, y: canvas.height - 220, w: 100, h: 20, color: '#4CAF50' });
+      state.platforms.push({ x: x + 50, y: canvas.height - 150, w: 80, h: 20, color: '#4CAF50' });
+    }
+  }
+
+  // Голосовые барьеры (стены со словами)
+  words.forEach((word, i) => {
+    state.barriers.push({
+      x: 500 + i * barrierSpacing,
+      y: canvas.height - 200,
+      w: 20,
+      h: 140,
+      word: word,
+      passed: false,
+      color: '#9E9E9E',
+    });
+  });
+
+  // Декорации (облака, кусты)
+  for (let i = 0; i < state.worldWidth / 200; i++) {
+    state.decorations.push({
+      x: i * 200 + Math.random() * 100,
+      y: Math.random() * 200 + 50,
+      type: 'cloud',
+      size: Math.random() * 30 + 20,
+    });
+  }
+
+  state.totalBarriers = words.length;
+  state.currentBarrier = 0;
+
+  // Сброс игрока
+  player.x = 100;
+  player.y = canvas.height - 200;
+  player.vx = 0;
+  player.vy = 0;
+  state.camera.x = 0;
+}
+
+function loadLevel(classNum, quarter) {
+  state.classNum = classNum;
+  state.quarter = quarter;
+  state.score = 0;
+  state.lives = 3;
+  state.errors = 0;
+  document.getElementById('score').textContent = '0';
+  document.getElementById('lives').textContent = '3';
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Пройдите все барьеры!`;
+  generateLevel(classNum, quarter);
+  updateProgress();
+  state.running = true;
+}
+
+function updateProgress() {
+  const progress = (state.currentBarrier / state.totalBarriers) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+}
+
+// ---------- ФИЗИКА ----------
+function updatePlayer() {
+  // Движение
+  if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
+  if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
+  player.vx *= PHYS.friction;
+  if (Math.abs(player.vx) > PHYS.maxSpeed) player.vx = Math.sign(player.vx) * PHYS.maxSpeed;
+  if (Math.abs(player.vx) < 0.1) player.vx = 0;
+
+  // Прыжок
+  if (input.jump && player.onGround) {
+    player.vy = -PHYS.jumpPower;
+    player.onGround = false;
+  }
+
+  // Гравитация
+  player.vy += PHYS.gravity;
+  if (player.vy > 15) player.vy = 15;
+
+  // Движение по X
+  player.x += player.vx;
+  for (const p of state.platforms) {
+    if (aabb(player, p)) {
+      if (player.vx > 0) player.x = p.x - player.w;
+      else if (player.vx < 0) player.x = p.x + p.w;
+      player.vx = 0;
+    }
+  }
+  // Барьеры (если не пройдены)
+  for (const b of state.barriers) {
+    if (b.passed) continue;
+    if (aabb(player, b)) {
+      if (player.vx > 0) player.x = b.x - player.w;
+      else if (player.vx < 0) player.x = b.x + b.w;
+      player.vx = 0;
+      // Показываем голосовой барьер
+      showSpeechBubble(b);
+    }
+  }
+
+  // Движение по Y
+  player.y += player.vy;
+  player.onGround = false;
+  for (const p of state.platforms) {
+    if (aabb(player, p)) {
+      if (player.vy > 0) { player.y = p.y - player.h; player.vy = 0; player.onGround = true; }
+      else if (player.vy < 0) { player.y = p.y + p.h; player.vy = 0; }
+    }
+  }
+
+  // Границы
+  if (player.x < 0) player.x = 0;
+  if (player.x > state.worldWidth - player.w) player.x = state.worldWidth - player.w;
+  if (player.y > canvas.height) {
+    // Упал — теряем жизнь
+    state.lives--;
+    document.getElementById('lives').textContent = state.lives;
+    if (state.lives <= 0) {
+      alert('Игра окончена!');
+      location.reload();
+    } else {
+      player.x = 100;
+      player.y = canvas.height - 200;
+      player.vy = 0;
+    }
+  }
+
+  // Камера следует за игроком
+  const targetCameraX = player.x - canvas.width / 3;
+  state.camera.x += (targetCameraX - state.camera.x) * 0.1;
+  if (state.camera.x < 0) state.camera.x = 0;
+  if (state.camera.x > state.worldWidth - canvas.width) state.camera.x = state.worldWidth - canvas.width;
+
+  // Проверка финиша
+  if (player.x >= state.finishX && state.currentBarrier >= state.totalBarriers) {
+    winLevel();
+  }
+}
+
+function aabb(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+// ---------- ГОЛОСОВОЙ БАРЬЕР ----------
+function showSpeechBubble(barrier) {
+  const bubble = document.getElementById('speechBubble');
+  document.getElementById('bubbleWord').textContent = barrier.word.translation;
+  document.getElementById('bubbleHint').textContent = `Переведите на английский`;
+  document.getElementById('bubbleStatus').textContent = 'Нажмите 🎤 и произнесите';
+  bubble.classList.add('show');
+}
+
+// Обработка нажатия на микрофон
+document.getElementById('btnMic').addEventListener('click', () => {
+  if (!state.running) return;
+  const barrier = state.barriers[state.currentBarrier];
+  if (!barrier || barrier.passed) return;
+  speech.startListening(barrier.word);
+});
+
+// ---------- РЕНДЕР ----------
+function render() {
+  // Фон
+  const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  sky.addColorStop(0, '#87CEEB');
+  sky.addColorStop(1, '#E0F6FF');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.translate(-state.camera.x, 0);
+
+  // Декорации
+  for (const d of state.decorations) {
+    if (d.type === 'cloud') {
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(d.x + d.size * 0.7, d.y + 5, d.size * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Платформы
+  for (const p of state.platforms) {
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = 'rgba(0,0,0,0.2)';
+    ctx.fillRect(p.x, p.y + p.h - 4, p.w, 4);
+  }
+
+  // Барьеры
+  for (const b of state.barriers) {
+    if (b.passed) {
+      ctx.globalAlpha = 0.3;
+    }
+    ctx.fillStyle = b.color;
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    // Слово над барьером
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(b.word.translation, b.x + b.w / 2, b.y - 10);
+    ctx.globalAlpha = 1;
+  }
+
+  // Финиш
+  ctx.fillStyle = '#FFD93D';
+  ctx.fillRect(state.finishX, canvas.height - 200, 60, 140);
+  ctx.fillStyle = '#333';
+  ctx.font = 'bold 20px Arial';
+  ctx.fillText('FINISH', state.finishX + 30, canvas.height - 210);
+
+  // Игрок
+  ctx.fillStyle = player.color;
+  ctx.fillRect(player.x, player.y, player.w, player.h);
+  // Голова
+  ctx.fillStyle = '#FFD93D';
+  ctx.beginPath();
+  ctx.arc(player.x + player.w / 2, player.y - 10, 18, 0, Math.PI * 2);
+  ctx.fill();
+  // Глаза
+  ctx.fillStyle = '#000';
+  const eo = player.facing > 0 ? 5 : -5;
+  ctx.beginPath();
+  ctx.arc(player.x + player.w / 2 + eo - 5, player.y - 12, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(player.x + player.w / 2 + eo + 5, player.y - 12, 3, 0, Math.PI * 2);
+  ctx.fill();
+  // Улыбка
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(player.x + player.w / 2 + eo, player.y - 5, 6, 0, Math.PI);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+// ---------- ОБРАТНАЯ СВЯЗЬ ----------
+function showFeedback(text, type) {
+  const el = document.getElementById('feedback');
+  el.textContent = text;
+  el.className = `feedback show ${type}`;
+  setTimeout(() => el.classList.remove('show'), 1200);
+}
+
+// ---------- ПОБЕДА ----------
+function winLevel() {
+  state.running = false;
+  document.getElementById('finalScore').textContent = state.score;
+  
+  // Звёзды
+  const stars = document.querySelectorAll('.star');
+  stars.forEach(s => s.classList.remove('filled'));
+  const starCount = state.errors === 0 ? 3 : state.errors <= 2 ? 2 : 1;
+  for (let i = 0; i < starCount; i++) {
+    stars[i].classList.add('filled');
+  }
+
+  document.getElementById('winScreen').style.display = 'flex';
+}
+
+// ---------- ИГРОВОЙ ЦИКЛ ----------
+function loop() {
+  if (state.running) {
+    updatePlayer();
+    render();
+  }
+  requestAnimationFrame(loop);
+}
+
+// ---------- СТАРТ ----------
+document.getElementById('startBtn').addEventListener('click', async () => {
+  const ok = await loadDB();
+  if (!ok) return;
+  
+  const classNum = document.getElementById('classSelect').value;
+  const quarter = document.getElementById('quarterSelect').value;
+  
+  // Инициализация распознавания речи
+  speech.init();
+  
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('hud').style.display = 'block';
+  document.getElementById('touchControls').style.display = 'flex';
+  
+  loadLevel(classNum, quarter);
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  let q = parseInt(state.quarter) + 1;
+  if (q > 4) {
+    q = 1;
+    let c = parseInt(state.classNum) + 1;
+    if (c > 11) {
+      alert('Поздравляем! Вы прошли всю игру!');
+      location.reload();
+      return;
+    }
+    state.classNum = c.toString();
+    document.getElementById('classSelect').value = state.classNum;
+  }
+  state.quarter = q.toString();
+  document.getElementById('quarterSelect').value = state.quarter;
+  document.getElementById('winScreen').style.display = 'none';
+  loadLevel(state.classNum, state.quarter);
+});
+
+loop();
+</script>
+</body>
+</html>
