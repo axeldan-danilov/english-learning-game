@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario v002</title>
+<title>Super English Mario v003</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { 
@@ -65,9 +65,18 @@ html, body {
   background:rgba(255,50,50,0.8);
   animation:pulse 1s infinite;
 }
+.touch-btn.mic.auto {
+  background:rgba(100,200,100,0.6);
+  border-color:rgba(100,200,100,0.9);
+  animation:autoPulse 2s infinite;
+}
 @keyframes pulse {
   0%,100% { transform:scale(1); }
   50% { transform:scale(1.1); }
+}
+@keyframes autoPulse {
+  0%,100% { transform:scale(1); box-shadow:0 0 10px rgba(100,200,100,0.5); }
+  50% { transform:scale(1.05); box-shadow:0 0 20px rgba(100,200,100,0.8); }
 }
 /* HUD */
 .hud {
@@ -200,9 +209,10 @@ html, body {
 
 <!-- Стартовый экран -->
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v002</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v003</span></h1>
   <p>Мобильный платформер с голосовым управлением. Произносите английские слова, чтобы проходить барьеры!</p>
-  <p style="font-size:14px; opacity:0.8; margin-top:-10px;">✨ Задания можно выполнять в любом порядке</p>
+  <p style="font-size:14px; opacity:0.8; margin-top:-10px;">✨ Подойдите к барьеру — задание появится автоматически</p>
+  <p style="font-size:14px; opacity:0.8; margin-top:-10px;">🎤 Микрофон включится сам — просто произнесите слово</p>
   <select id="classSelect">
     <option value="2">2 класс — Знакомство</option>
     <option value="3">3 класс — Школа</option>
@@ -223,7 +233,7 @@ html, body {
   </select>
   <button id="startBtn">🚀 Начать уровень</button>
   <p style="font-size:12px; margin-top:20px; opacity:0.7;">
-    Управление: ◀▶ — движение, ▲ — прыжок, 🎤 — произнести слово
+    Управление: ◀▶ — движение, ▲ — прыжок, 🎤 — произнести слово (или вручную)
   </p>
 </div>
 
@@ -241,8 +251,9 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v002
-   Исправлен баг рассинхрона заданий (любой порядок выполнения)
+   MOBILE PLATFORMER — Super English Mario v003
+   - Задание появляется при близости к барьеру (не нужно держать клавишу)
+   - Микрофон активируется автоматически при появлении задания
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -280,7 +291,8 @@ const state = {
   decorations: [],
   finishX: 0,
   totalBarriers: 0,
-  activeBarrier: null, // индекс барьера, с которым столкнулся игрок
+  activeBarrier: null,
+  autoListenTimer: null,
 };
 
 // ---------- ИГРОК ----------
@@ -345,11 +357,19 @@ const speech = {
     this.recognition.onerror = (e) => {
       console.error('Speech error:', e.error);
       this.stopListening();
-      document.getElementById('bubbleStatus').textContent = 'Ошибка. Попробуйте ещё раз.';
+      document.getElementById('bubbleStatus').textContent = 'Ошибка. Попробуйте ещё раз или нажмите 🎤 вручную.';
     };
     this.recognition.onend = () => {
-      this.listening = false;
-      document.getElementById('btnMic').classList.remove('listening');
+      // Если всё ещё слушаем и барьер активен — перезапускаем
+      if (this.listening && state.activeBarrier !== null) {
+        const barrier = state.barriers[state.activeBarrier];
+        if (barrier && !barrier.passed) {
+          setTimeout(() => this.startListening(barrier.word), 300);
+        }
+      } else {
+        this.listening = false;
+        document.getElementById('btnMic').classList.remove('listening', 'auto');
+      }
     };
     return true;
   },
@@ -357,8 +377,8 @@ const speech = {
     if (!this.recognition) return;
     this.currentWord = word;
     this.listening = true;
-    document.getElementById('btnMic').classList.add('listening');
-    document.getElementById('bubbleStatus').textContent = '🎧 Слушаю...';
+    document.getElementById('btnMic').classList.add('listening', 'auto');
+    document.getElementById('bubbleStatus').textContent = '🎧 Слушаю... Говорите!';
     try {
       this.recognition.start();
     } catch (e) {
@@ -367,7 +387,7 @@ const speech = {
   },
   stopListening() {
     this.listening = false;
-    document.getElementById('btnMic').classList.remove('listening');
+    document.getElementById('btnMic').classList.remove('listening', 'auto');
     try {
       if (this.recognition) this.recognition.stop();
     } catch (e) {}
@@ -409,13 +429,16 @@ const speech = {
     document.getElementById('score').textContent = state.score;
     showFeedback('✓ Верно!', 'ok');
     
-    // Помечаем активный барьер как пройденный (любой порядок!)
     if (state.activeBarrier !== null) {
       state.barriers[state.activeBarrier].passed = true;
       state.activeBarrier = null;
     }
     
     document.getElementById('speechBubble').classList.remove('show');
+    if (state.autoListenTimer) {
+      clearTimeout(state.autoListenTimer);
+      state.autoListenTimer = null;
+    }
     updateProgress();
     checkWinCondition();
   },
@@ -460,7 +483,7 @@ function generateLevel(classNum, quarter) {
     }
   }
 
-  // Голосовые барьеры (стены со словами)
+  // Голосовые барьеры
   words.forEach((word, i) => {
     state.barriers.push({
       x: 500 + i * barrierSpacing,
@@ -473,7 +496,7 @@ function generateLevel(classNum, quarter) {
     });
   });
 
-  // Декорации (облака)
+  // Декорации
   for (let i = 0; i < state.worldWidth / 200; i++) {
     state.decorations.push({
       x: i * 200 + Math.random() * 100,
@@ -504,7 +527,7 @@ function loadLevel(classNum, quarter) {
   document.getElementById('lives').textContent = '3';
   document.getElementById('progress').textContent = '0';
   document.getElementById('total').textContent = '0';
-  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Пройдите все барьеры в любом порядке!`;
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Подойдите к барьеру — задание появится автоматически`;
   generateLevel(classNum, quarter);
   document.getElementById('total').textContent = state.totalBarriers;
   updateProgress();
@@ -523,6 +546,30 @@ function checkWinCondition() {
   if (passed >= state.totalBarriers) {
     setTimeout(winLevel, 1000);
   }
+}
+
+// ---------- ПРОВЕРКА БЛИЗОСТИ ИГРОКА К БАРЬЕРУ ----------
+function isPlayerNearBarrier(player, barrier, maxDistance) {
+  // Проверяем, что игрок на той же высоте (по Y)
+  const yOverlap = !(player.y + player.h < barrier.y || player.y > barrier.y + barrier.h);
+  if (!yOverlap) return false;
+  
+  // Вычисляем расстояние по X
+  const playerRight = player.x + player.w;
+  const playerLeft = player.x;
+  const barrierLeft = barrier.x;
+  const barrierRight = barrier.x + barrier.w;
+  
+  // Игрок слева от барьера
+  if (playerRight <= barrierLeft) {
+    return (barrierLeft - playerRight) <= maxDistance;
+  }
+  // Игрок справа от барьера  
+  if (playerLeft >= barrierRight) {
+    return (playerLeft - barrierRight) <= maxDistance;
+  }
+  // Игрок пересекает барьер (уже внутри)
+  return true;
 }
 
 // ---------- ФИЗИКА ----------
@@ -554,7 +601,7 @@ function updatePlayer() {
     }
   }
   
-  // Столкновение с барьерами (только с непройденными)
+  // Физическое столкновение с барьерами (не даём пройти сквозь)
   let collidedBarrier = null;
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
@@ -567,17 +614,40 @@ function updatePlayer() {
     }
   }
   
-  // Обновляем активный барьер и облачко
-  if (collidedBarrier !== null) {
-    if (state.activeBarrier !== collidedBarrier) {
-      state.activeBarrier = collidedBarrier;
-      showSpeechBubble(state.barriers[collidedBarrier]);
+  // Proximity check — задание активируется, если игрок рядом с барьером
+  let nearBarrier = null;
+  for (let i = 0; i < state.barriers.length; i++) {
+    const b = state.barriers[i];
+    if (b.passed) continue;
+    if (isPlayerNearBarrier(player, b, 30)) {
+      nearBarrier = i;
+      break;
+    }
+  }
+  
+  // Обновляем активный барьер
+  if (nearBarrier !== null) {
+    if (state.activeBarrier !== nearBarrier) {
+      state.activeBarrier = nearBarrier;
+      showSpeechBubble(state.barriers[nearBarrier]);
+      // Автоматически запускаем распознавание речи через 0.5 сек
+      if (state.autoListenTimer) clearTimeout(state.autoListenTimer);
+      state.autoListenTimer = setTimeout(() => {
+        if (state.activeBarrier === nearBarrier) {
+          speech.startListening(state.barriers[nearBarrier].word);
+        }
+      }, 500);
     }
   } else {
-    // Игрок отошёл от барьера — скрываем облачко
+    // Игрок отошёл от барьера — скрываем облачко и останавливаем распознавание
     if (state.activeBarrier !== null) {
       state.activeBarrier = null;
       document.getElementById('speechBubble').classList.remove('show');
+      speech.stopListening();
+      if (state.autoListenTimer) {
+        clearTimeout(state.autoListenTimer);
+        state.autoListenTimer = null;
+      }
     }
   }
 
@@ -623,17 +693,22 @@ function showSpeechBubble(barrier) {
   const bubble = document.getElementById('speechBubble');
   document.getElementById('bubbleWord').textContent = barrier.word.translation;
   document.getElementById('bubbleHint').textContent = `Переведите на английский`;
-  document.getElementById('bubbleStatus').textContent = 'Нажмите 🎤 и произнесите';
+  document.getElementById('bubbleStatus').textContent = '⏳ Микрофон включится через 0.5 сек...';
   bubble.classList.add('show');
 }
 
-// Обработка нажатия на микрофон — проверяет АКТИВНЫЙ барьер
+// Обработка нажатия на микрофон (ручной запуск — запасной вариант)
 document.getElementById('btnMic').addEventListener('click', () => {
   if (!state.running) return;
-  if (state.activeBarrier === null) return; // нет активного барьера
+  if (state.activeBarrier === null) return;
   const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
-  speech.startListening(barrier.word);
+  // Если уже слушаем — останавливаем
+  if (speech.listening) {
+    speech.stopListening();
+  } else {
+    speech.startListening(barrier.word);
+  }
 });
 
 // ---------- РЕНДЕР ----------
@@ -737,7 +812,6 @@ function winLevel() {
   state.running = false;
   document.getElementById('finalScore').textContent = state.score;
   
-  // Звёзды
   const stars = document.querySelectorAll('.star');
   stars.forEach(s => s.classList.remove('filled'));
   const starCount = state.errors === 0 ? 3 : state.errors <= 2 ? 2 : 1;
@@ -765,7 +839,6 @@ document.getElementById('startBtn').addEventListener('click', async () => {
   const classNum = document.getElementById('classSelect').value;
   const quarter = document.getElementById('quarterSelect').value;
   
-  // Инициализация распознавания речи
   speech.init();
   
   document.getElementById('startScreen').style.display = 'none';
