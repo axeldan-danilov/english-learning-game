@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario</title>
+<title>Super English Mario v002</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { 
@@ -171,7 +171,7 @@ html, body {
 
 <!-- HUD -->
 <div class="hud" id="hud" style="display:none;">
-  <div class="score">⭐ <span id="score">0</span> | ❤️ <span id="lives">3</span></div>
+  <div class="score">⭐ <span id="score">0</span> | ❤️ <span id="lives">3</span> | 📋 <span id="progress">0</span>/<span id="total">0</span></div>
   <div class="task" id="task">Загрузка...</div>
   <div class="progress"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
 </div>
@@ -200,8 +200,9 @@ html, body {
 
 <!-- Стартовый экран -->
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario</h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v002</span></h1>
   <p>Мобильный платформер с голосовым управлением. Произносите английские слова, чтобы проходить барьеры!</p>
+  <p style="font-size:14px; opacity:0.8; margin-top:-10px;">✨ Задания можно выполнять в любом порядке</p>
   <select id="classSelect">
     <option value="2">2 класс — Знакомство</option>
     <option value="3">3 класс — Школа</option>
@@ -240,7 +241,8 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario
+   MOBILE PLATFORMER — Super English Mario v002
+   Исправлен баг рассинхрона заданий (любой порядок выполнения)
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -277,8 +279,8 @@ const state = {
   platforms: [],
   decorations: [],
   finishX: 0,
-  currentBarrier: 0,
   totalBarriers: 0,
+  activeBarrier: null, // индекс барьера, с которым столкнулся игрок
 };
 
 // ---------- ИГРОК ----------
@@ -406,13 +408,16 @@ const speech = {
     state.score += 10;
     document.getElementById('score').textContent = state.score;
     showFeedback('✓ Верно!', 'ok');
-    document.getElementById('speechBubble').classList.remove('show');
-    state.barriers[state.currentBarrier].passed = true;
-    state.currentBarrier++;
-    updateProgress();
-    if (state.currentBarrier >= state.totalBarriers) {
-      setTimeout(winLevel, 1000);
+    
+    // Помечаем активный барьер как пройденный (любой порядок!)
+    if (state.activeBarrier !== null) {
+      state.barriers[state.activeBarrier].passed = true;
+      state.activeBarrier = null;
     }
+    
+    document.getElementById('speechBubble').classList.remove('show');
+    updateProgress();
+    checkWinCondition();
   },
   handleWrong() {
     state.errors++;
@@ -433,12 +438,10 @@ function generateLevel(classNum, quarter) {
   const words = englishDB.getWordsByQuarter(classNum, quarter);
   if (words.length === 0) return null;
 
-  // Очищаем
   state.barriers = [];
   state.platforms = [];
   state.decorations = [];
 
-  // Ширина мира зависит от количества слов
   const barrierSpacing = 400;
   state.worldWidth = words.length * barrierSpacing + 800;
   state.finishX = state.worldWidth - 200;
@@ -449,7 +452,6 @@ function generateLevel(classNum, quarter) {
   // Платформы между барьерами
   for (let i = 0; i < words.length; i++) {
     const x = 300 + i * barrierSpacing;
-    // Случайные платформы
     if (i % 2 === 0) {
       state.platforms.push({ x: x + 100, y: canvas.height - 180, w: 120, h: 20, color: '#4CAF50' });
     } else {
@@ -471,7 +473,7 @@ function generateLevel(classNum, quarter) {
     });
   });
 
-  // Декорации (облака, кусты)
+  // Декорации (облака)
   for (let i = 0; i < state.worldWidth / 200; i++) {
     state.decorations.push({
       x: i * 200 + Math.random() * 100,
@@ -482,7 +484,7 @@ function generateLevel(classNum, quarter) {
   }
 
   state.totalBarriers = words.length;
-  state.currentBarrier = 0;
+  state.activeBarrier = null;
 
   // Сброс игрока
   player.x = 100;
@@ -500,15 +502,27 @@ function loadLevel(classNum, quarter) {
   state.errors = 0;
   document.getElementById('score').textContent = '0';
   document.getElementById('lives').textContent = '3';
-  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Пройдите все барьеры!`;
+  document.getElementById('progress').textContent = '0';
+  document.getElementById('total').textContent = '0';
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Пройдите все барьеры в любом порядке!`;
   generateLevel(classNum, quarter);
+  document.getElementById('total').textContent = state.totalBarriers;
   updateProgress();
   state.running = true;
 }
 
 function updateProgress() {
-  const progress = (state.currentBarrier / state.totalBarriers) * 100;
+  const passed = state.barriers.filter(b => b.passed).length;
+  const progress = (passed / state.totalBarriers) * 100;
   document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('progress').textContent = passed;
+}
+
+function checkWinCondition() {
+  const passed = state.barriers.filter(b => b.passed).length;
+  if (passed >= state.totalBarriers) {
+    setTimeout(winLevel, 1000);
+  }
 }
 
 // ---------- ФИЗИКА ----------
@@ -539,15 +553,31 @@ function updatePlayer() {
       player.vx = 0;
     }
   }
-  // Барьеры (если не пройдены)
-  for (const b of state.barriers) {
+  
+  // Столкновение с барьерами (только с непройденными)
+  let collidedBarrier = null;
+  for (let i = 0; i < state.barriers.length; i++) {
+    const b = state.barriers[i];
     if (b.passed) continue;
     if (aabb(player, b)) {
       if (player.vx > 0) player.x = b.x - player.w;
       else if (player.vx < 0) player.x = b.x + b.w;
       player.vx = 0;
-      // Показываем голосовой барьер
-      showSpeechBubble(b);
+      collidedBarrier = i;
+    }
+  }
+  
+  // Обновляем активный барьер и облачко
+  if (collidedBarrier !== null) {
+    if (state.activeBarrier !== collidedBarrier) {
+      state.activeBarrier = collidedBarrier;
+      showSpeechBubble(state.barriers[collidedBarrier]);
+    }
+  } else {
+    // Игрок отошёл от барьера — скрываем облачко
+    if (state.activeBarrier !== null) {
+      state.activeBarrier = null;
+      document.getElementById('speechBubble').classList.remove('show');
     }
   }
 
@@ -565,7 +595,6 @@ function updatePlayer() {
   if (player.x < 0) player.x = 0;
   if (player.x > state.worldWidth - player.w) player.x = state.worldWidth - player.w;
   if (player.y > canvas.height) {
-    // Упал — теряем жизнь
     state.lives--;
     document.getElementById('lives').textContent = state.lives;
     if (state.lives <= 0) {
@@ -583,11 +612,6 @@ function updatePlayer() {
   state.camera.x += (targetCameraX - state.camera.x) * 0.1;
   if (state.camera.x < 0) state.camera.x = 0;
   if (state.camera.x > state.worldWidth - canvas.width) state.camera.x = state.worldWidth - canvas.width;
-
-  // Проверка финиша
-  if (player.x >= state.finishX && state.currentBarrier >= state.totalBarriers) {
-    winLevel();
-  }
 }
 
 function aabb(a, b) {
@@ -603,10 +627,11 @@ function showSpeechBubble(barrier) {
   bubble.classList.add('show');
 }
 
-// Обработка нажатия на микрофон
+// Обработка нажатия на микрофон — проверяет АКТИВНЫЙ барьер
 document.getElementById('btnMic').addEventListener('click', () => {
   if (!state.running) return;
-  const barrier = state.barriers[state.currentBarrier];
+  if (state.activeBarrier === null) return; // нет активного барьера
+  const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
   speech.startListening(barrier.word);
 });
@@ -645,9 +670,15 @@ function render() {
   }
 
   // Барьеры
-  for (const b of state.barriers) {
+  for (let i = 0; i < state.barriers.length; i++) {
+    const b = state.barriers[i];
     if (b.passed) {
       ctx.globalAlpha = 0.3;
+    }
+    // Подсветка активного барьера золотой рамкой
+    if (i === state.activeBarrier) {
+      ctx.fillStyle = '#FFD93D';
+      ctx.fillRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
     }
     ctx.fillStyle = b.color;
     ctx.fillRect(b.x, b.y, b.w, b.h);
