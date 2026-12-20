@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario v003</title>
+<title>Super English Mario v004</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { 
@@ -62,21 +62,17 @@ html, body {
   font-size:36px;
 }
 .touch-btn.mic.listening {
-  background:rgba(255,50,50,0.8);
-  animation:pulse 1s infinite;
+  background:rgba(255,30,30,0.9);
+  border-color:#ff0000;
+  animation:pulse 0.8s infinite;
 }
-.touch-btn.mic.auto {
-  background:rgba(100,200,100,0.6);
-  border-color:rgba(100,200,100,0.9);
-  animation:autoPulse 2s infinite;
+.touch-btn.mic.success {
+  background:rgba(50,200,50,0.9);
+  border-color:#00ff00;
 }
 @keyframes pulse {
   0%,100% { transform:scale(1); }
   50% { transform:scale(1.1); }
-}
-@keyframes autoPulse {
-  0%,100% { transform:scale(1); box-shadow:0 0 10px rgba(100,200,100,0.5); }
-  50% { transform:scale(1.05); box-shadow:0 0 20px rgba(100,200,100,0.8); }
 }
 /* HUD */
 .hud {
@@ -84,7 +80,7 @@ html, body {
   top:10px;
   left:10px;
   right:10px;
-  background:rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.95);
   padding:10px 15px;
   border-radius:12px;
   font-size:14px;
@@ -157,22 +153,116 @@ html, body {
   left:50%;
   transform:translate(-50%,-50%);
   background:white;
-  padding:20px 30px;
+  padding:25px;
   border-radius:20px;
   box-shadow:0 10px 40px rgba(0,0,0,0.4);
   text-align:center;
   z-index:120;
   display:none;
-  min-width:280px;
+  min-width:300px;
+  max-width:90vw;
 }
-.speech-bubble.show { display:block; }
-.speech-bubble .word { font-size:28px; font-weight:bold; color:#333; margin-bottom:10px; }
+.speech-bubble.show { display:block; animation:popIn 0.3s; }
+@keyframes popIn { 
+  from { transform:translate(-50%,-50%) scale(0.8); opacity:0; } 
+  to { transform:translate(-50%,-50%) scale(1); opacity:1; } 
+}
+.speech-bubble .word { font-size:32px; font-weight:bold; color:#333; margin-bottom:8px; }
 .speech-bubble .hint { font-size:14px; color:#666; margin-bottom:15px; }
-.speech-bubble .status { font-size:16px; color:#667eea; min-height:24px; }
+
+/* ===== НОВЫЕ СТИЛИ v004: индикаторы микрофона ===== */
+
+/* Полоска громкости */
+.volume-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+.volume-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4CAF50, #FFD93D, #f44336);
+  border-radius: 4px;
+  transition: width 0.1s;
+}
+
+/* Статусная строка */
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #667eea;
+  min-height: 24px;
+  margin-top: 8px;
+}
+.status-row.listening { color: #f44336; }
+.status-row.speaking { color: #4CAF50; }
+.status-row.analyzing { color: #2196F3; }
+.status-row.result-ok { color: #00c853; font-weight: bold; font-size:16px; }
+.status-row.result-bad { color: #f44336; font-weight: bold; font-size:16px; }
+
+/* Спиннер анализа */
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #2196F3;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+/* ===== КОНЕЦ НОВЫХ СТИЛЕЙ ===== */
+
+.text-input {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  text-align: center;
+  margin: 10px 0;
+  outline: none;
+}
+.text-input:focus {
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+}
+.mic-action-btn {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  cursor: pointer;
+  margin: 10px 5px;
+  font-weight: bold;
+}
+.mic-action-btn:active { transform: scale(0.95); }
+.check-btn {
+  padding: 14px 30px;
+  font-size: 18px;
+  border-radius: 50px;
+  border: none;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.check-btn:active { transform: scale(0.95); }
+.divider { margin: 15px 0; color: #999; font-size: 13px; }
 /* Звёзды */
-.stars { font-size:40px; margin:15px 0; }
-.star { color:#ddd; }
-.star.filled { color:#FFD93D; }
+.stars { font-size: 40px; margin: 15px 0; }
+.star { color: #ddd; }
+.star.filled { color: #FFD93D; }
 </style>
 </head>
 <body>
@@ -200,19 +290,35 @@ html, body {
 <!-- Обратная связь -->
 <div class="feedback" id="feedback"></div>
 
-<!-- Голосовой барьер -->
+<!-- Голосовой барьер v004 с индикаторами -->
 <div class="speech-bubble" id="speechBubble">
   <div class="word" id="bubbleWord">Слово</div>
-  <div class="hint" id="bubbleHint">Перевод</div>
-  <div class="status" id="bubbleStatus">Нажмите 🎤 и произнесите</div>
+  <div class="hint" id="bubbleHint">Переведите на английский</div>
+  
+  <!-- Индикатор громкости -->
+  <div class="volume-bar" id="volumeBar" style="display:none;">
+    <div class="volume-fill" id="volumeFill"></div>
+  </div>
+  
+  <!-- Статусная строка -->
+  <div class="status-row" id="statusRow">
+    <span id="statusIcon">🎤</span>
+    <span id="statusText">Нажмите кнопку и произнесите слово</span>
+  </div>
+  
+  <div class="divider">— или введите вручную —</div>
+  
+  <input type="text" class="text-input" id="bubbleInput" 
+         placeholder="Введите слово на английском" 
+         autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="check-btn" id="bubbleCheckBtn">✓ Проверить</button>
 </div>
 
 <!-- Стартовый экран -->
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v003</span></h1>
-  <p>Мобильный платформер с голосовым управлением. Произносите английские слова, чтобы проходить барьеры!</p>
-  <p style="font-size:14px; opacity:0.8; margin-top:-10px;">✨ Подойдите к барьеру — задание появится автоматически</p>
-  <p style="font-size:14px; opacity:0.8; margin-top:-10px;">🎤 Микрофон включится сам — просто произнесите слово</p>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v004</span></h1>
+  <p>Мобильный платформер с голосовым управлением</p>
+  <p style="font-size:14px; opacity:0.8;">✨ Подойдите к барьеру — задание появится<br>🎤 Нажмите кнопку и произнесите слово<br>⌨️ Или введите слово вручную</p>
   <select id="classSelect">
     <option value="2">2 класс — Знакомство</option>
     <option value="3">3 класс — Школа</option>
@@ -233,7 +339,7 @@ html, body {
   </select>
   <button id="startBtn">🚀 Начать уровень</button>
   <p style="font-size:12px; margin-top:20px; opacity:0.7;">
-    Управление: ◀▶ — движение, ▲ — прыжок, 🎤 — произнести слово (или вручную)
+    Управление: ◀▶ — движение, ▲ — прыжок, 🎤 — произнести слово
   </p>
 </div>
 
@@ -251,15 +357,17 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v003
-   - Задание появляется при близости к барьеру (не нужно держать клавишу)
-   - Микрофон активируется автоматически при появлении задания
+   MOBILE PLATFORMER — Super English Mario v004
+   Новые фичи:
+   - Индикатор громкости в реальном времени
+   - Статусные сообщения на каждом этапе
+   - Промежуточные результаты распознавания
+   - Спиннер во время анализа
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
-// Адаптивный размер canvas
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
@@ -292,7 +400,6 @@ const state = {
   finishX: 0,
   totalBarriers: 0,
   activeBarrier: null,
-  autoListenTimer: null,
 };
 
 // ---------- ИГРОК ----------
@@ -305,40 +412,43 @@ const player = {
 };
 
 // ---------- ВВОД ----------
-const input = { left: false, right: false, jump: false, mic: false };
+const input = { left: false, right: false, jump: false };
 
 // Тач-события
 function setupTouch(id, key) {
   const btn = document.getElementById(id);
-  btn.addEventListener('touchstart', e => { e.preventDefault(); input[key] = true; });
-  btn.addEventListener('touchend', e => { e.preventDefault(); input[key] = false; });
+  btn.addEventListener('touchstart', e => { e.preventDefault(); input[key] = true; }, { passive: false });
+  btn.addEventListener('touchend', e => { e.preventDefault(); input[key] = false; }, { passive: false });
   btn.addEventListener('mousedown', e => { input[key] = true; });
   btn.addEventListener('mouseup', e => { input[key] = false; });
+  btn.addEventListener('mouseleave', e => { input[key] = false; });
 }
 setupTouch('btnLeft', 'left');
 setupTouch('btnRight', 'right');
 setupTouch('btnJump', 'jump');
-setupTouch('btnMic', 'mic');
 
 // Клавиатура (для тестирования на ПК)
 window.addEventListener('keydown', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = true;
-  if (e.code === 'KeyM') input.mic = true;
 });
 window.addEventListener('keyup', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = false;
-  if (e.code === 'KeyM') input.mic = false;
 });
 
-// ---------- РАСПОЗНАВАНИЕ РЕЧИ ----------
+// ---------- РАСПОЗНАВАНИЕ РЕЧИ v004 ----------
 const speech = {
   recognition: null,
   listening: false,
   currentWord: null,
+  audioContext: null,
+  analyser: null,
+  volumeInterval: null,
+  _micStream: null,
+  
   init() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
@@ -348,19 +458,53 @@ const speech = {
     this.recognition = new SR();
     this.recognition.lang = 'en-US';
     this.recognition.continuous = false;
-    this.recognition.interimResults = false;
+    this.recognition.interimResults = true;  // промежуточные результаты
+    this.recognition.maxAlternatives = 1;
     
+    // Промежуточный результат — игрок видит, что его слышат
     this.recognition.onresult = (e) => {
-      const spoken = e.results[0][0].transcript.toLowerCase().trim();
-      this.checkAnswer(spoken);
+      const last = e.results[e.results.length - 1];
+      const transcript = last[0].transcript.toLowerCase().trim();
+      
+      if (last.isFinal) {
+        this.setStatus('analyzing', '⏳', 'Анализирую ответ...');
+        setTimeout(() => this.checkAnswer(transcript), 300);
+      } else {
+        // Показываем, что слышим речь
+        this.setStatus('speaking', '💬', `Слышу: "${transcript}"`);
+      }
     };
+    
+    this.recognition.onspeechstart = () => {
+      this.setStatus('speaking', '🗣️', 'Слышу речь... Говорите!');
+    };
+    
+    this.recognition.onspeechend = () => {
+      this.setStatus('analyzing', '⏳', 'Распознаю...');
+    };
+    
+    this.recognition.onaudiostart = () => {
+      this.startVolumeMeter();
+    };
+    
+    this.recognition.onaudioend = () => {
+      this.stopVolumeMeter();
+    };
+    
     this.recognition.onerror = (e) => {
       console.error('Speech error:', e.error);
       this.stopListening();
-      document.getElementById('bubbleStatus').textContent = 'Ошибка. Попробуйте ещё раз или нажмите 🎤 вручную.';
+      const msgs = {
+        'not-allowed': '🚫 Нет доступа к микрофону. Разрешите в настройках.',
+        'no-speech': '🔇 Не услышал речь. Говорите громче.',
+        'audio-capture': '🎙️ Микрофон не найден.',
+        'network': '🌐 Нет связи с сервером. Используйте ввод вручную.',
+        'aborted': '⏹️ Распознавание прервано.'
+      };
+      this.setStatus('result-bad', '❌', msgs[e.error] || `Ошибка: ${e.error}`);
     };
+    
     this.recognition.onend = () => {
-      // Если всё ещё слушаем и барьер активен — перезапускаем
       if (this.listening && state.activeBarrier !== null) {
         const barrier = state.barriers[state.activeBarrier];
         if (barrier && !barrier.passed) {
@@ -368,30 +512,100 @@ const speech = {
         }
       } else {
         this.listening = false;
-        document.getElementById('btnMic').classList.remove('listening', 'auto');
+        document.getElementById('btnMic').classList.remove('listening');
+        this.stopVolumeMeter();
       }
     };
+    
     return true;
   },
+  
+  // Показ статуса
+  setStatus(type, icon, text) {
+    const row = document.getElementById('statusRow');
+    const iconEl = document.getElementById('statusIcon');
+    const textEl = document.getElementById('statusText');
+    if (!row) return;
+    
+    row.className = 'status-row ' + type;
+    iconEl.textContent = icon;
+    
+    if (type === 'analyzing') {
+      textEl.innerHTML = '<span class="spinner"></span>' + text;
+    } else {
+      textEl.textContent = text;
+    }
+  },
+  
+  // Анализатор громкости
+  startVolumeMeter() {
+    if (!this.audioContext) {
+      this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      this.analyser = this.audioContext.createAnalyser();
+      this.analyser.fftSize = 256;
+    }
+    
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+      const source = this.audioContext.createMediaStreamSource(stream);
+      source.connect(this.analyser);
+      this._micStream = stream;
+      
+      const dataArray = new Uint8Array(this.analyser.frequencyBinCount);
+      document.getElementById('volumeBar').style.display = 'block';
+      
+      this.volumeInterval = setInterval(() => {
+        this.analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+        const avg = sum / dataArray.length;
+        const percent = Math.min(100, (avg / 128) * 100);
+        document.getElementById('volumeFill').style.width = percent + '%';
+      }, 50);
+    }).catch(e => {
+      console.log('Не удалось получить поток для анализатора:', e);
+    });
+  },
+  
+  stopVolumeMeter() {
+    if (this.volumeInterval) {
+      clearInterval(this.volumeInterval);
+      this.volumeInterval = null;
+    }
+    if (this._micStream) {
+      this._micStream.getTracks().forEach(t => t.stop());
+      this._micStream = null;
+    }
+    const fill = document.getElementById('volumeFill');
+    if (fill) fill.style.width = '0%';
+    const bar = document.getElementById('volumeBar');
+    if (bar) bar.style.display = 'none';
+  },
+  
   startListening(word) {
-    if (!this.recognition) return;
+    if (!this.recognition) {
+      this.setStatus('result-bad', '⚠️', 'Голос недоступен. Введите вручную.');
+      return;
+    }
     this.currentWord = word;
     this.listening = true;
-    document.getElementById('btnMic').classList.add('listening', 'auto');
-    document.getElementById('bubbleStatus').textContent = '🎧 Слушаю... Говорите!';
+    document.getElementById('btnMic').classList.add('listening');
+    this.setStatus('listening', '🎧', 'Слушаю... Произнесите слово');
     try {
       this.recognition.start();
     } catch (e) {
       console.error(e);
     }
   },
+  
   stopListening() {
     this.listening = false;
-    document.getElementById('btnMic').classList.remove('listening', 'auto');
+    document.getElementById('btnMic').classList.remove('listening');
+    this.stopVolumeMeter();
     try {
       if (this.recognition) this.recognition.stop();
     } catch (e) {}
   },
+  
   checkAnswer(spoken) {
     if (!this.currentWord) return;
     const correct = this.currentWord.english.toLowerCase().replace(/[.,!?]/g, '').trim();
@@ -403,6 +617,7 @@ const speech = {
       this.handleWrong();
     }
   },
+  
   calculateSimilarity(str1, str2) {
     const longer = str1.length > str2.length ? str1 : str2;
     const shorter = str1.length > str2.length ? str2 : str1;
@@ -415,37 +630,45 @@ const speech = {
         else if (j > 0) {
           let nv = costs[j-1];
           if (longer.charAt(i-1) !== shorter.charAt(j-1)) nv = Math.min(Math.min(nv, lastValue), costs[j]) + 1;
-          costs[j-1] = lastValue;
-          lastValue = nv;
+          costs[j-1] = lastValue; lastValue = nv;
         }
       }
       if (i > 0) costs[shorter.length] = lastValue;
     }
     return (longer.length - costs[shorter.length]) / longer.length;
   },
+  
   handleCorrect() {
     this.stopListening();
     state.score += 10;
     document.getElementById('score').textContent = state.score;
+    document.getElementById('btnMic').classList.add('success');
+    setTimeout(() => document.getElementById('btnMic').classList.remove('success'), 1000);
+    this.setStatus('result-ok', '✅', `Верно! "${this.currentWord.english}"`);
     showFeedback('✓ Верно!', 'ok');
     
     if (state.activeBarrier !== null) {
       state.barriers[state.activeBarrier].passed = true;
       state.activeBarrier = null;
     }
-    
-    document.getElementById('speechBubble').classList.remove('show');
-    if (state.autoListenTimer) {
-      clearTimeout(state.autoListenTimer);
-      state.autoListenTimer = null;
-    }
+    setTimeout(() => {
+      document.getElementById('speechBubble').classList.remove('show');
+    }, 1500);
     updateProgress();
     checkWinCondition();
   },
+  
   handleWrong() {
     state.errors++;
-    document.getElementById('bubbleStatus').textContent = `✗ "${this.currentWord.english}". Попробуйте ещё раз.`;
+    this.setStatus('result-bad', '❌', `Неверно. Правильно: "${this.currentWord.english}"`);
     showFeedback('✗ Неверно', 'bad');
+    // Автоматически перезапускаем через 2 секунды
+    setTimeout(() => {
+      if (state.activeBarrier !== null) {
+        const barrier = state.barriers[state.activeBarrier];
+        if (barrier && !barrier.passed) this.startListening(barrier.word);
+      }
+    }, 2000);
   }
 };
 
@@ -527,7 +750,7 @@ function loadLevel(classNum, quarter) {
   document.getElementById('lives').textContent = '3';
   document.getElementById('progress').textContent = '0';
   document.getElementById('total').textContent = '0';
-  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Подойдите к барьеру — задание появится автоматически`;
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Подойдите к барьеру`;
   generateLevel(classNum, quarter);
   document.getElementById('total').textContent = state.totalBarriers;
   updateProgress();
@@ -550,25 +773,20 @@ function checkWinCondition() {
 
 // ---------- ПРОВЕРКА БЛИЗОСТИ ИГРОКА К БАРЬЕРУ ----------
 function isPlayerNearBarrier(player, barrier, maxDistance) {
-  // Проверяем, что игрок на той же высоте (по Y)
   const yOverlap = !(player.y + player.h < barrier.y || player.y > barrier.y + barrier.h);
   if (!yOverlap) return false;
   
-  // Вычисляем расстояние по X
   const playerRight = player.x + player.w;
   const playerLeft = player.x;
   const barrierLeft = barrier.x;
   const barrierRight = barrier.x + barrier.w;
   
-  // Игрок слева от барьера
   if (playerRight <= barrierLeft) {
     return (barrierLeft - playerRight) <= maxDistance;
   }
-  // Игрок справа от барьера  
   if (playerLeft >= barrierRight) {
     return (playerLeft - barrierRight) <= maxDistance;
   }
-  // Игрок пересекает барьер (уже внутри)
   return true;
 }
 
@@ -601,8 +819,7 @@ function updatePlayer() {
     }
   }
   
-  // Физическое столкновение с барьерами (не даём пройти сквозь)
-  let collidedBarrier = null;
+  // Столкновение с барьерами
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.passed) continue;
@@ -610,44 +827,30 @@ function updatePlayer() {
       if (player.vx > 0) player.x = b.x - player.w;
       else if (player.vx < 0) player.x = b.x + b.w;
       player.vx = 0;
-      collidedBarrier = i;
     }
   }
   
-  // Proximity check — задание активируется, если игрок рядом с барьером
+  // Proximity check — задание активируется рядом с барьером
   let nearBarrier = null;
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.passed) continue;
-    if (isPlayerNearBarrier(player, b, 30)) {
+    if (isPlayerNearBarrier(player, b, 50)) {
       nearBarrier = i;
       break;
     }
   }
   
-  // Обновляем активный барьер
   if (nearBarrier !== null) {
     if (state.activeBarrier !== nearBarrier) {
       state.activeBarrier = nearBarrier;
       showSpeechBubble(state.barriers[nearBarrier]);
-      // Автоматически запускаем распознавание речи через 0.5 сек
-      if (state.autoListenTimer) clearTimeout(state.autoListenTimer);
-      state.autoListenTimer = setTimeout(() => {
-        if (state.activeBarrier === nearBarrier) {
-          speech.startListening(state.barriers[nearBarrier].word);
-        }
-      }, 500);
     }
   } else {
-    // Игрок отошёл от барьера — скрываем облачко и останавливаем распознавание
     if (state.activeBarrier !== null) {
       state.activeBarrier = null;
       document.getElementById('speechBubble').classList.remove('show');
       speech.stopListening();
-      if (state.autoListenTimer) {
-        clearTimeout(state.autoListenTimer);
-        state.autoListenTimer = null;
-      }
     }
   }
 
@@ -688,22 +891,40 @@ function aabb(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-// ---------- ГОЛОСОВОЙ БАРЬЕР ----------
+// ---------- ГОЛОСОВОЙ БАРЬЕР v004 ----------
 function showSpeechBubble(barrier) {
-  const bubble = document.getElementById('speechBubble');
   document.getElementById('bubbleWord').textContent = barrier.word.translation;
-  document.getElementById('bubbleHint').textContent = `Переведите на английский`;
-  document.getElementById('bubbleStatus').textContent = '⏳ Микрофон включится через 0.5 сек...';
-  bubble.classList.add('show');
+  document.getElementById('bubbleHint').textContent = 'Переведите на английский';
+  document.getElementById('statusIcon').textContent = '🎤';
+  document.getElementById('statusText').textContent = 'Нажмите кнопку и произнесите слово';
+  document.getElementById('statusRow').className = 'status-row';
+  document.getElementById('volumeBar').style.display = 'none';
+  document.getElementById('bubbleInput').value = '';
+  document.getElementById('speechBubble').classList.add('show');
 }
 
-// Обработка нажатия на микрофон (ручной запуск — запасной вариант)
+// Обработка кнопки микрофона в контролах
 document.getElementById('btnMic').addEventListener('click', () => {
   if (!state.running) return;
   if (state.activeBarrier === null) return;
   const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
-  // Если уже слушаем — останавливаем
+  if (speech.listening) {
+    speech.stopListening();
+  } else {
+    speech.startListening(barrier.word);
+  }
+});
+document.getElementById('btnMic').addEventListener('touchend', (e) => {
+  e.preventDefault();
+  document.getElementById('btnMic').click();
+}, { passive: false });
+
+// Кнопка микрофона внутри барьера
+document.getElementById('bubbleMicBtn')?.addEventListener('click', () => {
+  if (state.activeBarrier === null) return;
+  const barrier = state.barriers[state.activeBarrier];
+  if (!barrier || barrier.passed) return;
   if (speech.listening) {
     speech.stopListening();
   } else {
@@ -711,9 +932,31 @@ document.getElementById('btnMic').addEventListener('click', () => {
   }
 });
 
+// Текстовый ввод
+document.getElementById('bubbleCheckBtn').addEventListener('click', () => {
+  const input = document.getElementById('bubbleInput');
+  const word = input.value.toLowerCase().trim();
+  if (!word) return;
+  if (state.activeBarrier === null) return;
+  const barrier = state.barriers[state.activeBarrier];
+  if (!barrier || barrier.passed) return;
+  
+  const correct = barrier.word.english.toLowerCase().replace(/[.,!?]/g, '').trim();
+  const s = word.replace(/[.,!?]/g, '').trim();
+  
+  if (s === correct || s.includes(correct) || speech.calculateSimilarity(s, correct) > 0.8) {
+    speech.handleCorrect();
+  } else {
+    speech.handleWrong();
+  }
+});
+
+document.getElementById('bubbleInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('bubbleCheckBtn').click();
+});
+
 // ---------- РЕНДЕР ----------
 function render() {
-  // Фон
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
   sky.addColorStop(0, '#87CEEB');
   sky.addColorStop(1, '#E0F6FF');
@@ -750,14 +993,12 @@ function render() {
     if (b.passed) {
       ctx.globalAlpha = 0.3;
     }
-    // Подсветка активного барьера золотой рамкой
     if (i === state.activeBarrier) {
       ctx.fillStyle = '#FFD93D';
       ctx.fillRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
     }
     ctx.fillStyle = b.color;
     ctx.fillRect(b.x, b.y, b.w, b.h);
-    // Слово над барьером
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px Arial';
     ctx.textAlign = 'center';
@@ -775,12 +1016,10 @@ function render() {
   // Игрок
   ctx.fillStyle = player.color;
   ctx.fillRect(player.x, player.y, player.w, player.h);
-  // Голова
   ctx.fillStyle = '#FFD93D';
   ctx.beginPath();
   ctx.arc(player.x + player.w / 2, player.y - 10, 18, 0, Math.PI * 2);
   ctx.fill();
-  // Глаза
   ctx.fillStyle = '#000';
   const eo = player.facing > 0 ? 5 : -5;
   ctx.beginPath();
@@ -789,7 +1028,6 @@ function render() {
   ctx.beginPath();
   ctx.arc(player.x + player.w / 2 + eo + 5, player.y - 12, 3, 0, Math.PI * 2);
   ctx.fill();
-  // Улыбка
   ctx.strokeStyle = '#000';
   ctx.lineWidth = 2;
   ctx.beginPath();
