@@ -1,10 +1,12 @@
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v013
-   v013: горизонтальный режим для телефона
-   - Оверлей "Поверните телефон" в портретной ориентации
-   - Lock landscape через Screen Orientation API (Android)
-   - Fullscreen при старте игры
-   - Адаптация HUD и кнопок под узкий landscape
+   MOBILE PLATFORMER — Super English Mario v014
+   v014: полноценный платформер с врагами, пропастями, стенами
+   - 6 врагов в 6 секциях
+   - Пропасти между секциями
+   - Платформы для прыжков
+   - Враги наносят урон (3 жизни)
+   - Случайный отскок блока
+   - Респавн при падении в пропасть
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -28,7 +30,6 @@ function tryLockLandscape() {
     });
   }
 }
-
 function unlockOrientationOnInteraction() {
   tryLockLandscape();
   document.removeEventListener('click', unlockOrientationOnInteraction);
@@ -36,60 +37,33 @@ function unlockOrientationOnInteraction() {
 }
 document.addEventListener('click', unlockOrientationOnInteraction);
 document.addEventListener('touchstart', unlockOrientationOnInteraction);
-
 function tryFullscreen() {
   const el = document.documentElement;
-  if (el.requestFullscreen) {
-    el.requestFullscreen().catch(() => {});
-  } else if (el.webkitRequestFullscreen) {
-    el.webkitRequestFullscreen();
-  }
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+  else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
 }
-
 window.addEventListener('orientationchange', () => {
-  setTimeout(() => {
-    resizeCanvas();
-  }, 300);
+  setTimeout(() => { resizeCanvas(); }, 300);
 });
 // ===== КОНЕЦ ЛАНДШАФТНОГО РЕЖИМА =====
 
 const PHYS = {
-  gravity: 0.6,
-  jumpPower: 13,
-  maxSpeed: 5,
-  accel: 0.8,
-  friction: 0.85,
+  gravity: 0.6, jumpPower: 13, maxSpeed: 5, accel: 0.8, friction: 0.85,
 };
 
 const state = {
-  classNum: '2',
-  quarter: '1',
-  sublevel: 0,
-  score: 0,
-  lives: 3,
-  errors: 0,
-  running: false,
-  camera: { x: 0, y: 0 },
-  worldWidth: 0,
-  barriers: [],
-  platforms: [],
-  decorations: [],
-  finishX: 0,
-  totalBarriers: 0,
-  activeBarrier: null,
-  playerWasNearBarrier: false,
-  autostartTimer: null,
-  allBarriersPassed: false,
-  finishReached: false,
-  themeConfig: null,
+  classNum: '2', quarter: '1', sublevel: 0,
+  score: 0, lives: 3, errors: 0, running: false,
+  camera: { x: 0, y: 0 }, worldWidth: 0,
+  barriers: [], platforms: [], decorations: [],
+  finishX: 0, totalBarriers: 0, activeBarrier: null,
+  playerWasNearBarrier: false, autostartTimer: null,
+  allBarriersPassed: false, finishReached: false, themeConfig: null,
 };
 
 const player = {
   x: 100, y: 400, w: 40, h: 60,
-  vx: 0, vy: 0,
-  onGround: false,
-  facing: 1,
-  color: '#FF6B6B',
+  vx: 0, vy: 0, onGround: false, facing: 1, color: '#FF6B6B',
 };
 
 const input = { left: false, right: false, jump: false };
@@ -120,29 +94,19 @@ window.addEventListener('keyup', e => {
 });
 
 const speech = {
-  recognition: null,
-  listening: false,
-  currentWord: null,
-  audioContext: null,
-  analyser: null,
-  _micStream: null,
-  _volumeInterval: null,
-  _timeLeft: MIC_TIMEOUT / 1000,
-  _timeInterval: null,
-  _wasListeningBeforeHide: false,
-  
+  recognition: null, listening: false, currentWord: null,
+  audioContext: null, analyser: null, _micStream: null, _volumeInterval: null,
+  _timeLeft: MIC_TIMEOUT / 1000, _timeInterval: null, _wasListeningBeforeHide: false,
+
   init() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      console.warn('Speech API недоступен');
-      return false;
-    }
+    if (!SR) { console.warn('Speech API недоступен'); return false; }
     this.recognition = new SR();
     this.recognition.lang = 'en-US';
     this.recognition.continuous = false;
     this.recognition.interimResults = true;
     this.recognition.maxAlternatives = 1;
-    
+
     this.recognition.onresult = (e) => {
       const last = e.results[e.results.length - 1];
       const transcript = last[0].transcript.toLowerCase().trim();
@@ -153,12 +117,8 @@ const speech = {
         this.setStatus('speaking', '💬', `Слышу: "${transcript}"`);
       }
     };
-    this.recognition.onspeechstart = () => {
-      this.setStatus('speaking', '🗣️', 'Слышу речь... Говорите!');
-    };
-    this.recognition.onspeechend = () => {
-      this.setStatus('analyzing', '⏳', 'Распознаю...');
-    };
+    this.recognition.onspeechstart = () => { this.setStatus('speaking', '🗣️', 'Слышу речь... Говорите!'); };
+    this.recognition.onspeechend = () => { this.setStatus('analyzing', '⏳', 'Распознаю...'); };
     this.recognition.onaudiostart = () => { this.startRealVolumeMeter(); };
     this.recognition.onaudioend = () => { this.stopRealVolumeMeter(); };
     this.recognition.onerror = (e) => {
@@ -183,7 +143,7 @@ const speech = {
     };
     return true;
   },
-  
+
   setStatus(type, icon, text) {
     const row = document.getElementById('statusRow');
     const iconEl = document.getElementById('statusIcon');
@@ -191,13 +151,10 @@ const speech = {
     if (!row) return;
     row.className = 'status-row ' + type;
     iconEl.textContent = icon;
-    if (type === 'analyzing') {
-      textEl.innerHTML = '<span class="spinner"></span>' + text;
-    } else {
-      textEl.textContent = text;
-    }
+    if (type === 'analyzing') textEl.innerHTML = '<span class="spinner"></span>' + text;
+    else textEl.textContent = text;
   },
-  
+
   startRealVolumeMeter() {
     if (!this.audioContext) {
       try { this.audioContext = new (window.AudioContext || window.webkitAudioContext)(); }
@@ -221,20 +178,16 @@ const speech = {
         const percent = Math.min(100, Math.max(0, (avg - 10) / 1.2));
         document.getElementById('volumeFill').style.width = percent + '%';
       }, 100);
-    }).catch(e => {
-      console.log('Не удалось получить поток для анализатора:', e);
-      this.startFakeVolumeMeter();
-    });
+    }).catch(e => { console.log('Не удалось получить поток:', e); this.startFakeVolumeMeter(); });
   },
-  
+
   startFakeVolumeMeter() {
     document.getElementById('volumeBar').style.display = 'block';
     this._volumeInterval = setInterval(() => {
-      const v = 30 + Math.random() * 50;
-      document.getElementById('volumeFill').style.width = v + '%';
+      document.getElementById('volumeFill').style.width = (30 + Math.random() * 50) + '%';
     }, 200);
   },
-  
+
   stopRealVolumeMeter() {
     if (this._volumeInterval) { clearInterval(this._volumeInterval); this._volumeInterval = null; }
     if (this._micStream) { this._micStream.getTracks().forEach(t => t.stop()); this._micStream = null; }
@@ -243,7 +196,7 @@ const speech = {
     const bar = document.getElementById('volumeBar');
     if (bar) bar.style.display = 'none';
   },
-  
+
   startMicTimer() {
     this._timeLeft = Math.ceil(MIC_TIMEOUT / 1000);
     this.updateTimerDisplay();
@@ -255,7 +208,7 @@ const speech = {
       if (this._timeLeft <= 0) this.handleMicTimeout();
     }, 1000);
   },
-  
+
   updateTimerDisplay() {
     const timerValue = document.getElementById('timerValue');
     const btnTimer = document.getElementById('btnMicTimer');
@@ -266,24 +219,21 @@ const speech = {
     }
     if (btnTimer) btnTimer.textContent = this._timeLeft;
   },
-  
+
   stopMicTimer() {
     if (this._timeInterval) { clearInterval(this._timeInterval); this._timeInterval = null; }
     document.getElementById('micTimerDisplay').style.display = 'none';
     document.getElementById('btnMicTimer').style.display = 'none';
   },
-  
+
   handleMicTimeout() {
     this.stopMicSession();
     this.setStatus('timeout', '⏱️', 'Время вышло. Попробуйте снова.');
     document.getElementById('bubbleStopBtn').style.display = 'none';
   },
-  
+
   startMicSession(word) {
-    if (!this.recognition) {
-      this.setStatus('result-bad', '⚠️', 'Голос недоступен. Введите вручную.');
-      return;
-    }
+    if (!this.recognition) { this.setStatus('result-bad', '⚠️', 'Голос недоступен. Введите вручную.'); return; }
     if (this.listening) return;
     this.currentWord = (state.sublevel === 1) ? null : word;
     this.listening = true;
@@ -295,7 +245,7 @@ const speech = {
     this.startMicTimer();
     try { this.recognition.start(); } catch (e) { console.error('Ошибка start():', e); }
   },
-  
+
   stopMicSession() {
     this.listening = false;
     this.stopMicTimer();
@@ -306,24 +256,20 @@ const speech = {
     document.getElementById('bubbleInput').disabled = false;
     document.getElementById('bubbleCheckBtn').disabled = false;
   },
-  
+
   checkAnswer(spoken) {
     if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.currentBlock) {
       EnemiesSublevel.onWordRecognized(spoken);
       this.stopMicSession();
       return;
     }
-    
     if (!this.currentWord) return;
     const correct = this.currentWord.english.toLowerCase().replace(/[.,!?]/g, '').trim();
     const s = spoken.replace(/[.,!?]/g, '').trim();
-    if (s === correct || s.includes(correct) || this.calculateSimilarity(s, correct) > 0.8) {
-      this.handleCorrect();
-    } else {
-      this.handleWrong();
-    }
+    if (s === correct || s.includes(correct) || this.calculateSimilarity(s, correct) > 0.8) this.handleCorrect();
+    else this.handleWrong();
   },
-  
+
   calculateSimilarity(str1, str2) {
     const longer = str1.length > str2.length ? str1 : str2;
     const shorter = str1.length > str2.length ? str2 : str1;
@@ -334,16 +280,16 @@ const speech = {
       for (let j = 0; j <= shorter.length; j++) {
         if (i === 0) costs[j] = j;
         else if (j > 0) {
-          let nv = costs[j-1];
-          if (longer.charAt(i-1) !== shorter.charAt(j-1)) nv = Math.min(Math.min(nv, lastValue), costs[j]) + 1;
-          costs[j-1] = lastValue; lastValue = nv;
+          let nv = costs[j - 1];
+          if (longer.charAt(i - 1) !== shorter.charAt(j - 1)) nv = Math.min(Math.min(nv, lastValue), costs[j]) + 1;
+          costs[j - 1] = lastValue; lastValue = nv;
         }
       }
       if (i > 0) costs[shorter.length] = lastValue;
     }
     return (longer.length - costs[shorter.length]) / longer.length;
   },
-  
+
   handleCorrect() {
     this.stopMicSession();
     state.score += 10;
@@ -352,15 +298,12 @@ const speech = {
     setTimeout(() => document.getElementById('btnMic').classList.remove('success'), 1000);
     this.setStatus('result-ok', '✅', `Верно! "${this.currentWord.english}"`);
     showFeedback('✓ Верно!', 'ok');
-    if (state.activeBarrier !== null) {
-      state.barriers[state.activeBarrier].passed = true;
-      state.activeBarrier = null;
-    }
+    if (state.activeBarrier !== null) { state.barriers[state.activeBarrier].passed = true; state.activeBarrier = null; }
     setTimeout(() => { document.getElementById('speechBubble').classList.remove('show'); }, 1500);
     updateProgress();
     checkAllBarriersPassed();
   },
-  
+
   handleWrong() {
     state.errors++;
     this.setStatus('result-bad', '❌', `Неверно. Правильно: "${this.currentWord.english}"`);
@@ -392,75 +335,45 @@ async function loadDB() {
 
 function applyTheme(themeConfig) {
   if (!themeConfig) {
-    state.themeConfig = {
-      skyGradient: ['#87CEEB', '#E0F6FF'],
-      groundColor: '#8B4513',
-      platformColor: '#4CAF50',
-      barrierColor: '#9E9E9E',
-      decorationType: 'clouds'
-    };
+    state.themeConfig = { skyGradient: ['#87CEEB', '#E0F6FF'], groundColor: '#8B4513', platformColor: '#4CAF50', barrierColor: '#9E9E9E', decorationType: 'clouds' };
     return;
   }
   state.themeConfig = themeConfig;
 }
 
 // ===== СИСТЕМА ПРОГРЕССА v012.9 =====
-function getProgressKey(classNum, quarter) {
-  return `english_progress_${classNum}_${quarter}`;
-}
-
+function getProgressKey(classNum, quarter) { return `english_progress_${classNum}_${quarter}`; }
 function getProgress(classNum, quarter) {
-  try {
-    const data = localStorage.getItem(getProgressKey(classNum, quarter));
-    if (data) return JSON.parse(data);
-  } catch (e) {}
+  try { const data = localStorage.getItem(getProgressKey(classNum, quarter)); if (data) return JSON.parse(data); } catch (e) {}
   return { completed: [], totalScore: 0, totalStars: 0 };
 }
-
 function calculateStars(score, errors, totalBarriers) {
   if (errors === 0) return 3;
   if (errors <= 2) return 2;
   return 1;
 }
-
 function saveProgress(classNum, quarter, sublevelId, score, errors) {
   try {
     const progress = getProgress(classNum, quarter);
     const stars = calculateStars(score, errors, state.totalBarriers);
-    
     const existingIndex = progress.completed.findIndex(c => c.id === sublevelId);
-    const achievement = {
-      id: sublevelId,
-      score: score,
-      errors: errors,
-      stars: stars,
-      date: new Date().toISOString().split('T')[0]
-    };
-    
+    const achievement = { id: sublevelId, score, errors, stars, date: new Date().toISOString().split('T')[0] };
     if (existingIndex >= 0) {
-      if (stars > progress.completed[existingIndex].stars) {
-        progress.completed[existingIndex] = achievement;
-      }
+      if (stars > progress.completed[existingIndex].stars) progress.completed[existingIndex] = achievement;
     } else {
       progress.completed.push(achievement);
     }
-    
     progress.totalScore = progress.completed.reduce((sum, c) => sum + c.score, 0);
     progress.totalStars = progress.completed.reduce((sum, c) => sum + c.stars, 0);
-    
     localStorage.setItem(getProgressKey(classNum, quarter), JSON.stringify(progress));
     console.log(`💾 Прогресс: класс ${classNum}, четверть ${quarter}, подуровень ${sublevelId}, звёзды: ${stars}`);
-  } catch (e) {
-    console.error('Ошибка сохранения прогресса:', e);
-  }
+  } catch (e) { console.error('Ошибка сохранения прогресса:', e); }
 }
-
 function isSublevelAvailable(classNum, quarter, sublevelId) {
   if (sublevelId === 0) return true;
   const progress = getProgress(classNum, quarter);
   return progress.completed.some(c => c.id === sublevelId - 1);
 }
-
 function getSublevelAchievement(classNum, quarter, sublevelId) {
   const progress = getProgress(classNum, quarter);
   return progress.completed.find(c => c.id === sublevelId);
@@ -490,109 +403,81 @@ async function loadLevel(classNum, quarter, sublevelId = 0) {
   state.score = 0;
   state.lives = 3;
   state.errors = 0;
-  
+
   document.getElementById('score').textContent = '0';
   document.getElementById('lives').textContent = '3';
   document.getElementById('progress').textContent = '0';
   document.getElementById('total').textContent = '0';
-  
+
   resetSpeechBubble();
   if (speech.listening) speech.stopMicSession();
-  
+
   const words = englishDB.getWordsByQuarter(classNum, quarter);
-  if (words.length === 0) {
-    alert('Нет слов для этого класса/четверти!');
-    return;
-  }
-  
+  if (words.length === 0) { alert('Нет слов для этого класса/четверти!'); return; }
+
   const mapData = englishDB.getMap(classNum, quarter, sublevelId);
   applyTheme(mapData ? mapData.themeConfig : null);
-  
+
+  // ===== ПОДУРОВЕНЬ 1: ПРОТИВНИКИ v014 =====
   if (sublevelId === 1 && window.EnemiesSublevel) {
     const layout = mapData ? mapData.layout : {};
     const ok = EnemiesSublevel.init(classNum, quarter, layout);
     if (!ok) return;
-    
     state.running = true;
+    state.lives = 3;
+    document.getElementById('lives').textContent = '3';
     document.getElementById('total').textContent = EnemiesSublevel.state.enemies.length;
     document.getElementById('task').textContent = `⚔️ Подуровень 1: Победите всех врагов!`;
     updateProgress();
     return;
   }
-  
+  // ==========================================
+
   const layout = mapData ? mapData.layout : {};
   const startX = layout.startX || 100;
   const firstBarrierX = layout.firstBarrierX || 450;
   const spacing = layout.barrierSpacing || 420;
   const finishOffset = layout.finishOffset || 280;
-  const pattern = layout.platformPattern || [
-    {dx: -140, dy: -110, w: 110, h: 20},
-    {dx: 140, dy: -170, w: 100, h: 20}
-  ];
+  const pattern = layout.platformPattern || [{ dx: -140, dy: -110, w: 110, h: 20 }, { dx: 140, dy: -170, w: 100, h: 20 }];
   const decoSpacing = layout.decorationSpacing || 320;
-  
   const groundY = canvas.height - 60;
   const barrierY = canvas.height - 200;
   const count = words.length;
-  
   const lastBarrierX = firstBarrierX + (count - 1) * spacing;
   state.finishX = lastBarrierX + finishOffset;
   state.worldWidth = state.finishX + 300;
-  
-  state.platforms = [
-    { x: 0, y: groundY, w: state.worldWidth, h: 60, color: state.themeConfig.groundColor }
-  ];
-  
+
+  state.platforms = [{ x: 0, y: groundY, w: state.worldWidth, h: 60, color: state.themeConfig.groundColor }];
   state.barriers = words.map((word, i) => ({
-    x: firstBarrierX + i * spacing,
-    y: barrierY,
-    w: 20,
-    h: 140,
-    word: word,
-    passed: false,
-    color: state.themeConfig.barrierColor
+    x: firstBarrierX + i * spacing, y: barrierY, w: 20, h: 140,
+    word, passed: false, color: state.themeConfig.barrierColor
   }));
-  
   words.forEach((_, i) => {
     const bx = firstBarrierX + i * spacing;
     pattern.forEach(p => {
-      state.platforms.push({
-        x: bx + p.dx,
-        y: groundY + p.dy,
-        w: p.w,
-        h: p.h,
-        color: p.color || state.themeConfig.platformColor
-      });
+      state.platforms.push({ x: bx + p.dx, y: groundY + p.dy, w: p.w, h: p.h, color: p.color || state.themeConfig.platformColor });
     });
   });
-  
   state.decorations = [];
   for (let x = 100; x < state.worldWidth; x += decoSpacing) {
-    state.decorations.push({
-      x: x + Math.random() * 80,
-      y: Math.random() * 150 + 50,
-      type: 'cloud',
-      size: Math.random() * 25 + 25
-    });
+    state.decorations.push({ x: x + Math.random() * 80, y: Math.random() * 150 + 50, type: 'cloud', size: Math.random() * 25 + 25 });
   }
-  
+
   state.totalBarriers = count;
   state.activeBarrier = null;
   state.playerWasNearBarrier = false;
   state.allBarriersPassed = false;
   state.finishReached = false;
-  
   player.x = startX;
   player.y = groundY - 60;
   player.vx = 0;
   player.vy = 0;
   state.camera.x = 0;
-  
+
   document.getElementById('total').textContent = state.totalBarriers;
   document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Барьеров: ${count} · Дойдите до FINISH`;
   updateProgress();
   state.running = true;
-  
   console.log(`🗺️ Уровень: ${count} барьеров, мир ${state.worldWidth}px, финиш на ${state.finishX}px`);
 }
 
@@ -650,60 +535,33 @@ function showSublevelMenu() {
   const subtitle = document.getElementById('sublevelSubtitle');
   const classNum = document.getElementById('classSelect').value;
   const quarter = document.getElementById('quarterSelect').value;
-  
   title.textContent = `Выберите подуровень`;
   subtitle.textContent = `Класс ${classNum} · Четверть ${quarter}`;
-  
   grid.innerHTML = '';
-  
   sublevelsTemplate.forEach(sl => {
     const available = sl.soon ? false : isSublevelAvailable(classNum, quarter, sl.id);
     const achievement = getSublevelAchievement(classNum, quarter, sl.id);
-    
     const card = document.createElement('div');
     card.className = 'sublevel-card' + (available ? ' active' : ' locked');
-    
     let statusHtml = '';
-    if (sl.soon) {
-      statusHtml = '<div class="status soon">Скоро</div>';
-    } else if (achievement) {
+    if (sl.soon) statusHtml = '<div class="status soon">Скоро</div>';
+    else if (achievement) {
       const stars = '⭐'.repeat(achievement.stars) + '☆'.repeat(3 - achievement.stars);
-      statusHtml = `
-        <div class="status done">${stars}</div>
-        <div style="font-size:10px; opacity:0.7; margin-top:3px;">
-          Очки: ${achievement.score} | Ошибки: ${achievement.errors}
-        </div>
-      `;
-    } else if (available) {
-      statusHtml = '<div class="status done">Доступно</div>';
-    } else {
-      statusHtml = '<div class="status soon">🔒 Пройдите предыдущий</div>';
-    }
-    
-    card.innerHTML = `
-      <div class="number">${sl.icon}</div>
-      <div class="name">${sl.name}</div>
-      <div class="desc" style="font-size:12px; opacity:0.8; margin-top:5px;">${sl.desc}</div>
-      ${statusHtml}
-    `;
-    
+      statusHtml = `<div class="status done">${stars}</div><div style="font-size:10px; opacity:0.7; margin-top:3px;">Очки: ${achievement.score} | Ошибки: ${achievement.errors}</div>`;
+    } else if (available) statusHtml = '<div class="status done">Доступно</div>';
+    else statusHtml = '<div class="status soon">🔒 Пройдите предыдущий</div>';
+    card.innerHTML = `<div class="number">${sl.icon}</div><div class="name">${sl.name}</div><div class="desc" style="font-size:12px; opacity:0.8; margin-top:5px;">${sl.desc}</div>${statusHtml}`;
     if (available) {
-      card.addEventListener('click', () => {
-        state.sublevel = sl.id;
-        menu.classList.remove('show');
-        startGame(classNum, quarter);
-      });
+      card.addEventListener('click', () => { state.sublevel = sl.id; menu.classList.remove('show'); startGame(classNum, quarter); });
     }
-    
     grid.appendChild(card);
   });
-  
   menu.classList.add('show');
 }
 
 function startGame(classNum, quarter) {
   speech.init();
-  tryFullscreen(); // v013: пытаемся войти в fullscreen
+  tryFullscreen();
   document.getElementById('startScreen').style.display = 'none';
   document.getElementById('hud').style.display = 'block';
   document.getElementById('touchControls').style.display = 'flex';
@@ -726,70 +584,101 @@ let lastFrameTime = 0;
 const TARGET_FPS = 60;
 const FRAME_TIME = 1000 / TARGET_FPS;
 
+// ===== ДВИЖЕНИЕ ИГРОКА v014 =====
 function updatePlayerMovement() {
+  // Если открыто окно записи — игрок стоит
   if (window.EnemiesSublevel && EnemiesSublevel.state.currentBlock) {
     player.vx = 0;
     return;
   }
-  
+
   if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
   if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
   player.vx *= PHYS.friction;
   if (Math.abs(player.vx) > PHYS.maxSpeed) player.vx = Math.sign(player.vx) * PHYS.maxSpeed;
   if (Math.abs(player.vx) < 0.1) player.vx = 0;
 
-  if (input.jump && player.onGround && window.EnemiesSublevel) {
+  // Контекстный ▲ для подуровня 1
+  if (input.jump && player.onGround && state.sublevel === 1 && window.EnemiesSublevel) {
     input.jump = false;
-    
+
     if (EnemiesSublevel.state.playerHolding) {
       EnemiesSublevel.throwBlock();
       return;
     }
-    
+
     let nearestBlock = null;
     let nearestDist = 90;
     EnemiesSublevel.state.blocks.forEach((block, i) => {
       if (block.taken || block.thrown) return;
       const dist = Math.hypot(player.x - block.x, player.y - block.y);
-      if (dist < nearestDist) {
-        nearestDist = dist;
-        nearestBlock = i;
-      }
+      if (dist < nearestDist) { nearestDist = dist; nearestBlock = i; }
     });
-    
+
     if (nearestBlock !== null) {
       EnemiesSublevel.interactWithBlock(nearestBlock);
       return;
     }
-    
+
     player.vy = -PHYS.jumpPower;
     player.onGround = false;
     return;
   }
-  
+
+  // Обычный прыжок
   if (input.jump && player.onGround) {
     player.vy = -PHYS.jumpPower;
     player.onGround = false;
   }
-  
+
   player.vy += PHYS.gravity;
   if (player.vy > 15) player.vy = 15;
 
+  // Движение по X
   player.x += player.vx;
-  player.y += player.vy;
-  player.onGround = false;
-  
-  const groundY = window.EnemiesSublevel ? EnemiesSublevel.state.groundY : canvas.height - 60;
-  
-  if (player.y + player.h >= groundY) {
-    player.y = groundY - player.h;
-    player.vy = 0;
-    player.onGround = true;
+
+  // Столкновение со стенами (подуровень 1)
+  if (state.sublevel === 1 && window.EnemiesSublevel) {
+    EnemiesSublevel.checkPlayerWalls();
   }
 
-  if (player.x < 0) player.x = 0;
-  const worldWidth = window.EnemiesSublevel ? EnemiesSublevel.state.worldWidth : state.worldWidth;
-  if (player.x > worldWidth - player.w) player.x = worldWidth - player.w;
+  // Столкновение с платформами по X (подуровень 0)
+  if (state.sublevel === 0) {
+    for (const p of state.platforms) {
+      if (aabb(player, p)) {
+        if (player.vx > 0) player.x = p.x - player.w;
+        else if (player.vx < 0) player.x = p.x + p.w;
+        player.vx = 0;
+      }
+    }
+  }
+
+  // Движение по Y
+  player.y += player.vy;
+  player.onGround = false;
+
+  if (state.sublevel === 1 && window.EnemiesSublevel) {
+    EnemiesSublevel.checkPlayerPlatforms();
+    EnemiesSublevel.checkPlayerEnemyCollision();
+    EnemiesSublevel.checkPlayerFall();
+
+    const groundY = EnemiesSublevel.state.groundY;
+    if (player.y + player.h >= groundY && !player.onGround) {
+      let overGap = false;
+      for (const gap of EnemiesSublevel.state.gaps) {
+        if (player.x + player.w > gap.x && player.x < gap.x + gap.w) { overGap = true; break; }
+      }
+      if (!overGap) { player.y = groundY - player.h; player.vy = 0; player.onGround = true; }
+    }
+
+    if (player.x < 0) player.x = 0;
+    if (player.x > EnemiesSublevel.state.worldWidth - player.w) player.x = EnemiesSublevel.state.worldWidth - player.w;
+  } else {
+    const groundY = canvas.height - 60;
+    if (player.y + player.h >= groundY) { player.y = groundY - player.h; player.vy = 0; player.onGround = true; }
+    if (player.x < 0) player.x = 0;
+    if (player.x > state.worldWidth - player.w) player.x = state.worldWidth - player.w;
+  }
 }
 
 function updatePlayer() {
@@ -798,7 +687,7 @@ function updatePlayer() {
     updatePlayerMovement();
     return;
   }
-  
+
   if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
   if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
   player.vx *= PHYS.friction;
@@ -826,17 +715,17 @@ function updatePlayer() {
       player.vx = 0;
     }
   }
-  
+
   let nearBarrier = null;
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.passed) continue;
     if (isPlayerNearBarrier(player, b, 50)) { nearBarrier = i; break; }
   }
-  
+
   const isNear = nearBarrier !== null;
   const wasNear = state.playerWasNearBarrier;
-  
+
   if (isNear && !wasNear) {
     state.activeBarrier = nearBarrier;
     showSpeechBubble(state.barriers[nearBarrier]);
@@ -847,8 +736,7 @@ function updatePlayer() {
         if (barrier && !barrier.passed) speech.startMicSession(barrier.word);
       }
     }, AUTOSTART_DELAY);
-  }
-  else if (!isNear && wasNear) {
+  } else if (!isNear && wasNear) {
     if (state.autostartTimer) { clearTimeout(state.autostartTimer); state.autostartTimer = null; }
     if (speech.listening) speech.stopMicSession();
     state.activeBarrier = null;
@@ -908,16 +796,11 @@ function showSpeechBubble(barrier) {
 document.getElementById('bubbleStopBtn').addEventListener('click', () => {
   if (speech.listening) {
     speech.stopMicSession();
-    if (state.sublevel === 1 && window.EnemiesSublevel) {
-      EnemiesSublevel.closeBubble();
-    } else {
-      speech.setStatus('listening', '🎤', 'Микрофон остановлен. Введите слово вручную.');
-    }
+    if (state.sublevel === 1 && window.EnemiesSublevel) EnemiesSublevel.closeBubble();
+    else speech.setStatus('listening', '🎤', 'Микрофон остановлен. Введите слово вручную.');
   }
 });
-document.getElementById('bubbleStopBtn').addEventListener('touchend', (e) => {
-  e.preventDefault(); document.getElementById('bubbleStopBtn').click();
-}, { passive: false });
+document.getElementById('bubbleStopBtn').addEventListener('touchend', (e) => { e.preventDefault(); document.getElementById('bubbleStopBtn').click(); }, { passive: false });
 
 document.getElementById('btnMic').addEventListener('click', () => {
   if (!state.running) return;
@@ -927,21 +810,17 @@ document.getElementById('btnMic').addEventListener('click', () => {
   if (speech.listening) speech.stopMicSession();
   else speech.startMicSession(barrier.word);
 });
-document.getElementById('btnMic').addEventListener('touchend', (e) => {
-  e.preventDefault(); document.getElementById('btnMic').click();
-}, { passive: false });
+document.getElementById('btnMic').addEventListener('touchend', (e) => { e.preventDefault(); document.getElementById('btnMic').click(); }, { passive: false });
 
 document.getElementById('bubbleCheckBtn').addEventListener('click', () => {
   const inputEl = document.getElementById('bubbleInput');
   const word = inputEl.value.toLowerCase().trim();
   if (!word) return;
-
   if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.currentBlock) {
     EnemiesSublevel.onWordRecognized(word);
     if (speech.listening) speech.stopMicSession();
     return;
   }
-
   if (state.activeBarrier === null) return;
   const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
@@ -970,10 +849,7 @@ document.getElementById('backToClassSelect').addEventListener('click', () => {
 });
 
 function resetGame() {
-  if (window.EnemiesSublevel) {
-    EnemiesSublevel.reset();
-  }
-  
+  if (window.EnemiesSublevel) EnemiesSublevel.reset();
   state.running = false;
   state.score = 0;
   state.lives = 3;
@@ -983,24 +859,11 @@ function resetGame() {
   state.finishReached = false;
   state.playerWasNearBarrier = false;
   state.totalBarriers = 0;
-  
-  if (speech.listening) {
-    speech.stopMicSession();
-  }
-  
-  player.x = 100;
-  player.y = 400;
-  player.vx = 0;
-  player.vy = 0;
-  player.onGround = false;
-  
+  if (speech.listening) speech.stopMicSession();
+  player.x = 100; player.y = 400; player.vx = 0; player.vy = 0; player.onGround = false;
   state.camera.x = 0;
-  state.barriers = [];
-  state.platforms = [];
-  state.decorations = [];
-  
+  state.barriers = []; state.platforms = []; state.decorations = [];
   resetSpeechBubble();
-  
   document.getElementById('hud').style.display = 'none';
   document.getElementById('touchControls').style.display = 'none';
   document.getElementById('confirmModal').classList.remove('show');
@@ -1012,7 +875,7 @@ function render() {
     EnemiesSublevel.render();
     return;
   }
-  
+
   const skyColors = state.themeConfig ? state.themeConfig.skyGradient : ['#87CEEB', '#E0F6FF'];
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
   sky.addColorStop(0, skyColors[0]);
@@ -1044,10 +907,7 @@ function render() {
     const b = state.barriers[i];
     if (b.x + b.w < state.camera.x || b.x > state.camera.x + canvas.width) continue;
     if (b.passed) ctx.globalAlpha = 0.3;
-    if (i === state.activeBarrier) {
-      ctx.fillStyle = '#FFD93D';
-      ctx.fillRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
-    }
+    if (i === state.activeBarrier) { ctx.fillStyle = '#FFD93D'; ctx.fillRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8); }
     ctx.fillStyle = b.color || state.themeConfig.barrierColor;
     ctx.fillRect(b.x, b.y, b.w, b.h);
     ctx.fillStyle = '#fff';
@@ -1072,11 +932,7 @@ function render() {
     ctx.fillStyle = '#333';
     ctx.font = 'bold 16px Arial';
     ctx.fillText('FINISH', state.finishX + 30, canvas.height - 210);
-    if (state.allBarriersPassed) {
-      ctx.fillStyle = '#00c853';
-      ctx.font = 'bold 12px Arial';
-      ctx.fillText('✓ ОТКРЫТО', state.finishX + 30, canvas.height - 225);
-    }
+    if (state.allBarriersPassed) { ctx.fillStyle = '#00c853'; ctx.font = 'bold 12px Arial'; ctx.fillText('✓ ОТКРЫТО', state.finishX + 30, canvas.height - 225); }
   }
 
   ctx.fillStyle = player.color;
@@ -1087,8 +943,7 @@ function render() {
   const eo = player.facing > 0 ? 5 : -5;
   ctx.beginPath(); ctx.arc(player.x + player.w / 2 + eo - 5, player.y - 12, 3, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(player.x + player.w / 2 + eo + 5, player.y - 12, 3, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#000';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(player.x + player.w / 2 + eo, player.y - 5, 6, 0, Math.PI); ctx.stroke();
 
   ctx.restore();
@@ -1122,11 +977,11 @@ function winLevel() {
     title.textContent = '⚠️ Уровень завершён досрочно';
     text.textContent = `Пройдено ${passed} из ${state.totalBarriers} барьеров.`;
   }
-  
+
   if (passed >= state.totalBarriers && state.finishReached) {
     saveProgress(state.classNum, state.quarter, state.sublevel, state.score, state.errors);
   }
-  
+
   document.getElementById('winScreen').style.display = 'flex';
 }
 
