@@ -1,6 +1,10 @@
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v012.9
-   v012.9: достижения и звёзды за прохождение подуровней
+   MOBILE PLATFORMER — Super English Mario v013
+   v013: горизонтальный режим для телефона
+   - Оверлей "Поверните телефон" в портретной ориентации
+   - Lock landscape через Screen Orientation API (Android)
+   - Fullscreen при старте игры
+   - Адаптация HUD и кнопок под узкий landscape
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -15,6 +19,39 @@ function resizeCanvas() {
 }
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
+
+// ===== ЛАНДШАФТНЫЙ РЕЖИМ v013 =====
+function tryLockLandscape() {
+  if (screen.orientation && screen.orientation.lock) {
+    screen.orientation.lock('landscape').catch(e => {
+      console.log('Lock landscape не удался:', e.message);
+    });
+  }
+}
+
+function unlockOrientationOnInteraction() {
+  tryLockLandscape();
+  document.removeEventListener('click', unlockOrientationOnInteraction);
+  document.removeEventListener('touchstart', unlockOrientationOnInteraction);
+}
+document.addEventListener('click', unlockOrientationOnInteraction);
+document.addEventListener('touchstart', unlockOrientationOnInteraction);
+
+function tryFullscreen() {
+  const el = document.documentElement;
+  if (el.requestFullscreen) {
+    el.requestFullscreen().catch(() => {});
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen();
+  }
+}
+
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => {
+    resizeCanvas();
+  }, 300);
+});
+// ===== КОНЕЦ ЛАНДШАФТНОГО РЕЖИМА =====
 
 const PHYS = {
   gravity: 0.6,
@@ -391,7 +428,6 @@ function saveProgress(classNum, quarter, sublevelId, score, errors) {
     const progress = getProgress(classNum, quarter);
     const stars = calculateStars(score, errors, state.totalBarriers);
     
-    // Проверяем, есть ли уже запись для этого подуровня
     const existingIndex = progress.completed.findIndex(c => c.id === sublevelId);
     const achievement = {
       id: sublevelId,
@@ -402,7 +438,6 @@ function saveProgress(classNum, quarter, sublevelId, score, errors) {
     };
     
     if (existingIndex >= 0) {
-      // Обновляем, если результат лучше
       if (stars > progress.completed[existingIndex].stars) {
         progress.completed[existingIndex] = achievement;
       }
@@ -410,12 +445,11 @@ function saveProgress(classNum, quarter, sublevelId, score, errors) {
       progress.completed.push(achievement);
     }
     
-    // Пересчитываем общую статистику
     progress.totalScore = progress.completed.reduce((sum, c) => sum + c.score, 0);
     progress.totalStars = progress.completed.reduce((sum, c) => sum + c.stars, 0);
     
     localStorage.setItem(getProgressKey(classNum, quarter), JSON.stringify(progress));
-    console.log(`💾 Прогресс сохранён: класс ${classNum}, четверть ${quarter}, подуровень ${sublevelId}, звёзды: ${stars}`);
+    console.log(`💾 Прогресс: класс ${classNum}, четверть ${quarter}, подуровень ${sublevelId}, звёзды: ${stars}`);
   } catch (e) {
     console.error('Ошибка сохранения прогресса:', e);
   }
@@ -633,7 +667,6 @@ function showSublevelMenu() {
     if (sl.soon) {
       statusHtml = '<div class="status soon">Скоро</div>';
     } else if (achievement) {
-      // Показываем звёзды достижения
       const stars = '⭐'.repeat(achievement.stars) + '☆'.repeat(3 - achievement.stars);
       statusHtml = `
         <div class="status done">${stars}</div>
@@ -670,6 +703,7 @@ function showSublevelMenu() {
 
 function startGame(classNum, quarter) {
   speech.init();
+  tryFullscreen(); // v013: пытаемся войти в fullscreen
   document.getElementById('startScreen').style.display = 'none';
   document.getElementById('hud').style.display = 'block';
   document.getElementById('touchControls').style.display = 'flex';
@@ -1089,7 +1123,6 @@ function winLevel() {
     text.textContent = `Пройдено ${passed} из ${state.totalBarriers} барьеров.`;
   }
   
-  // Сохраняем достижение
   if (passed >= state.totalBarriers && state.finishReached) {
     saveProgress(state.classNum, state.quarter, state.sublevel, state.score, state.errors);
   }
