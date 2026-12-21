@@ -395,8 +395,14 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v007 (фикс #2)
-   Фикс: правильная остановка микрофона после ответа
+   MOBILE PLATFORMER — Super English Mario v007 (ФИНАЛЬНЫЙ ФИКС)
+   Исправления:
+   - Флаг _gotResult: после получения результата микрофон не
+     перезапускается и не показывает "Не услышал речь"
+   - Флаг _correctAnswerGiven: после правильного ответа
+     распознавание полностью останавливается
+   - Обработка сворачивания вкладки
+   - Оптимизация производительности
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -472,12 +478,13 @@ window.addEventListener('keyup', e => {
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = false;
 });
 
-// ---------- РАСПОЗНАВАНИЕ РЕЧИ v007 (ФИКС #2) ----------
+// ---------- РАСПОЗНАВАНИЕ РЕЧИ v007 (ФИНАЛЬНЫЙ ФИКС) ----------
 const speech = {
   recognition: null,
   listening: false,
   currentWord: null,
-  _correctAnswerGiven: false,  // ← НОВЫЙ ФЛАГ: правильный ответ дан
+  _gotResult: false,           // ← ФЛАГ: результат уже получен
+  _correctAnswerGiven: false,  // ← ФЛАГ: правильный ответ дан
   
   audioContext: null,
   analyser: null,
@@ -505,6 +512,9 @@ const speech = {
       const last = e.results[e.results.length - 1];
       const transcript = last[0].transcript.toLowerCase().trim();
       
+      // ← ФИКС: помечаем, что результат получен
+      this._gotResult = true;
+      
       if (last.isFinal) {
         this.setStatus('analyzing', '⏳', 'Проверяю ответ...');
         setTimeout(() => this.checkAnswer(transcript), 200);
@@ -518,7 +528,11 @@ const speech = {
     };
     
     this.recognition.onspeechend = () => {
-      this.setStatus('analyzing', '⏳', 'Распознаю...');
+      if (this._gotResult) {
+        this.setStatus('analyzing', '⏳', 'Проверяю...');
+      } else {
+        this.setStatus('analyzing', '⏳', 'Распознаю...');
+      }
     };
     
     this.recognition.onaudiostart = () => {
@@ -531,11 +545,23 @@ const speech = {
     
     this.recognition.onerror = (e) => {
       console.error('Speech error:', e.error);
+      
+      // ← ФИКС: игнорируем no-speech, если результат уже получен
+      if (e.error === 'no-speech' && this._gotResult) {
+        console.log('Игнорируем no-speech — результат уже получен');
+        return;
+      }
+      
+      // ← ФИКС: игнорируем любые ошибки после правильного ответа
+      if (this._correctAnswerGiven) {
+        return;
+      }
+      
       const msgs = {
         'not-allowed': '🚫 Нет доступа к микрофону',
         'no-speech': '🔇 Не услышал речь. Говорите громче.',
         'audio-capture': '🎙️ Микрофон не найден.',
-        'network': '🌐 Нет связи с сервером.',
+        'network': '🌐 Нет связи с сервером. Введите слово вручную.',
         'aborted': '⏹️ Прервано.'
       };
       this.setStatus('result-bad', '❌', msgs[e.error] || `Ошибка: ${e.error}`);
@@ -545,16 +571,23 @@ const speech = {
     };
     
     this.recognition.onend = () => {
-      // ← ФИКС: проверяем состояние барьера и флаг ответа
+      // ← ФИКС: не перезапускаем, если результат получен
+      if (this._gotResult) {
+        console.log('Результат получен — не перезапускаем');
+        this.listening = false;
+        this._gotResult = false;
+        return;
+      }
+      
+      // ← ФИКС: не перезапускаем, если правильный ответ дан
       if (this._correctAnswerGiven) {
-        // Правильный ответ уже дан — не перезапускаем
         this._correctAnswerGiven = false;
         this.listening = false;
         this.currentWord = null;
         return;
       }
       
-      // Если барьер пройден — не перезапускаем
+      // ← ФИКС: не перезапускаем, если барьера больше нет
       if (state.activeBarrier === null) {
         this.listening = false;
         this.currentWord = null;
@@ -573,6 +606,10 @@ const speech = {
         setTimeout(() => {
           try { this.recognition.start(); } catch(e) {}
         }, 300);
+      } else {
+        this.listening = false;
+        document.getElementById('btnMic').classList.remove('listening');
+        this.stopRealVolumeMeter();
       }
     };
     
@@ -709,7 +746,8 @@ const speech = {
     
     this.currentWord = word;
     this.listening = true;
-    this._correctAnswerGiven = false;  // ← сброс флага
+    this._gotResult = false;          // ← СБРОС ФЛАГА
+    this._correctAnswerGiven = false; // ← СБРОС ФЛАГА
     
     document.getElementById('btnMic').classList.add('listening');
     document.getElementById('bubbleStopBtn').style.display = 'inline-block';
@@ -729,7 +767,7 @@ const speech = {
   
   stopMicSession() {
     this.listening = false;
-    this.currentWord = null;  // ← сброс текущего слова
+    this.currentWord = null;
     this.stopMicTimer();
     this.stopRealVolumeMeter();
     try {
