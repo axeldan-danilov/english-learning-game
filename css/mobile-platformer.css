@@ -226,42 +226,140 @@ html, body {
 .sublevel-card .name { font-size:14px; opacity:0.9; }
 .sublevel-card .status { font-size:12px; opacity:0.7; margin-top:5px; }
 .sublevel-card .status.soon { color:#FFD93D; }
-.sublevel-card .status.done { color:#00ff88; }
+.sublevel-card .status.done { color:#00ff88; font-weight: bold; }
 .sublevel-menu .back-btn {
   margin-top:20px; padding:12px 30px; border-radius:50px;
   border:none; background:rgba(255,255,255,0.2); color:white;
   font-size:16px; cursor:pointer;
 }
+
 /* ===== ДОСТИЖЕНИЯ v012.9 ===== */
 .achievement-stars {
   font-size: 18px;
   margin: 5px 0;
   letter-spacing: 2px;
 }
-
 .achievement-stats {
   font-size: 10px;
   opacity: 0.7;
   margin-top: 3px;
 }
 
-.sublevel-card .status.done {
-  color: #00ff88;
-  font-weight: bold;
-}
+/* ===== ЛАНДШАФТНЫЙ РЕЖИМ v013 ===== */
 
-/* Звёзды на карточке */
-.sublevel-card .stars-display {
-  margin: 5px 0;
+/* Оверлей "Поверните телефон" */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  z-index: 9999;
+  padding: 20px;
+}
+.rotate-overlay.show { display: flex; }
+.rotate-overlay .rotate-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: rotateHint 2s ease-in-out infinite;
+}
+@keyframes rotateHint {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-90deg); }
+  50% { transform: rotate(-90deg); }
+  75% { transform: rotate(0deg); }
+}
+.rotate-overlay h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.rotate-overlay p {
   font-size: 16px;
+  opacity: 0.8;
 }
 
-.sublevel-card .stars-display .star-filled {
-  color: #FFD93D;
+/* Показывать оверлей только в портретной ориентации на мобильных */
+@media (orientation: portrait) and (max-width: 768px) {
+  .rotate-overlay { display: flex !important; }
+  #gameCanvas, .hud, .touch-controls, .feedback,
+  .speech-bubble, .screen, .sublevel-menu, .confirm-modal {
+    display: none !important;
+  }
 }
 
-.sublevel-card .stars-display .star-empty {
-  color: #666;
+/* Адаптация HUD под landscape на телефоне */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hud {
+    padding: 6px 10px;
+    font-size: 12px;
+    top: 5px;
+  }
+  .hud .score { font-size: 14px; }
+  .hud .task { font-size: 11px; margin-top: 2px; }
+  .hud .progress { height: 6px; margin-top: 3px; }
+  .hud .finish-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  
+  .touch-controls { bottom: 10px; padding: 0 10px; }
+  .touch-btn {
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+  }
+  .touch-btn.mic {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+  }
+  
+  .speech-bubble {
+    max-width: 85vw;
+    padding: 15px 18px;
+    top: 50%;
+  }
+  .speech-bubble .word { font-size: 24px; }
+  .speech-bubble .hint { font-size: 12px; }
+  .action-btn, .check-btn {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+  .text-input {
+    padding: 10px;
+    font-size: 16px;
+  }
+  
+  .feedback { font-size: 36px; }
+  
+  .screen h1 { font-size: 24px; }
+  .screen p { font-size: 14px; }
+  .screen select { font-size: 14px; padding: 10px 15px; min-width: 200px; }
+  .screen button { padding: 12px 30px; font-size: 16px; }
+  
+  .sublevel-menu h2 { font-size: 22px; }
+  .sublevel-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 90vw;
+  }
+  .sublevel-card { padding: 12px 10px; }
+  .sublevel-card .number { font-size: 24px; }
+  .sublevel-card .name { font-size: 12px; }
+  .sublevel-card .desc { font-size: 10px; }
 }
-/* ===== КОНЕЦ ДОСТИЖЕНИЙ ===== */
 
+/* Запрет выделения текста в landscape */
+@media (orientation: landscape) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+/* ===== КОНЕЦ ЛАНДШАФТНОГО РЕЖИМА ===== */
