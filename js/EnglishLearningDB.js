@@ -1,10 +1,11 @@
 /**
- * Класс для работы с базой данных английских слов
+ * Класс для работы с базой данных английских слов и картами
  * Охватывает программу 2-11 классов по федеральной программе
  */
 class EnglishLearningDB {
     constructor() {
         this.data = null;
+        this.maps = null;
         this.initialized = false;
     }
 
@@ -42,6 +43,43 @@ class EnglishLearningDB {
     }
 
     /**
+     * Загрузка карт из файла
+     */
+    async loadMapsFromFile(path = 'data/maps.json') {
+        try {
+            const response = await fetch(path);
+            this.maps = await response.json();
+            console.log('✅ Карты загружены:', Object.keys(this.maps).length, 'классов');
+            return true;
+        } catch (error) {
+            console.error('❌ Ошибка загрузки карт:', error);
+            return false;
+        }
+    }
+
+    /**
+     * Получить карту для класса/четверти/подуровня
+     */
+    getMap(classNum, quarter, sublevelId = 0) {
+        if (!this.maps) return null;
+        
+        const classMap = this.maps[classNum];
+        if (!classMap) return null;
+        
+        const quarterMap = classMap.quarters[quarter];
+        if (!quarterMap) return null;
+        
+        const sublevel = quarterMap.sublevels.find(s => s.id === sublevelId);
+        if (!sublevel) return null;
+        
+        return {
+            theme: classMap.theme,
+            themeConfig: classMap.themes[classMap.theme],
+            layout: sublevel.layout
+        };
+    }
+
+    /**
      * Получить список всех классов
      */
     getClasses() {
@@ -60,6 +98,7 @@ class EnglishLearningDB {
         if (!this.initialized) return null;
         const classData = this.data.classes[classNumber];
         if (!classData) return null;
+        
         return {
             classNumber,
             className: classData.className,
@@ -75,6 +114,7 @@ class EnglishLearningDB {
         if (!this.initialized) return null;
         const quarterData = this.data.classes[classNumber]?.quarters[quarterNumber];
         if (!quarterData) return null;
+
         return {
             quarterName: quarterData.quarterName,
             period: quarterData.period,
@@ -98,6 +138,7 @@ class EnglishLearningDB {
      */
     getWordById(wordId) {
         if (!this.initialized) return null;
+        
         for (const classNum in this.data.classes) {
             const classData = this.data.classes[classNum];
             for (const quarterNum in classData.quarters) {
@@ -159,11 +200,13 @@ class EnglishLearningDB {
     createMultipleChoiceQuestion(classNumber, quarterNumber) {
         const words = this.getWordsByQuarter(classNumber, quarterNumber);
         if (words.length < 4) return null;
+
         const correctWord = words[Math.floor(Math.random() * words.length)];
         const otherWords = words.filter(w => w.id !== correctWord.id);
         const shuffled = otherWords.sort(() => 0.5 - Math.random());
         const wrongOptions = shuffled.slice(0, 3);
         const options = [correctWord, ...wrongOptions].sort(() => 0.5 - Math.random());
+        
         return {
             type: 'multiple_choice',
             question: `Выберите правильный перевод: "${correctWord.english}"`,
@@ -179,6 +222,7 @@ class EnglishLearningDB {
     createInputQuestion(classNumber, quarterNumber) {
         const word = this.getRandomWord(classNumber, quarterNumber);
         if (!word) return null;
+
         return {
             type: 'input',
             question: `Переведите на английский: "${word.translation}"`,
@@ -193,6 +237,7 @@ class EnglishLearningDB {
     createSpeechQuestion(classNumber, quarterNumber) {
         const word = this.getRandomWord(classNumber, quarterNumber);
         if (!word) return null;
+
         return {
             type: 'speech',
             question: `Произнесите: "${word.english}"`,
@@ -207,12 +252,15 @@ class EnglishLearningDB {
     createMatchingGame(classNumber, quarterNumber, pairCount = 5) {
         const words = this.getRandomWords(classNumber, quarterNumber, pairCount);
         if (words.length < pairCount) return null;
+
         const englishWords = words.map(w => ({
             id: w.id, text: w.english, type: 'english'
         }));
+
         const russianWords = words.map(w => ({
             id: w.id, text: w.translation, type: 'russian'
         })).sort(() => 0.5 - Math.random());
+
         return {
             type: 'matching',
             leftColumn: englishWords,
@@ -232,7 +280,9 @@ class EnglishLearningDB {
         if (!this.initialized) return null;
         const classData = this.data.classes[classNumber];
         if (!classData) return null;
+
         const stats = { totalWords: 0, quarters: {} };
+
         for (const quarterNum in classData.quarters) {
             const words = classData.quarters[quarterNum].words;
             stats.totalWords += words.length;
@@ -241,6 +291,7 @@ class EnglishLearningDB {
                 theme: classData.quarters[quarterNum].theme
             };
         }
+
         return stats;
     }
 
@@ -251,16 +302,19 @@ class EnglishLearningDB {
         if (!this.initialized) return [];
         const classData = this.data.classes[classNumber];
         if (!classData) return [];
+
         const results = [];
         const queryLower = query.toLowerCase();
+
         for (const quarterNum in classData.quarters) {
             const words = classData.quarters[quarterNum].words;
-            const matchingWords = words.filter(word =>
+            const matchingWords = words.filter(word => 
                 word.english.toLowerCase().includes(queryLower) ||
                 word.translation.toLowerCase().includes(queryLower) ||
                 word.phrase.toLowerCase().includes(queryLower) ||
                 word.phraseTranslation.toLowerCase().includes(queryLower)
             );
+
             if (matchingWords.length > 0) {
                 results.push({
                     quarter: quarterNum,
@@ -269,12 +323,14 @@ class EnglishLearningDB {
                 });
             }
         }
+
         return results;
     }
 }
 
 // Создание глобального экземпляра
 const englishDB = new EnglishLearningDB();
+
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = { EnglishLearningDB, englishDB };
 }
