@@ -29,6 +29,16 @@
               ],
               "decorationSpacing": 320
             }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
+            }
           }
         ]
       },
@@ -50,6 +60,16 @@
               ],
               "decorationSpacing": 280
             }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
+            }
           }
         ]
       },
@@ -69,6 +89,16 @@
                 {"dx": 150, "dy": -130, "w": 120, "h": 20}
               ],
               "decorationSpacing": 350
+            }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
             }
           }
         ]
@@ -90,6 +120,16 @@
                 {"dx": 170, "dy": -120, "w": 100, "h": 20}
               ],
               "decorationSpacing": 300
+            }
+          },
+          {
+            "id": 1,
+            "name": "Противники",
+            "type": "enemies",
+            "layout": {
+              "width": 3000,
+              "arenaLeft": 800,
+              "arenaRight": 2200
             }
           }
         ]
