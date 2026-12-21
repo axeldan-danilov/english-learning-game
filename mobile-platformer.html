@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario v009</title>
+<title>Super English Mario v010</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { 
@@ -19,7 +19,6 @@ html, body {
   display:block; 
   width:100%; 
   height:100%;
-  background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
   will-change: contents;
 }
 .touch-controls {
@@ -314,9 +313,6 @@ html, body {
 .star { color: #ddd; }
 .star.filled { color: #FFD93D; }
 
-/* ===== НОВЫЕ СТИЛИ v009 ===== */
-
-/* Модалка подтверждения завершения */
 .confirm-modal {
   position:fixed;
   inset:0;
@@ -382,7 +378,6 @@ html, body {
 .confirm-box .btn-cancel:active,
 .confirm-box .btn-confirm:active { transform:scale(0.95); }
 
-/* Меню подуровней */
 .sublevel-menu {
   position:fixed;
   inset:0;
@@ -438,7 +433,6 @@ html, body {
   font-size:16px;
   cursor:pointer;
 }
-/* ===== КОНЕЦ НОВЫХ СТИЛЕЙ ===== */
 </style>
 </head>
 <body>
@@ -448,7 +442,6 @@ html, body {
   <div class="score">⭐ <span id="score">0</span> | ❤️ <span id="lives">3</span> | 📋 <span id="progress">0</span>/<span id="total">0</span></div>
   <div class="task" id="task">Загрузка...</div>
   <div class="progress"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-  <!-- НОВАЯ КНОПКА v009 -->
   <button class="finish-btn" id="finishBtn">⏹ Завершить уровень</button>
 </div>
 
@@ -494,7 +487,6 @@ html, body {
   <button class="check-btn" id="bubbleCheckBtn">✓ Проверить</button>
 </div>
 
-<!-- НОВАЯ МОДАЛКА v009 -->
 <div class="confirm-modal" id="confirmModal">
   <div class="confirm-box">
     <h2 id="confirmTitle">Завершить уровень?</h2>
@@ -507,7 +499,6 @@ html, body {
   </div>
 </div>
 
-<!-- НОВОЕ МЕНЮ ПОДУРОВНЕЙ v009 -->
 <div class="sublevel-menu" id="sublevelMenu">
   <h2 id="sublevelTitle">Выберите подуровень</h2>
   <p id="sublevelSubtitle">Класс 2 · Четверть 1</p>
@@ -516,9 +507,9 @@ html, body {
 </div>
 
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v009</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v010</span></h1>
   <p>Мобильный платформер с голосовым управлением</p>
-  <p style="font-size:14px; opacity:0.8;">✨ Подойдите к барьеру — микрофон запустится сам<br>⏱️ У вас 15 секунд на ответ<br>🛑 Кнопка Стоп — остановить микрофон вручную<br>🏁 Дойдите до FINISH чтобы завершить уровень</p>
+  <p style="font-size:14px; opacity:0.8;">✨ Уникальные карты для каждого класса<br>🏁 Дойдите до FINISH чтобы завершить уровень<br>⏹ Или завершите досрочно</p>
   <select id="classSelect">
     <option value="2">2 класс — Знакомство</option>
     <option value="3">3 класс — Школа</option>
@@ -556,14 +547,11 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v009
-   Изменения v009:
-   - Убрано автозавершение при прохождении всех барьеров
-   - Добавлена кнопка "Завершить уровень" в HUD
-   - Модалка подтверждения со статистикой
-   - Меню выбора подуровня после выбора четверти
-   - Финальная точка FINISH — достижение = завершение уровня
-   - Досрочное завершение с предупреждением о непройденных заданиях
+   MOBILE PLATFORMER — Super English Mario v010
+   Изменения v010:
+   - Загрузка карт из maps.json
+   - Применение тем для разных классов
+   - Fallback на процедурную генерацию если карты нет
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -590,7 +578,7 @@ const PHYS = {
 const state = {
   classNum: '2',
   quarter: '1',
-  sublevel: 0, // 0 = ознакомление
+  sublevel: 0,
   score: 0,
   lives: 3,
   errors: 0,
@@ -605,8 +593,9 @@ const state = {
   activeBarrier: null,
   playerWasNearBarrier: false,
   autostartTimer: null,
-  allBarriersPassed: false, // НОВОЕ v009
-  finishReached: false,      // НОВОЕ v009
+  allBarriersPassed: false,
+  finishReached: false,
+  themeConfig: null, // НОВОЕ v010
 };
 
 const player = {
@@ -936,7 +925,7 @@ const speech = {
       document.getElementById('speechBubble').classList.remove('show');
     }, 1500);
     updateProgress();
-    checkAllBarriersPassed(); // НОВОЕ v009
+    checkAllBarriersPassed();
   },
   
   handleWrong() {
@@ -967,12 +956,94 @@ document.addEventListener('visibilitychange', () => {
 async function loadDB() {
   const ok = await englishDB.loadFromFile('data/english_db.json');
   if (!ok) { alert('Не удалось загрузить БД!'); return false; }
+  // Загружаем карты
+  await englishDB.loadMapsFromFile('data/maps.json');
   return true;
 }
 
-function generateLevel(classNum, quarter) {
+// НОВОЕ v010: применение темы
+function applyTheme(themeConfig) {
+  if (!themeConfig) {
+    state.themeConfig = {
+      skyGradient: ['#87CEEB', '#E0F6FF'],
+      groundColor: '#8B4513',
+      platformColor: '#4CAF50',
+      barrierColor: '#9E9E9E',
+      decorationType: 'clouds'
+    };
+    return;
+  }
+  state.themeConfig = themeConfig;
+}
+
+// НОВОЕ v010: загрузка уровня с картой
+async function loadLevel(classNum, quarter, sublevelId = 0) {
+  state.classNum = classNum;
+  state.quarter = quarter;
+  state.sublevel = sublevelId;
+  state.score = 0;
+  state.lives = 3;
+  state.errors = 0;
+  
+  document.getElementById('score').textContent = '0';
+  document.getElementById('lives').textContent = '3';
+  document.getElementById('progress').textContent = '0';
+  document.getElementById('total').textContent = '0';
+  
+  // Пытаемся загрузить карту
+  const mapData = englishDB.getMap(classNum, quarter, sublevelId);
+  
+  if (mapData) {
+    // Используем карту
+    applyTheme(mapData.themeConfig);
+    const layout = mapData.layout;
+    
+    state.worldWidth = layout.width;
+    state.finishX = layout.finishX;
+    state.platforms = layout.platforms || [];
+    state.decorations = layout.decorations || [];
+    
+    // Загружаем слова и создаём барьеры
+    const words = englishDB.getWordsByQuarter(classNum, quarter);
+    state.barriers = (layout.barriers || []).map(b => ({
+      x: b.x,
+      y: canvas.height - 200,
+      w: 20,
+      h: 140,
+      word: words[b.wordIndex] || words[0],
+      passed: false,
+      color: state.themeConfig.barrierColor
+    }));
+    
+    player.x = layout.startX || 100;
+    player.y = layout.startY || (canvas.height - 200);
+  } else {
+    // Fallback: процедурная генерация
+    applyTheme(null);
+    generateProceduralLevel(classNum, quarter);
+    player.x = 100;
+    player.y = canvas.height - 200;
+  }
+  
+  state.totalBarriers = state.barriers.length;
+  state.activeBarrier = null;
+  state.playerWasNearBarrier = false;
+  state.allBarriersPassed = false;
+  state.finishReached = false;
+  player.vx = 0;
+  player.vy = 0;
+  state.camera.x = 0;
+  
+  document.getElementById('total').textContent = state.totalBarriers;
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Дойдите до FINISH`;
+  updateProgress();
+  state.running = true;
+}
+
+// Процедурная генерация (fallback)
+function generateProceduralLevel(classNum, quarter) {
   const words = englishDB.getWordsByQuarter(classNum, quarter);
-  if (words.length === 0) return null;
+  if (words.length === 0) return;
 
   state.barriers = [];
   state.platforms = [];
@@ -982,15 +1053,15 @@ function generateLevel(classNum, quarter) {
   state.worldWidth = words.length * barrierSpacing + 800;
   state.finishX = state.worldWidth - 200;
 
-  state.platforms.push({ x: 0, y: canvas.height - 60, w: state.worldWidth, h: 60, color: '#8B4513' });
+  state.platforms.push({ x: 0, y: canvas.height - 60, w: state.worldWidth, h: 60, color: state.themeConfig.groundColor });
 
   for (let i = 0; i < words.length; i++) {
     const x = 300 + i * barrierSpacing;
     if (i % 2 === 0) {
-      state.platforms.push({ x: x + 100, y: canvas.height - 180, w: 120, h: 20, color: '#4CAF50' });
+      state.platforms.push({ x: x + 100, y: canvas.height - 180, w: 120, h: 20, color: state.themeConfig.platformColor });
     } else {
-      state.platforms.push({ x: x + 150, y: canvas.height - 220, w: 100, h: 20, color: '#4CAF50' });
-      state.platforms.push({ x: x + 50, y: canvas.height - 150, w: 80, h: 20, color: '#4CAF50' });
+      state.platforms.push({ x: x + 150, y: canvas.height - 220, w: 100, h: 20, color: state.themeConfig.platformColor });
+      state.platforms.push({ x: x + 50, y: canvas.height - 150, w: 80, h: 20, color: state.themeConfig.platformColor });
     }
   }
 
@@ -1002,7 +1073,7 @@ function generateLevel(classNum, quarter) {
       h: 140,
       word: word,
       passed: false,
-      color: '#9E9E9E',
+      color: state.themeConfig.barrierColor,
     });
   });
 
@@ -1016,33 +1087,6 @@ function generateLevel(classNum, quarter) {
   }
 
   state.totalBarriers = words.length;
-  state.activeBarrier = null;
-  state.playerWasNearBarrier = false;
-  state.allBarriersPassed = false;
-  state.finishReached = false;
-
-  player.x = 100;
-  player.y = canvas.height - 200;
-  player.vx = 0;
-  player.vy = 0;
-  state.camera.x = 0;
-}
-
-function loadLevel(classNum, quarter) {
-  state.classNum = classNum;
-  state.quarter = quarter;
-  state.score = 0;
-  state.lives = 3;
-  state.errors = 0;
-  document.getElementById('score').textContent = '0';
-  document.getElementById('lives').textContent = '3';
-  document.getElementById('progress').textContent = '0';
-  document.getElementById('total').textContent = '0';
-  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Дойдите до FINISH`;
-  generateLevel(classNum, quarter);
-  document.getElementById('total').textContent = state.totalBarriers;
-  updateProgress();
-  state.running = true;
 }
 
 function updateProgress() {
@@ -1052,7 +1096,6 @@ function updateProgress() {
   document.getElementById('progress').textContent = passed;
 }
 
-// НОВОЕ v009: проверяем все барьеры, но НЕ завершаем уровень
 function checkAllBarriersPassed() {
   const passed = state.barriers.filter(b => b.passed).length;
   if (passed >= state.totalBarriers && !state.allBarriersPassed) {
@@ -1064,7 +1107,6 @@ function checkAllBarriersPassed() {
   }
 }
 
-// НОВОЕ v009: завершение уровня с подтверждением
 function requestFinish(early = false) {
   const passed = state.barriers.filter(b => b.passed).length;
   const total = state.totalBarriers;
@@ -1104,7 +1146,6 @@ function cancelFinish() {
   document.getElementById('confirmModal').classList.remove('show');
 }
 
-// НОВОЕ v009: меню подуровней
 const sublevels = [
   { id: 0, name: 'Ознакомление', desc: 'Пройдите барьеры', icon: '🚪', available: true },
   { id: 1, name: 'Противники', desc: 'Заклинания против врагов', icon: '⚔️', available: false, soon: true },
@@ -1151,12 +1192,7 @@ function startGame(classNum, quarter) {
   document.getElementById('startScreen').style.display = 'none';
   document.getElementById('hud').style.display = 'block';
   document.getElementById('touchControls').style.display = 'flex';
-  loadLevel(classNum, quarter);
-}
-
-function checkWinCondition() {
-  // НОВОЕ v009: больше не автозавершаем
-  // Завершение только при достижении FINISH или через кнопку
+  loadLevel(classNum, quarter, state.sublevel);
 }
 
 function isPlayerNearBarrier(player, barrier, maxDistance) {
@@ -1281,7 +1317,6 @@ function updatePlayer() {
     }
   }
 
-  // НОВОЕ v009: проверка достижения FINISH
   if (!state.finishReached && player.x >= state.finishX - 30) {
     state.finishReached = true;
     requestFinish(false);
@@ -1363,7 +1398,6 @@ document.getElementById('bubbleInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') document.getElementById('bubbleCheckBtn').click();
 });
 
-// НОВОЕ v009: кнопка завершения уровня
 document.getElementById('finishBtn').addEventListener('click', () => {
   if (!state.running) return;
   requestFinish(true);
@@ -1371,15 +1405,16 @@ document.getElementById('finishBtn').addEventListener('click', () => {
 document.getElementById('btnCancelFinish').addEventListener('click', cancelFinish);
 document.getElementById('btnConfirmFinish').addEventListener('click', confirmFinish);
 
-// НОВОЕ v009: кнопка "Назад" в меню подуровней
 document.getElementById('backToClassSelect').addEventListener('click', () => {
   document.getElementById('sublevelMenu').classList.remove('show');
 });
 
 function render() {
+  // НОВОЕ v010: используем тему из карты
+  const skyColors = state.themeConfig ? state.themeConfig.skyGradient : ['#87CEEB', '#E0F6FF'];
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  sky.addColorStop(0, '#87CEEB');
-  sky.addColorStop(1, '#E0F6FF');
+  sky.addColorStop(0, skyColors[0]);
+  sky.addColorStop(1, skyColors[1]);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1401,7 +1436,7 @@ function render() {
 
   for (const p of state.platforms) {
     if (p.x + p.w < state.camera.x || p.x > state.camera.x + canvas.width) continue;
-    ctx.fillStyle = p.color;
+    ctx.fillStyle = p.color || state.themeConfig.platformColor;
     ctx.fillRect(p.x, p.y, p.w, p.h);
     ctx.fillStyle = 'rgba(0,0,0,0.2)';
     ctx.fillRect(p.x, p.y + p.h - 4, p.w, 4);
@@ -1418,7 +1453,7 @@ function render() {
       ctx.fillStyle = '#FFD93D';
       ctx.fillRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
     }
-    ctx.fillStyle = b.color;
+    ctx.fillStyle = b.color || state.themeConfig.barrierColor;
     ctx.fillRect(b.x, b.y, b.w, b.h);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px Arial';
@@ -1427,12 +1462,10 @@ function render() {
     ctx.globalAlpha = 1;
   }
 
-  // НОВОЕ v009: FINISH всегда виден, подсвечивается если все барьеры пройдены
   if (state.finishX >= state.camera.x - 100 && state.finishX <= state.camera.x + canvas.width + 100) {
     const finishColor = state.allBarriersPassed ? '#00ff88' : '#FFD93D';
     ctx.fillStyle = finishColor;
     ctx.fillRect(state.finishX, canvas.height - 200, 60, 140);
-    // Флажок
     ctx.fillStyle = '#fff';
     ctx.fillRect(state.finishX + 55, canvas.height - 200, 3, 140);
     ctx.fillStyle = finishColor;
@@ -1525,7 +1558,6 @@ function loop(timestamp) {
   requestAnimationFrame(loop);
 }
 
-// НОВОЕ v009: кнопка "Выбрать подуровень" вместо "Начать уровень"
 document.getElementById('startBtn').addEventListener('click', async () => {
   const ok = await loadDB();
   if (!ok) return;
