@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario v011</title>
+<title>Super English Mario v012</title>
 <link rel="stylesheet" href="css/mobile-platformer.css">
 </head>
 <body>
@@ -71,7 +71,7 @@
 </div>
 
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v011</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v012</span></h1>
   <p>Мобильный платформер с голосовым управлением</p>
   <p style="font-size:14px; opacity:0.8;">✨ Уникальные карты для каждого класса<br>🏁 Дойдите до FINISH чтобы завершить уровень<br>⏹ Или завершите досрочно</p>
   <select id="classSelect">
@@ -93,7 +93,7 @@
     <option value="4">4 четверть</option>
   </select>
   <button id="startBtn">🚀 Выбрать подуровень</button>
-  <p style="font-size:12px; margin-top:20px; opacity:0.7;">Управление: ◀▶ — движение, ▲ — прыжок</p>
+  <p style="font-size:12px; margin-top:20px; opacity:0.7;">Управление: ◀▶ — движение, ▲ — прыжок/взаимодействие</p>
 </div>
 
 <div class="screen" id="winScreen" style="display:none;">
@@ -108,6 +108,8 @@
 
 <!-- БД и карты -->
 <script src="js/EnglishLearningDB.js"></script>
+<!-- Подуровень 1: Противники -->
+<script src="js/sublevel-enemies.js"></script>
 <!-- Логика игры -->
 <script src="js/mobile-platformer.js"></script>
 </body>
