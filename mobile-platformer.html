@@ -550,6 +550,7 @@ html, body {
    MOBILE PLATFORMER — Super English Mario v010
    Изменения v010:
    - Загрузка карт из maps.json
+   - Адаптивные координаты (y как смещение от земли)
    - Применение тем для разных классов
    - Fallback на процедурную генерацию если карты нет
    ============================================================ */
@@ -595,7 +596,7 @@ const state = {
   autostartTimer: null,
   allBarriersPassed: false,
   finishReached: false,
-  themeConfig: null, // НОВОЕ v010
+  themeConfig: null,
 };
 
 const player = {
@@ -956,12 +957,10 @@ document.addEventListener('visibilitychange', () => {
 async function loadDB() {
   const ok = await englishDB.loadFromFile('data/english_db.json');
   if (!ok) { alert('Не удалось загрузить БД!'); return false; }
-  // Загружаем карты
   await englishDB.loadMapsFromFile('data/maps.json');
   return true;
 }
 
-// НОВОЕ v010: применение темы
 function applyTheme(themeConfig) {
   if (!themeConfig) {
     state.themeConfig = {
@@ -976,7 +975,7 @@ function applyTheme(themeConfig) {
   state.themeConfig = themeConfig;
 }
 
-// НОВОЕ v010: загрузка уровня с картой
+// НОВОЕ v010: адаптивная загрузка уровня
 async function loadLevel(classNum, quarter, sublevelId = 0) {
   state.classNum = classNum;
   state.quarter = quarter;
@@ -990,24 +989,49 @@ async function loadLevel(classNum, quarter, sublevelId = 0) {
   document.getElementById('progress').textContent = '0';
   document.getElementById('total').textContent = '0';
   
-  // Пытаемся загрузить карту
   const mapData = englishDB.getMap(classNum, quarter, sublevelId);
   
   if (mapData) {
-    // Используем карту
     applyTheme(mapData.themeConfig);
     const layout = mapData.layout;
     
     state.worldWidth = layout.width;
     state.finishX = layout.finishX;
-    state.platforms = layout.platforms || [];
-    state.decorations = layout.decorations || [];
     
-    // Загружаем слова и создаём барьеры
+    // АДАПТИВНЫЕ КООРДИНАТЫ
+    const groundY = canvas.height - 60;
+    const barrierY = canvas.height - 200;
+    
+    // Платформы: y — смещение от земли (0 = земля, отрицательное = выше)
+    state.platforms = (layout.platforms || []).map(p => {
+      let y;
+      if (p.isGround) {
+        y = canvas.height - p.h;
+      } else {
+        y = groundY + p.y; // p.y отрицательный = выше земли
+      }
+      return {
+        x: p.x,
+        y: y,
+        w: p.w,
+        h: p.h,
+        color: p.color || state.themeConfig.platformColor
+      };
+    });
+    
+    // Декорации
+    state.decorations = (layout.decorations || []).map(d => ({
+      x: d.x,
+      y: d.y,
+      type: d.type,
+      size: d.size
+    }));
+    
+    // Барьеры: фиксированная высота от земли
     const words = englishDB.getWordsByQuarter(classNum, quarter);
     state.barriers = (layout.barriers || []).map(b => ({
       x: b.x,
-      y: canvas.height - 200,
+      y: barrierY,
       w: 20,
       h: 140,
       word: words[b.wordIndex] || words[0],
@@ -1016,9 +1040,8 @@ async function loadLevel(classNum, quarter, sublevelId = 0) {
     }));
     
     player.x = layout.startX || 100;
-    player.y = layout.startY || (canvas.height - 200);
+    player.y = groundY - 60;
   } else {
-    // Fallback: процедурная генерация
     applyTheme(null);
     generateProceduralLevel(classNum, quarter);
     player.x = 100;
@@ -1040,7 +1063,6 @@ async function loadLevel(classNum, quarter, sublevelId = 0) {
   state.running = true;
 }
 
-// Процедурная генерация (fallback)
 function generateProceduralLevel(classNum, quarter) {
   const words = englishDB.getWordsByQuarter(classNum, quarter);
   if (words.length === 0) return;
@@ -1410,7 +1432,6 @@ document.getElementById('backToClassSelect').addEventListener('click', () => {
 });
 
 function render() {
-  // НОВОЕ v010: используем тему из карты
   const skyColors = state.themeConfig ? state.themeConfig.skyGradient : ['#87CEEB', '#E0F6FF'];
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
   sky.addColorStop(0, skyColors[0]);
