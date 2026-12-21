@@ -8,8 +8,7 @@
         "groundColor": "#8B4513",
         "platformColor": "#4CAF50",
         "barrierColor": "#9E9E9E",
-        "decorationType": "clouds",
-        "backgroundElements": ["school_building", "trees"]
+        "decorationType": "clouds"
       }
     },
     "quarters": {
@@ -26,18 +25,132 @@
               "startY": 400,
               "platforms": [
                 {"x": 0, "y": 590, "w": 5000, "h": 60, "color": "#8B4513"},
-                {"x": 400, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"},
-                {"x": 700, "y": 430, "w": 100, "h": 20, "color": "#4CAF50"},
-                {"x": 1100, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"}
+                {"x": 300, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"},
+                {"x": 600, "y": 430, "w": 100, "h": 20, "color": "#4CAF50"},
+                {"x": 900, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"},
+                {"x": 1200, "y": 400, "w": 80, "h": 20, "color": "#4CAF50"},
+                {"x": 1500, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"},
+                {"x": 1800, "y": 430, "w": 100, "h": 20, "color": "#4CAF50"},
+                {"x": 2100, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"}
               ],
               "barriers": [
                 {"x": 500, "wordIndex": 0},
                 {"x": 900, "wordIndex": 1},
-                {"x": 1300, "wordIndex": 2}
+                {"x": 1300, "wordIndex": 2},
+                {"x": 1700, "wordIndex": 3},
+                {"x": 2100, "wordIndex": 4}
               ],
               "decorations": [
-                {"x": 200, "y": 100, "type": "cloud", "size": 40},
-                {"x": 600, "y": 80, "type": "cloud", "size": 50}
+                {"x": 100, "y": 80, "type": "cloud", "size": 40},
+                {"x": 400, "y": 60, "type": "cloud", "size": 50},
+                {"x": 800, "y": 90, "type": "cloud", "size": 35},
+                {"x": 1200, "y": 70, "type": "cloud", "size": 45},
+                {"x": 1600, "y": 100, "type": "cloud", "size": 40}
+              ]
+            }
+          }
+        ]
+      },
+      "2": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "width": 5000,
+              "finishX": 4800,
+              "startX": 100,
+              "startY": 400,
+              "platforms": [
+                {"x": 0, "y": 590, "w": 5000, "h": 60, "color": "#8B4513"},
+                {"x": 250, "y": 450, "w": 100, "h": 20, "color": "#4CAF50"},
+                {"x": 550, "y": 400, "w": 120, "h": 20, "color": "#4CAF50"},
+                {"x": 850, "y": 450, "w": 100, "h": 20, "color": "#4CAF50"},
+                {"x": 1150, "y": 380, "w": 120, "h": 20, "color": "#4CAF50"},
+                {"x": 1450, "y": 450, "w": 100, "h": 20, "color": "#4CAF50"}
+              ],
+              "barriers": [
+                {"x": 450, "wordIndex": 0},
+                {"x": 850, "wordIndex": 1},
+                {"x": 1250, "wordIndex": 2},
+                {"x": 1650, "wordIndex": 3}
+              ],
+              "decorations": [
+                {"x": 150, "y": 70, "type": "cloud", "size": 45},
+                {"x": 500, "y": 90, "type": "cloud", "size": 35},
+                {"x": 900, "y": 60, "type": "cloud", "size": 50},
+                {"x": 1300, "y": 80, "type": "cloud", "size": 40}
+              ]
+            }
+          }
+        ]
+      },
+      "3": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "width": 5000,
+              "finishX": 4800,
+              "startX": 100,
+              "startY": 400,
+              "platforms": [
+                {"x": 0, "y": 590, "w": 5000, "h": 60, "color": "#8B4513"},
+                {"x": 350, "y": 480, "w": 110, "h": 20, "color": "#4CAF50"},
+                {"x": 700, "y": 420, "w": 130, "h": 20, "color": "#4CAF50"},
+                {"x": 1050, "y": 480, "w": 110, "h": 20, "color": "#4CAF50"},
+                {"x": 1400, "y": 400, "w": 130, "h": 20, "color": "#4CAF50"},
+                {"x": 1750, "y": 480, "w": 110, "h": 20, "color": "#4CAF50"}
+              ],
+              "barriers": [
+                {"x": 550, "wordIndex": 0},
+                {"x": 950, "wordIndex": 1},
+                {"x": 1350, "wordIndex": 2},
+                {"x": 1750, "wordIndex": 3}
+              ],
+              "decorations": [
+                {"x": 200, "y": 75, "type": "cloud", "size": 42},
+                {"x": 600, "y": 85, "type": "cloud", "size": 38},
+                {"x": 1000, "y": 65, "type": "cloud", "size": 48},
+                {"x": 1400, "y": 95, "type": "cloud", "size": 35}
+              ]
+            }
+          }
+        ]
+      },
+      "4": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "width": 5000,
+              "finishX": 4800,
+              "startX": 100,
+              "startY": 400,
+              "platforms": [
+                {"x": 0, "y": 590, "w": 5000, "h": 60, "color": "#8B4513"},
+                {"x": 300, "y": 460, "w": 115, "h": 20, "color": "#4CAF50"},
+                {"x": 650, "y": 410, "w": 125, "h": 20, "color": "#4CAF50"},
+                {"x": 1000, "y": 460, "w": 115, "h": 20, "color": "#4CAF50"},
+                {"x": 1350, "y": 390, "w": 125, "h": 20, "color": "#4CAF50"},
+                {"x": 1700, "y": 460, "w": 115, "h": 20, "color": "#4CAF50"}
+              ],
+              "barriers": [
+                {"x": 500, "wordIndex": 0},
+                {"x": 900, "wordIndex": 1},
+                {"x": 1300, "wordIndex": 2},
+                {"x": 1700, "wordIndex": 3}
+              ],
+              "decorations": [
+                {"x": 180, "y": 70, "type": "cloud", "size": 44},
+                {"x": 550, "y": 80, "type": "cloud", "size": 36},
+                {"x": 950, "y": 60, "type": "cloud", "size": 46},
+                {"x": 1350, "y": 90, "type": "cloud", "size": 38}
               ]
             }
           }
