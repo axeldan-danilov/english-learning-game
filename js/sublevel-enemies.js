@@ -1,12 +1,10 @@
 /* ============================================================
-   SUBLEVEL 1: ENEMIES WITH SPELLS v012.2
-   - Арена с противником, патрулирующим зону
-   - 3-4 блока-заклинания перед ареной
-   - Подходим к блоку → микрофон → записываем слово
-   - Берём блок → бросаем в противника (▲)
-   - Совпадение перевода → враг умирает
-   - 2 ошибки → подсказка
-   - Сохранение прогресса при победе
+   SUBLEVEL 1: ENEMIES WITH SPELLS v012.6
+   - 6 блоков на 4 врагов (стратегический выбор)
+   - Свободное заклинание с умной подстройкой (Левенштейн ≤ 2)
+   - Автозапуск микрофона у пустых блоков
+   - Таймер тишины 5 сек
+   - ▲ без блока = прыжок, ▲ у блока = взять, ▲ с блоком = бросить
    ============================================================ */
 
 const EnemiesSublevel = {
@@ -26,16 +24,26 @@ const EnemiesSublevel = {
     groundY: 0,
     arenaLeft: 0,
     arenaRight: 0,
+    micAutoActivated: false,
+    micSilenceTimer: null,
+    wordOptions: [],
   },
 
   init(classNum, quarter, layout) {
     const words = englishDB.getWordsByQuarter(classNum, quarter);
-    if (words.length < 3) {
-      alert('Нужно минимум 3 слова для этого подуровня!');
+    if (words.length < 4) {
+      alert('Нужно минимум 4 слова для этого подуровня!');
       return false;
     }
 
-    const selected = [...words].sort(() => 0.5 - Math.random()).slice(0, 4);
+    // Выбираем 6 случайных слов для блоков
+    const allSelected = [...words].sort(() => 0.5 - Math.random()).slice(0, 6);
+    // Первые 4 слова — для врагов
+    const enemyWords = allSelected.slice(0, 4);
+    // Все 6 слов — для блоков
+    const blockWords = allSelected;
+    
+    this.state.wordOptions = blockWords;
     
     const groundY = canvas.height - 60;
     const worldWidth = layout.width || 4000;
@@ -49,15 +57,18 @@ const EnemiesSublevel = {
     this.state.playerHolding = null;
     this.state.currentBlock = null;
     this.state.hintShown = false;
+    this.state.micAutoActivated = false;
     this.state.worldWidth = worldWidth;
     this.state.groundY = groundY;
     this.state.arenaLeft = arenaLeft;
     this.state.arenaRight = arenaRight;
     this.state.camera = { x: 0, y: 0 };
     this.state.particles = [];
+    this.stopSilenceTimer();
 
-    this.state.enemies = selected.map((word, i) => {
-      const spacing = (arenaRight - arenaLeft - 200) / Math.max(selected.length, 1);
+    // Создаём 4 врагов
+    this.state.enemies = enemyWords.map((word, i) => {
+      const spacing = (arenaRight - arenaLeft - 200) / Math.max(enemyWords.length, 1);
       const x = arenaLeft + 100 + i * spacing;
       return {
         x: x,
@@ -75,9 +86,10 @@ const EnemiesSublevel = {
       };
     });
 
-    const blockStartX = Math.max(200, arenaLeft - 500);
-    this.state.blocks = selected.map((word, i) => ({
-      x: blockStartX + i * 130,
+    // Создаём 6 блоков (на 2 больше чем врагов)
+    const blockStartX = Math.max(200, arenaLeft - 700);
+    this.state.blocks = blockWords.map((word, i) => ({
+      x: blockStartX + i * 110,
       y: groundY - 50,
       w: 70,
       h: 55,
@@ -99,8 +111,52 @@ const EnemiesSublevel = {
     player.vy = 0;
     player.onGround = false;
 
-    console.log(`⚔️ Подуровень 1: ${selected.length} врагов, арена ${arenaLeft}-${arenaRight}`);
+    console.log(`⚔️ Подуровень 1: ${enemyWords.length} врагов, ${blockWords.length} блоков`);
+    console.log(`Враги:`, enemyWords.map(w => w.english));
+    console.log(`Блоки:`, blockWords.map(w => w.english));
     return true;
+  },
+
+  levenshtein(a, b) {
+    const m = a.length, n = b.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i-1] === b[j-1] ? 0 : 1;
+        dp[i][j] = Math.min(
+          dp[i-1][j] + 1,
+          dp[i][j-1] + 1,
+          dp[i-1][j-1] + cost
+        );
+      }
+    }
+    return dp[m][n];
+  },
+
+  findClosestWord(spoken) {
+    const spokenLower = spoken.toLowerCase().trim().replace(/[.,!?]/g, '');
+    if (!spokenLower) return null;
+    
+    let bestMatch = null;
+    let bestDist = Infinity;
+    
+    for (const word of this.state.wordOptions) {
+      const target = word.english.toLowerCase().trim().replace(/[.,!?]/g, '');
+      const dist = this.levenshtein(spokenLower, target);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestMatch = word;
+      }
+    }
+    
+    if (bestDist <= 2) {
+      console.log(`🔤 Подстройка: "${spokenLower}" → "${bestMatch.english}" (расстояние ${bestDist})`);
+      return bestMatch;
+    }
+    
+    return null;
   },
 
   update() {
@@ -177,6 +233,8 @@ const EnemiesSublevel = {
   },
 
   checkHit(block, enemy) {
+    this.stopSilenceTimer();
+    
     const isCorrect = block.word && block.word.id === enemy.word.id;
     
     if (isCorrect) {
@@ -191,6 +249,7 @@ const EnemiesSublevel = {
       block.onGround = true;
       block.x = player.x;
       block.y = this.state.groundY - block.h;
+      block.word = null;
     } else {
       this.state.errors++;
       block.vx = -block.vx * 0.8;
@@ -235,17 +294,39 @@ const EnemiesSublevel = {
     }
     
     this.state.currentBlock = block;
+    this.state.micAutoActivated = true;
     this.showBubble(block);
     speech.startMicSession(block.expectedWord);
+    this.startSilenceTimer();
+  },
+
+  startSilenceTimer() {
+    this.stopSilenceTimer();
+    this.state.micSilenceTimer = setTimeout(() => {
+      if (this.state.micAutoActivated && this.state.currentBlock) {
+        speech.stopMicSession();
+        this.hideBubble();
+        this.state.micAutoActivated = false;
+        this.state.currentBlock = null;
+        showFeedback('⏱️ Время вышло. Подойдите к блоку снова.', 'bad');
+      }
+    }, 5000);
+  },
+
+  stopSilenceTimer() {
+    if (this.state.micSilenceTimer) {
+      clearTimeout(this.state.micSilenceTimer);
+      this.state.micSilenceTimer = null;
+    }
   },
 
   showBubble(block) {
     const bubble = document.getElementById('speechBubble');
     if (!bubble) return;
     document.getElementById('bubbleWord').textContent = block.expectedWord.translation;
-    document.getElementById('bubbleHint').textContent = 'Произнесите заклинание (английский)';
+    document.getElementById('bubbleHint').textContent = 'Произнесите заклинание (любое слово)';
     document.getElementById('statusIcon').textContent = '🎤';
-    document.getElementById('statusText').textContent = 'Говорите английское слово...';
+    document.getElementById('statusText').textContent = 'Говорите...';
     document.getElementById('statusRow').className = 'status-row';
     document.getElementById('bubbleInput').value = '';
     document.getElementById('bubbleInput').disabled = false;
@@ -259,13 +340,35 @@ const EnemiesSublevel = {
     if (bubble) bubble.classList.remove('show');
   },
 
-  onWordRecognized(word) {
+  onWordRecognized(spokenWord) {
     if (!this.state.currentBlock) return;
     const block = this.state.currentBlock;
-    block.word = word;
+    
+    let finalWord;
+    
+    if (typeof spokenWord === 'string') {
+      const closest = this.findClosestWord(spokenWord);
+      if (closest) {
+        finalWord = closest;
+        showFeedback(`✨ Заклинание "${closest.english}" записано! (подстройка)`, 'ok');
+      } else {
+        finalWord = {
+          id: 'custom-' + Date.now(),
+          english: spokenWord,
+          translation: spokenWord,
+        };
+        showFeedback(`✨ Записано слово "${spokenWord}" (не из списка)`, 'ok');
+      }
+    } else {
+      finalWord = spokenWord;
+      showFeedback(`✨ Заклинание "${finalWord.english}" записано!`, 'ok');
+    }
+    
+    block.word = finalWord;
     this.state.currentBlock = null;
+    this.state.micAutoActivated = false;
+    this.stopSilenceTimer();
     this.hideBubble();
-    showFeedback(`✨ Заклинание "${word.english}" записано!`, 'ok');
   },
 
   throwBlock() {
@@ -386,7 +489,15 @@ const EnemiesSublevel = {
           ctx.fillStyle = 'rgba(0,0,0,0.7)';
           ctx.font = '12px Arial';
           ctx.textAlign = 'center';
-          ctx.fillText('Нажмите ▲', block.x + block.w/2, block.y - 10);
+          ctx.fillText('🎤 Говорите...', block.x + block.w/2, block.y - 10);
+        }
+      } else if (block.word && !block.taken && !block.thrown) {
+        const dist = Math.hypot(player.x - block.x, player.y - block.y);
+        if (dist < 90) {
+          ctx.fillStyle = 'rgba(0,0,0,0.7)';
+          ctx.font = '12px Arial';
+          ctx.textAlign = 'center';
+          ctx.fillText('▲ Взять', block.x + block.w/2, block.y - 10);
         }
       }
     });
@@ -452,11 +563,11 @@ const EnemiesSublevel = {
     
     let hint = '⚔️ ПОДУРОВЕНЬ 1: ';
     if (this.state.playerHolding) {
-      hint += 'Нажмите ▲ чтобы бросить блок в врага';
+      hint += '▲ — бросить блок';
     } else if (this.state.currentBlock) {
-      hint += 'Произнесите заклинание (английское слово)';
+      hint += 'Произнесите любое слово';
     } else {
-      hint += 'Подойдите к серому блоку и нажмите ▲';
+      hint += 'Подойдите к серому блоку';
     }
     ctx.fillText(hint, 20, 100);
 
@@ -468,14 +579,11 @@ const EnemiesSublevel = {
   showVictory() {
     this.state.running = false;
     this.hideBubble();
+    this.stopSilenceTimer();
     document.getElementById('finalScore').textContent = this.state.score;
     document.getElementById('winTitle').textContent = '🏆 Все враги побеждены!';
     document.getElementById('winText').textContent = `Очки: ${this.state.score} | Ошибки: ${this.state.errors}`;
-    
-    // ===== СОХРАНЯЕМ ПРОГРЕСС =====
     saveProgress(state.classNum, state.quarter, state.sublevel);
-    // ================================
-    
     document.getElementById('winScreen').style.display = 'flex';
   },
 
@@ -490,6 +598,9 @@ const EnemiesSublevel = {
     this.state.particles = [];
     this.state.playerHolding = null;
     this.state.currentBlock = null;
+    this.state.micAutoActivated = false;
+    this.state.wordOptions = [];
+    this.stopSilenceTimer();
     this.hideBubble();
   }
 };
