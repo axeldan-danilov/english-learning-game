@@ -1,1 +1,234 @@
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { 
+  width:100%; height:100%; overflow:hidden; 
+  font-family:'Segoe UI',Arial,sans-serif;
+  background:#000;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#gameCanvas { display:block; width:100%; height:100%; will-change: contents; }
 
+/* ===== Тач-контролы ===== */
+.touch-controls {
+  position:fixed; bottom:20px; left:0; right:0;
+  display:flex; justify-content:space-between; padding:0 20px;
+  pointer-events:none; z-index:100;
+}
+.touch-btn {
+  width:70px; height:70px; border-radius:50%;
+  background:rgba(255,255,255,0.3); border:3px solid rgba(255,255,255,0.6);
+  color:white; font-size:28px; font-weight:bold;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:auto; touch-action:none;
+  backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+}
+.touch-btn:active { background:rgba(255,255,255,0.6); transform:scale(0.95); }
+.touch-btn.mic {
+  width:90px; height:90px;
+  background:rgba(255,100,100,0.5); border-color:rgba(255,100,100,0.8);
+  font-size:36px; position: relative;
+}
+.touch-btn.mic.listening { background:rgba(255,30,30,0.9); border-color:#ff0000; animation:pulse 0.8s infinite; }
+.touch-btn.mic.success { background:rgba(50,200,50,0.9); border-color:#00ff00; }
+.touch-btn.mic .mic-timer {
+  position: absolute; bottom: -4px; right: -4px;
+  background: #333; color: white; font-size: 12px; font-weight: bold;
+  padding: 2px 6px; border-radius: 10px; min-width: 24px; text-align: center; display: none;
+}
+.touch-btn.mic.listening .mic-timer { display: block; }
+@keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
+
+/* ===== HUD ===== */
+.hud {
+  position:fixed; top:10px; left:10px; right:10px;
+  background:rgba(255,255,255,0.95); padding:10px 15px;
+  border-radius:12px; font-size:14px; z-index:100;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.hud .score { font-size:18px; font-weight:bold; color:#667eea; }
+.hud .task { color:#333; margin-top:4px; font-size:13px; }
+.hud .progress { margin-top:6px; background:#e0e0e0; border-radius:6px; height:8px; overflow:hidden; }
+.hud .progress-fill { height:100%; background:linear-gradient(90deg,#667eea,#764ba2); transition:width 0.3s; }
+.hud .finish-btn {
+  margin-top:8px; padding:8px 16px; font-size:13px;
+  border:none; border-radius:20px;
+  background:linear-gradient(135deg,#f44336,#c62828);
+  color:white; cursor:pointer; font-weight:bold;
+}
+.hud .finish-btn:active { transform:scale(0.95); }
+
+/* ===== Экраны ===== */
+.screen {
+  position:fixed; inset:0; background:rgba(0,0,0,0.9);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  color:white; text-align:center; padding:20px; z-index:200;
+}
+.screen h1 { font-size:32px; margin-bottom:15px; }
+.screen p { font-size:16px; margin-bottom:20px; max-width:400px; }
+.screen select {
+  padding:12px 20px; font-size:16px; border-radius:10px;
+  border:2px solid #667eea; margin:10px; min-width:250px;
+  background:white; color:#333;
+}
+.screen button {
+  padding:14px 40px; font-size:18px; border:none; border-radius:50px;
+  background:linear-gradient(135deg,#667eea,#764ba2); color:white;
+  cursor:pointer; margin-top:15px; box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+.screen button:active { transform:scale(0.95); }
+
+/* ===== Обратная связь ===== */
+.feedback {
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-size:48px; font-weight:bold; opacity:0; pointer-events:none;
+  text-shadow:0 0 20px rgba(0,0,0,0.8); transition:opacity 0.3s; z-index:150;
+}
+.feedback.show { opacity:1; }
+.feedback.ok { color:#00ff88; }
+.feedback.bad { color:#ff4466; }
+
+/* ===== Голосовой барьер ===== */
+.speech-bubble {
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:white; padding:25px; border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4); text-align:center;
+  z-index:120; display:none; min-width:300px; max-width:90vw;
+}
+.speech-bubble.show { display:block; animation:popIn 0.3s; }
+@keyframes popIn { 
+  from { transform:translate(-50%,-50%) scale(0.8); opacity:0; } 
+  to { transform:translate(-50%,-50%) scale(1); opacity:1; } 
+}
+.speech-bubble .word { font-size:32px; font-weight:bold; color:#333; margin-bottom:8px; }
+.speech-bubble .hint { font-size:14px; color:#666; margin-bottom:15px; }
+
+/* ===== Индикаторы микрофона ===== */
+.volume-bar {
+  width: 100%; height: 10px; background: #e0e0e0;
+  border-radius: 5px; margin: 12px 0; overflow: hidden; border: 1px solid #ccc;
+}
+.volume-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #4CAF50 0%, #FFD93D 50%, #f44336 100%);
+  border-radius: 5px; transition: width 0.1s linear;
+}
+.mic-timer-display {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin: 10px 0; font-size: 18px; font-weight: bold; color: #667eea;
+}
+.mic-timer-display .timer-value {
+  font-size: 28px; color: #f44336; min-width: 40px; text-align: center;
+}
+.mic-timer-display .timer-value.urgent {
+  color: #ff0000; animation: urgentPulse 0.5s infinite;
+}
+@keyframes urgentPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+.status-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; font-size: 14px; color: #667eea;
+  min-height: 24px; margin-top: 8px; flex-wrap: wrap;
+}
+.status-row.listening { color: #f44336; }
+.status-row.speaking { color: #4CAF50; }
+.status-row.analyzing { color: #2196F3; }
+.status-row.result-ok { color: #00c853; font-weight: bold; font-size:16px; }
+.status-row.result-bad { color: #f44336; font-weight: bold; font-size:16px; }
+.status-row.timeout { color: #ff9800; font-weight: bold; }
+
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 3px solid #e0e0e0; border-top-color: #2196F3;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.action-btn {
+  padding: 12px 24px; font-size: 16px; border-radius: 50px;
+  border: none; background: #f44336; color: white;
+  cursor: pointer; margin: 10px 5px; font-weight: bold;
+}
+.action-btn:active { transform: scale(0.95); }
+.action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.text-input {
+  width: 100%; padding: 14px; font-size: 18px;
+  border: 2px solid #667eea; border-radius: 12px;
+  text-align: center; margin: 10px 0; outline: none;
+}
+.text-input:focus { border-color: #764ba2; box-shadow: 0 0 0 3px rgba(102,126,234,0.2); }
+.check-btn {
+  padding: 14px 30px; font-size: 18px; border-radius: 50px;
+  border: none; background: #4CAF50; color: white;
+  cursor: pointer; font-weight: bold;
+}
+.check-btn:active { transform: scale(0.95); }
+.divider { margin: 15px 0; color: #999; font-size: 13px; }
+
+/* ===== Звёзды ===== */
+.stars { font-size: 40px; margin: 15px 0; }
+.star { color: #ddd; }
+.star.filled { color: #FFD93D; }
+
+/* ===== Модалка подтверждения ===== */
+.confirm-modal {
+  position:fixed; inset:0; background:rgba(0,0,0,0.85);
+  display:none; justify-content:center; align-items:center;
+  z-index:300; padding:20px;
+}
+.confirm-modal.show { display:flex; }
+.confirm-box {
+  background:white; border-radius:20px; padding:30px;
+  max-width:400px; width:100%; text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+.confirm-box h2 { color:#333; margin-bottom:15px; font-size:24px; }
+.confirm-box .stats {
+  background:#f5f5f5; border-radius:12px; padding:15px;
+  margin:15px 0; font-size:16px; line-height:1.8; color:#333;
+}
+.confirm-box .stats b { color:#667eea; }
+.confirm-box .warning { color:#ff9800; font-size:14px; margin:10px 0; }
+.confirm-box .buttons { display:flex; gap:10px; justify-content:center; margin-top:20px; }
+.confirm-box .btn-cancel {
+  padding:12px 24px; border-radius:50px; border:none;
+  background:#e0e0e0; color:#333; font-size:16px; font-weight:bold; cursor:pointer;
+}
+.confirm-box .btn-confirm {
+  padding:12px 24px; border-radius:50px; border:none;
+  background:linear-gradient(135deg,#4CAF50,#2e7d32);
+  color:white; font-size:16px; font-weight:bold; cursor:pointer;
+}
+.confirm-box .btn-cancel:active, .confirm-box .btn-confirm:active { transform:scale(0.95); }
+
+/* ===== Меню подуровней ===== */
+.sublevel-menu {
+  position:fixed; inset:0; background:rgba(0,0,0,0.9);
+  display:none; flex-direction:column; justify-content:center;
+  align-items:center; color:white; text-align:center; padding:20px; z-index:250;
+}
+.sublevel-menu.show { display:flex; }
+.sublevel-menu h2 { font-size:28px; margin-bottom:20px; }
+.sublevel-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:15px; max-width:400px; width:100%; margin:20px 0;
+}
+.sublevel-card {
+  background:rgba(255,255,255,0.1); border:2px solid rgba(255,255,255,0.3);
+  border-radius:15px; padding:20px 15px; cursor:pointer; transition:all 0.2s;
+}
+.sublevel-card:active { transform:scale(0.95); }
+.sublevel-card.active { background:linear-gradient(135deg,#667eea,#764ba2); border-color:#FFD93D; }
+.sublevel-card.locked { opacity:0.5; cursor:not-allowed; }
+.sublevel-card .number { font-size:32px; font-weight:bold; margin-bottom:5px; }
+.sublevel-card .name { font-size:14px; opacity:0.9; }
+.sublevel-card .status { font-size:12px; opacity:0.7; margin-top:5px; }
+.sublevel-card .status.soon { color:#FFD93D; }
+.sublevel-card .status.done { color:#00ff88; }
+.sublevel-menu .back-btn {
+  margin-top:20px; padding:12px 30px; border-radius:50px;
+  border:none; background:rgba(255,255,255,0.2); color:white;
+  font-size:16px; cursor:pointer;
+}
