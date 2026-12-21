@@ -1,12 +1,6 @@
 /* ============================================================
-   SUBLEVEL 1: ENEMIES WITH SPELLS v012.8
-   Исправления:
-   - wordOptions = слова ВРАГОВ (подстройка и проверка против них)
-   - Компактный bubble сверху (не перекрывает арену)
-   - Заморозка движения при открытом bubble
-   - Активация записи по кнопке ▲ (без автозапуска)
-   - Блок обнуляется при любом попадании и отлетает
-   - 2 блока на 4 врагов (переиспользование)
+   SUBLEVEL 1: ENEMIES WITH SPELLS v012.9
+   Исправление: saveProgress вызывается с 5 параметрами
    ============================================================ */
 
 const EnemiesSublevel = {
@@ -38,10 +32,9 @@ const EnemiesSublevel = {
     }
 
     const shuffled = [...words].sort(() => 0.5 - Math.random());
-    const enemyWords = shuffled.slice(0, 4);   // 4 врага
-    const blockWords = shuffled.slice(0, 2);   // 2 блока (слова-подсказки не важны)
+    const enemyWords = shuffled.slice(0, 4);
+    const blockWords = shuffled.slice(0, 2);
 
-    // КЛЮЧЕВОЕ: подстройка и проверка идут против слов ВРАГОВ
     this.state.wordOptions = enemyWords;
 
     const groundY = canvas.height - 60;
@@ -79,7 +72,7 @@ const EnemiesSublevel = {
     player.x = 100; player.y = groundY - 120;
     player.vx = 0; player.vy = 0; player.onGround = false;
 
-    console.log(`⚔️ v012.8: ${enemyWords.length} врагов, ${blockWords.length} блоков`);
+    console.log(`⚔️ v012.9: ${enemyWords.length} врагов, ${blockWords.length} блоков`);
     console.log('Враги:', enemyWords.map(w => w.english));
     return true;
   },
@@ -97,7 +90,6 @@ const EnemiesSublevel = {
     return dp[m][n];
   },
 
-  // Ищем ближайшее слово СРЕДИ ВРАГОВ
   findClosestWord(spoken) {
     const s = (spoken || '').toLowerCase().trim().replace(/[.,!?]/g, '');
     if (!s) return null;
@@ -107,7 +99,6 @@ const EnemiesSublevel = {
       const d = this.levenshtein(s, t);
       if (d < bestDist) { bestDist = d; best = word; }
     }
-    // Точное совпадение или очень близкое (≤2) → подстраиваем
     if (bestDist <= 2) return best;
     return null;
   },
@@ -180,7 +171,6 @@ const EnemiesSublevel = {
       }
     }
 
-    // Блок ОБНУЛЯЕТСЯ и ОТЛЕТАЕТ в любом случае
     block.word = null;
     block.thrown = false; block.onGround = true; block.hitEnemy = false;
     block.vx = -block.vx * 0.5; block.vy = -6;
@@ -194,7 +184,6 @@ const EnemiesSublevel = {
       });
   },
 
-  // Вызывается по нажатию ▲ (из updatePlayerMovement)
   interactWithBlock(blockIndex) {
     const block = this.state.blocks[blockIndex];
     if (!block || block.taken || block.thrown) return;
@@ -207,10 +196,9 @@ const EnemiesSublevel = {
       return;
     }
 
-    // Пустой блок — открываем bubble и запускаем микрофон
     this.state.currentBlock = block;
     this.showBubble(block);
-    speech.startMicSession(null); // null → не будет проверки ответа
+    speech.startMicSession(null);
     this.startSilenceTimer();
   },
 
@@ -230,7 +218,6 @@ const EnemiesSublevel = {
     if (this.state.micSilenceTimer) { clearTimeout(this.state.micSilenceTimer); this.state.micSilenceTimer = null; }
   },
 
-  // КОМПАКТНЫЙ bubble сверху, чтобы не перекрывать арену
   showBubble(block) {
     const bubble = document.getElementById('speechBubble');
     if (!bubble) return;
@@ -267,7 +254,7 @@ const EnemiesSublevel = {
     if (typeof spokenWord === 'string') {
       const closest = this.findClosestWord(spokenWord);
       if (closest) {
-        finalWord = closest; // объект ВРАГА → id совпадёт при броске
+        finalWord = closest;
         showFeedback(`✨ Заклинание "${closest.english}" записано!`, 'ok');
       } else {
         finalWord = { id: 'custom-' + Date.now(), english: spokenWord, translation: spokenWord };
@@ -408,7 +395,8 @@ const EnemiesSublevel = {
     document.getElementById('finalScore').textContent = this.state.score;
     document.getElementById('winTitle').textContent = '🏆 Все враги побеждены!';
     document.getElementById('winText').textContent = `Очки: ${this.state.score} | Ошибки: ${this.state.errors}`;
-    saveProgress(state.classNum, state.quarter, state.sublevel);
+    // ИСПРАВЛЕНО: передаём score и errors
+    saveProgress(state.classNum, state.quarter, state.sublevel, this.state.score, this.state.errors);
     document.getElementById('winScreen').style.display = 'flex';
   },
 
