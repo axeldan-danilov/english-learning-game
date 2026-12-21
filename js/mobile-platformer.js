@@ -1,12 +1,6 @@
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v011
-   Изменения v011:
-   - Карты на ПАТТЕРНАХ: количество барьеров = количество слов
-     в четверти (автоматически 10 для любого класса)
-   - worldWidth и finishX считаются от числа барьеров —
-     финиш сразу после последнего, без пустого пути
-   - Разные паттерны платформ для разных четвертей
-   - Функция resetGame() для полного сброса при возврате в меню
+   MOBILE PLATFORMER — Super English Mario v012
+   v012: добавлен подуровень 1 — противники с заклинаниями
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -79,11 +73,13 @@ window.addEventListener('keydown', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = true;
+  if (e.code === 'KeyE') input.jump = true; // E тоже работает как взаимодействие
 });
 window.addEventListener('keyup', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = false;
+  if (e.code === 'KeyE') input.jump = false;
 });
 
 const speech = {
@@ -276,6 +272,14 @@ const speech = {
   
   checkAnswer(spoken) {
     if (!this.currentWord) return;
+    
+    // Для подуровня 1 — записываем слово на блок
+    if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.currentBlock) {
+      EnemiesSublevel.onWordRecognized(this.currentWord);
+      this.stopMicSession();
+      return;
+    }
+    
     const correct = this.currentWord.english.toLowerCase().replace(/[.,!?]/g, '').trim();
     const s = spoken.replace(/[.,!?]/g, '').trim();
     if (s === correct || s.includes(correct) || this.calculateSimilarity(s, correct) > 0.8) {
@@ -387,6 +391,21 @@ async function loadLevel(classNum, quarter, sublevelId = 0) {
   const mapData = englishDB.getMap(classNum, quarter, sublevelId);
   applyTheme(mapData ? mapData.themeConfig : null);
   
+  // ===== ПОДУРОВЕНЬ 1: ПРОТИВНИКИ =====
+  if (sublevelId === 1 && window.EnemiesSublevel) {
+    const layout = mapData ? mapData.layout : {};
+    const ok = EnemiesSublevel.init(classNum, quarter, layout);
+    if (!ok) return;
+    
+    state.running = true;
+    document.getElementById('total').textContent = EnemiesSublevel.state.enemies.length;
+    document.getElementById('task').textContent = `⚔️ Подуровень 1: Победите всех врагов!`;
+    updateProgress();
+    return;
+  }
+  // ==========================================
+  
+  // Подуровень 0: барьеры
   const layout = mapData ? mapData.layout : {};
   const startX = layout.startX || 100;
   const firstBarrierX = layout.firstBarrierX || 450;
@@ -505,7 +524,7 @@ function cancelFinish() { document.getElementById('confirmModal').classList.remo
 
 const sublevels = [
   { id: 0, name: 'Ознакомление', desc: 'Пройдите барьеры', icon: '🚪', available: true },
-  { id: 1, name: 'Противники', desc: 'Заклинания против врагов', icon: '⚔️', available: false, soon: true },
+  { id: 1, name: 'Противники', desc: 'Заклинания против врагов', icon: '⚔️', available: true },
   { id: 2, name: 'Диалог-квест', desc: 'Постройте диалог', icon: '💬', available: false, soon: true },
   { id: 3, name: 'Бонус', desc: 'Соберите все слова', icon: '⭐', available: false, soon: true },
 ];
@@ -565,7 +584,70 @@ let lastFrameTime = 0;
 const TARGET_FPS = 60;
 const FRAME_TIME = 1000 / TARGET_FPS;
 
+// Движение игрока (вынесено отдельно для подуровня 1)
+function updatePlayerMovement() {
+  if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
+  if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
+  player.vx *= PHYS.friction;
+  if (Math.abs(player.vx) > PHYS.maxSpeed) player.vx = Math.sign(player.vx) * PHYS.maxSpeed;
+  if (Math.abs(player.vx) < 0.1) player.vx = 0;
+
+  if (input.jump && player.onGround) {
+    // Для подуровня 1: если держим блок — бросаем, иначе прыгаем
+    if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.playerHolding) {
+      EnemiesSublevel.throwBlock();
+      input.jump = false;
+    } else {
+      player.vy = -PHYS.jumpPower;
+      player.onGround = false;
+    }
+  }
+  
+  player.vy += PHYS.gravity;
+  if (player.vy > 15) player.vy = 15;
+
+  player.x += player.vx;
+  player.y += player.vy;
+  player.onGround = false;
+  
+  const groundY = state.sublevel === 1 && window.EnemiesSublevel 
+    ? EnemiesSublevel.state.groundY 
+    : canvas.height - 60;
+  
+  if (player.y + player.h >= groundY) {
+    player.y = groundY - player.h;
+    player.vy = 0;
+    player.onGround = true;
+  }
+
+  if (player.x < 0) player.x = 0;
+  const worldWidth = state.sublevel === 1 && window.EnemiesSublevel 
+    ? EnemiesSublevel.state.worldWidth 
+    : state.worldWidth;
+  if (player.x > worldWidth - player.w) player.x = worldWidth - player.w;
+
+  // Взаимодействие с блоками в подуровне 1
+  if (state.sublevel === 1 && window.EnemiesSublevel && input.jump) {
+    input.jump = false;
+    EnemiesSublevel.state.blocks.forEach((block, i) => {
+      if (block.taken || block.thrown) return;
+      const dist = Math.hypot(player.x - block.x, player.y - block.y);
+      if (dist < 80) {
+        EnemiesSublevel.interactWithBlock(i);
+      }
+    });
+  }
+}
+
 function updatePlayer() {
+  // Для подуровня 1 — используем отдельную логику
+  if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.running) {
+    EnemiesSublevel.update();
+    updatePlayerMovement();
+    return;
+  }
+  
+  // Оригинальная логика для подуровня 0
   if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
   if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
   player.vx *= PHYS.friction;
@@ -725,8 +807,11 @@ document.getElementById('backToClassSelect').addEventListener('click', () => {
   document.getElementById('startScreen').style.display = 'flex';
 });
 
-// ===== НОВОЕ v011: полный сброс состояния =====
 function resetGame() {
+  if (window.EnemiesSublevel) {
+    EnemiesSublevel.reset();
+  }
+  
   state.running = false;
   state.score = 0;
   state.lives = 3;
@@ -760,6 +845,13 @@ function resetGame() {
 }
 
 function render() {
+  // Для подуровня 1 — рендерим его
+  if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.running) {
+    EnemiesSublevel.render();
+    return;
+  }
+  
+  // Оригинальный рендер для подуровня 0
   const skyColors = state.themeConfig ? state.themeConfig.skyGradient : ['#87CEEB', '#E0F6FF'];
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
   sky.addColorStop(0, skyColors[0]);
