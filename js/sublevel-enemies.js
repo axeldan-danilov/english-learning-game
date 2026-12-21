@@ -1,10 +1,9 @@
 /* ============================================================
-   SUBLEVEL 1: ENEMIES WITH SPELLS v012.6
-   - 6 блоков на 4 врагов (стратегический выбор)
-   - Свободное заклинание с умной подстройкой (Левенштейн ≤ 2)
-   - Автозапуск микрофона у пустых блоков
-   - Таймер тишины 5 сек
-   - ▲ без блока = прыжок, ▲ у блока = взять, ▲ с блоком = бросить
+   SUBLEVEL 1: ENEMIES WITH SPELLS v012.7
+   Исправления:
+   - Автозапуск микрофона в update() (каждый кадр)
+   - Блок обнуляется при любом попадании
+   - 2 блока вместо 6 (меньше чем врагов)
    ============================================================ */
 
 const EnemiesSublevel = {
@@ -36,12 +35,12 @@ const EnemiesSublevel = {
       return false;
     }
 
-    // Выбираем 6 случайных слов для блоков
+    // Выбираем 6 случайных слов
     const allSelected = [...words].sort(() => 0.5 - Math.random()).slice(0, 6);
-    // Первые 4 слова — для врагов
+    // Первые 4 — для врагов
     const enemyWords = allSelected.slice(0, 4);
-    // Все 6 слов — для блоков
-    const blockWords = allSelected;
+    // Последние 2 — для блоков (меньше чем врагов!)
+    const blockWords = allSelected.slice(4, 6);
     
     this.state.wordOptions = blockWords;
     
@@ -86,10 +85,10 @@ const EnemiesSublevel = {
       };
     });
 
-    // Создаём 6 блоков (на 2 больше чем врагов)
-    const blockStartX = Math.max(200, arenaLeft - 700);
+    // Создаём 2 блока (меньше чем врагов)
+    const blockStartX = Math.max(200, arenaLeft - 400);
     this.state.blocks = blockWords.map((word, i) => ({
-      x: blockStartX + i * 110,
+      x: blockStartX + i * 130,
       y: groundY - 50,
       w: 70,
       h: 55,
@@ -162,6 +161,10 @@ const EnemiesSublevel = {
   update() {
     if (!this.state.running) return;
 
+    // ===== НОВОЕ: автозапуск микрофона у пустых блоков =====
+    this.checkAutoMicActivation();
+    // ========================================================
+
     this.state.enemies.forEach(enemy => {
       if (!enemy.alive) {
         if (enemy.deathAnim < 1) enemy.deathAnim += 0.05;
@@ -232,6 +235,30 @@ const EnemiesSublevel = {
     }
   },
 
+  // ===== НОВОЕ: проверка автозапуска микрофона =====
+  checkAutoMicActivation() {
+    if (this.state.micAutoActivated) return;
+    if (this.state.playerHolding) return;
+    if (this.state.currentBlock) return;
+    
+    let nearestEmptyBlock = null;
+    let nearestDist = 90;
+    
+    this.state.blocks.forEach((block, i) => {
+      if (block.taken || block.thrown || block.word) return;
+      const dist = Math.hypot(player.x - block.x, player.y - block.y);
+      if (dist < nearestDist) {
+        nearestDist = dist;
+        nearestEmptyBlock = i;
+      }
+    });
+    
+    if (nearestEmptyBlock !== null) {
+      this.interactWithBlock(nearestEmptyBlock);
+    }
+  },
+  // ==========================================================
+
   checkHit(block, enemy) {
     this.stopSilenceTimer();
     
@@ -244,16 +271,8 @@ const EnemiesSublevel = {
       document.getElementById('score').textContent = this.state.score;
       this.spawnParticles(enemy.x + enemy.w/2, enemy.y + enemy.h/2, '#00ff88', 20);
       showFeedback('✓ Верно!', 'ok');
-      
-      block.thrown = false;
-      block.onGround = true;
-      block.x = player.x;
-      block.y = this.state.groundY - block.h;
-      block.word = null;
     } else {
       this.state.errors++;
-      block.vx = -block.vx * 0.8;
-      block.vy = -5;
       enemy.hitFlash = 1;
       showFeedback('✗ Неверно!', 'bad');
       
@@ -267,6 +286,15 @@ const EnemiesSublevel = {
         }, 1000);
       }
     }
+    
+    // ===== НОВОЕ: блок обнуляется и отлетает в ЛЮБОМ случае =====
+    block.word = null; // обнуляем слово
+    block.thrown = false;
+    block.onGround = true;
+    block.hitEnemy = false;
+    block.vx = -block.vx * 0.5; // отлетает назад
+    block.vy = -6; // подпрыгивает
+    // ==========================================================
   },
 
   spawnParticles(x, y, color, count) {
