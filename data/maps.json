@@ -1,1 +1,48 @@
-
+{
+  "2": {
+    "className": "2 класс",
+    "theme": "school",
+    "themes": {
+      "school": {
+        "skyGradient": ["#87CEEB", "#E0F6FF"],
+        "groundColor": "#8B4513",
+        "platformColor": "#4CAF50",
+        "barrierColor": "#9E9E9E",
+        "decorationType": "clouds",
+        "backgroundElements": ["school_building", "trees"]
+      }
+    },
+    "quarters": {
+      "1": {
+        "sublevels": [
+          {
+            "id": 0,
+            "name": "Ознакомление",
+            "type": "barriers",
+            "layout": {
+              "width": 5000,
+              "finishX": 4800,
+              "startX": 100,
+              "startY": 400,
+              "platforms": [
+                {"x": 0, "y": 590, "w": 5000, "h": 60, "color": "#8B4513"},
+                {"x": 400, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"},
+                {"x": 700, "y": 430, "w": 100, "h": 20, "color": "#4CAF50"},
+                {"x": 1100, "y": 470, "w": 120, "h": 20, "color": "#4CAF50"}
+              ],
+              "barriers": [
+                {"x": 500, "wordIndex": 0},
+                {"x": 900, "wordIndex": 1},
+                {"x": 1300, "wordIndex": 2}
+              ],
+              "decorations": [
+                {"x": 200, "y": 100, "type": "cloud", "size": 40},
+                {"x": 600, "y": 80, "type": "cloud", "size": 50}
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
