@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario v010</title>
+<title>Super English Mario v011</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { 
@@ -15,90 +15,39 @@ html, body {
   user-select:none;
   -webkit-user-select:none;
 }
-#gameCanvas { 
-  display:block; 
-  width:100%; 
-  height:100%;
-  will-change: contents;
-}
+#gameCanvas { display:block; width:100%; height:100%; will-change: contents; }
 .touch-controls {
-  position:fixed;
-  bottom:20px;
-  left:0;
-  right:0;
-  display:flex;
-  justify-content:space-between;
-  padding:0 20px;
-  pointer-events:none;
-  z-index:100;
+  position:fixed; bottom:20px; left:0; right:0;
+  display:flex; justify-content:space-between; padding:0 20px;
+  pointer-events:none; z-index:100;
 }
 .touch-btn {
-  width:70px;
-  height:70px;
-  border-radius:50%;
-  background:rgba(255,255,255,0.3);
-  border:3px solid rgba(255,255,255,0.6);
-  color:white;
-  font-size:28px;
-  font-weight:bold;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  pointer-events:auto;
-  touch-action:none;
-  backdrop-filter:blur(5px);
-  -webkit-backdrop-filter:blur(5px);
+  width:70px; height:70px; border-radius:50%;
+  background:rgba(255,255,255,0.3); border:3px solid rgba(255,255,255,0.6);
+  color:white; font-size:28px; font-weight:bold;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:auto; touch-action:none;
+  backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
 }
-.touch-btn:active {
-  background:rgba(255,255,255,0.6);
-  transform:scale(0.95);
-}
+.touch-btn:active { background:rgba(255,255,255,0.6); transform:scale(0.95); }
 .touch-btn.mic {
-  width:90px;
-  height:90px;
-  background:rgba(255,100,100,0.5);
-  border-color:rgba(255,100,100,0.8);
-  font-size:36px;
-  position: relative;
+  width:90px; height:90px;
+  background:rgba(255,100,100,0.5); border-color:rgba(255,100,100,0.8);
+  font-size:36px; position: relative;
 }
-.touch-btn.mic.listening {
-  background:rgba(255,30,30,0.9);
-  border-color:#ff0000;
-  animation:pulse 0.8s infinite;
-}
-.touch-btn.mic.success {
-  background:rgba(50,200,50,0.9);
-  border-color:#00ff00;
-}
+.touch-btn.mic.listening { background:rgba(255,30,30,0.9); border-color:#ff0000; animation:pulse 0.8s infinite; }
+.touch-btn.mic.success { background:rgba(50,200,50,0.9); border-color:#00ff00; }
 .touch-btn.mic .mic-timer {
-  position: absolute;
-  bottom: -4px;
-  right: -4px;
-  background: #333;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  padding: 2px 6px;
-  border-radius: 10px;
-  min-width: 24px;
-  text-align: center;
-  display: none;
+  position: absolute; bottom: -4px; right: -4px;
+  background: #333; color: white; font-size: 12px; font-weight: bold;
+  padding: 2px 6px; border-radius: 10px; min-width: 24px; text-align: center; display: none;
 }
 .touch-btn.mic.listening .mic-timer { display: block; }
-@keyframes pulse {
-  0%,100% { transform:scale(1); }
-  50% { transform:scale(1.1); }
-}
+@keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.1); } }
 .hud {
-  position:fixed;
-  top:10px;
-  left:10px;
-  right:10px;
-  background:rgba(255,255,255,0.95);
-  padding:10px 15px;
-  border-radius:12px;
-  font-size:14px;
-  z-index:100;
+  position:fixed; top:10px; left:10px; right:10px;
+  background:rgba(255,255,255,0.95); padding:10px 15px;
+  border-radius:12px; font-size:14px; z-index:100;
   box-shadow:0 4px 12px rgba(0,0,0,0.2);
 }
 .hud .score { font-size:18px; font-weight:bold; color:#667eea; }
@@ -106,84 +55,43 @@ html, body {
 .hud .progress { margin-top:6px; background:#e0e0e0; border-radius:6px; height:8px; overflow:hidden; }
 .hud .progress-fill { height:100%; background:linear-gradient(90deg,#667eea,#764ba2); transition:width 0.3s; }
 .hud .finish-btn {
-  margin-top:8px;
-  padding:8px 16px;
-  font-size:13px;
-  border:none;
-  border-radius:20px;
+  margin-top:8px; padding:8px 16px; font-size:13px;
+  border:none; border-radius:20px;
   background:linear-gradient(135deg,#f44336,#c62828);
-  color:white;
-  cursor:pointer;
-  font-weight:bold;
+  color:white; cursor:pointer; font-weight:bold;
 }
 .hud .finish-btn:active { transform:scale(0.95); }
 .screen {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.9);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  color:white;
-  text-align:center;
-  padding:20px;
-  z-index:200;
+  position:fixed; inset:0; background:rgba(0,0,0,0.9);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  color:white; text-align:center; padding:20px; z-index:200;
 }
 .screen h1 { font-size:32px; margin-bottom:15px; }
 .screen p { font-size:16px; margin-bottom:20px; max-width:400px; }
 .screen select {
-  padding:12px 20px;
-  font-size:16px;
-  border-radius:10px;
-  border:2px solid #667eea;
-  margin:10px;
-  min-width:250px;
-  background:white;
-  color:#333;
+  padding:12px 20px; font-size:16px; border-radius:10px;
+  border:2px solid #667eea; margin:10px; min-width:250px;
+  background:white; color:#333;
 }
 .screen button {
-  padding:14px 40px;
-  font-size:18px;
-  border:none;
-  border-radius:50px;
-  background:linear-gradient(135deg,#667eea,#764ba2);
-  color:white;
-  cursor:pointer;
-  margin-top:15px;
-  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+  padding:14px 40px; font-size:18px; border:none; border-radius:50px;
+  background:linear-gradient(135deg,#667eea,#764ba2); color:white;
+  cursor:pointer; margin-top:15px; box-shadow:0 5px 20px rgba(0,0,0,0.3);
 }
 .screen button:active { transform:scale(0.95); }
 .feedback {
-  position:fixed;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  font-size:48px;
-  font-weight:bold;
-  opacity:0;
-  pointer-events:none;
-  text-shadow:0 0 20px rgba(0,0,0,0.8);
-  transition:opacity 0.3s;
-  z-index:150;
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-size:48px; font-weight:bold; opacity:0; pointer-events:none;
+  text-shadow:0 0 20px rgba(0,0,0,0.8); transition:opacity 0.3s; z-index:150;
 }
 .feedback.show { opacity:1; }
 .feedback.ok { color:#00ff88; }
 .feedback.bad { color:#ff4466; }
 .speech-bubble {
-  position:fixed;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  background:white;
-  padding:25px;
-  border-radius:20px;
-  box-shadow:0 10px 40px rgba(0,0,0,0.4);
-  text-align:center;
-  z-index:120;
-  display:none;
-  min-width:300px;
-  max-width:90vw;
+  position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:white; padding:25px; border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4); text-align:center;
+  z-index:120; display:none; min-width:300px; max-width:90vw;
 }
 .speech-bubble.show { display:block; animation:popIn 0.3s; }
 @keyframes popIn { 
@@ -192,59 +100,30 @@ html, body {
 }
 .speech-bubble .word { font-size:32px; font-weight:bold; color:#333; margin-bottom:8px; }
 .speech-bubble .hint { font-size:14px; color:#666; margin-bottom:15px; }
-
 .volume-bar {
-  width: 100%;
-  height: 10px;
-  background: #e0e0e0;
-  border-radius: 5px;
-  margin: 12px 0;
-  overflow: hidden;
-  border: 1px solid #ccc;
+  width: 100%; height: 10px; background: #e0e0e0;
+  border-radius: 5px; margin: 12px 0; overflow: hidden; border: 1px solid #ccc;
 }
 .volume-fill {
-  height: 100%;
-  width: 0%;
+  height: 100%; width: 0%;
   background: linear-gradient(90deg, #4CAF50 0%, #FFD93D 50%, #f44336 100%);
-  border-radius: 5px;
-  transition: width 0.1s linear;
+  border-radius: 5px; transition: width 0.1s linear;
 }
-
 .mic-timer-display {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 10px 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: #667eea;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin: 10px 0; font-size: 18px; font-weight: bold; color: #667eea;
 }
 .mic-timer-display .timer-value {
-  font-size: 28px;
-  color: #f44336;
-  min-width: 40px;
-  text-align: center;
+  font-size: 28px; color: #f44336; min-width: 40px; text-align: center;
 }
 .mic-timer-display .timer-value.urgent {
-  color: #ff0000;
-  animation: urgentPulse 0.5s infinite;
+  color: #ff0000; animation: urgentPulse 0.5s infinite;
 }
-@keyframes urgentPulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-}
-
+@keyframes urgentPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
 .status-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 14px;
-  color: #667eea;
-  min-height: 24px;
-  margin-top: 8px;
-  flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; font-size: 14px; color: #667eea;
+  min-height: 24px; margin-top: 8px; flex-wrap: wrap;
 }
 .status-row.listening { color: #f44336; }
 .status-row.speaking { color: #4CAF50; }
@@ -252,186 +131,92 @@ html, body {
 .status-row.result-ok { color: #00c853; font-weight: bold; font-size:16px; }
 .status-row.result-bad { color: #f44336; font-weight: bold; font-size:16px; }
 .status-row.timeout { color: #ff9800; font-weight: bold; }
-
 .spinner {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border: 3px solid #e0e0e0;
-  border-top-color: #2196F3;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  vertical-align: middle;
-  margin-right: 6px;
+  display: inline-block; width: 18px; height: 18px;
+  border: 3px solid #e0e0e0; border-top-color: #2196F3;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+  vertical-align: middle; margin-right: 6px;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-
 .action-btn {
-  padding: 12px 24px;
-  font-size: 16px;
-  border-radius: 50px;
-  border: none;
-  background: #f44336;
-  color: white;
-  cursor: pointer;
-  margin: 10px 5px;
-  font-weight: bold;
+  padding: 12px 24px; font-size: 16px; border-radius: 50px;
+  border: none; background: #f44336; color: white;
+  cursor: pointer; margin: 10px 5px; font-weight: bold;
 }
 .action-btn:active { transform: scale(0.95); }
-.action-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+.action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .text-input {
-  width: 100%;
-  padding: 14px;
-  font-size: 18px;
-  border: 2px solid #667eea;
-  border-radius: 12px;
-  text-align: center;
-  margin: 10px 0;
-  outline: none;
+  width: 100%; padding: 14px; font-size: 18px;
+  border: 2px solid #667eea; border-radius: 12px;
+  text-align: center; margin: 10px 0; outline: none;
 }
-.text-input:focus {
-  border-color: #764ba2;
-  box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
-}
+.text-input:focus { border-color: #764ba2; box-shadow: 0 0 0 3px rgba(102,126,234,0.2); }
 .check-btn {
-  padding: 14px 30px;
-  font-size: 18px;
-  border-radius: 50px;
-  border: none;
-  background: #4CAF50;
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
+  padding: 14px 30px; font-size: 18px; border-radius: 50px;
+  border: none; background: #4CAF50; color: white;
+  cursor: pointer; font-weight: bold;
 }
 .check-btn:active { transform: scale(0.95); }
 .divider { margin: 15px 0; color: #999; font-size: 13px; }
 .stars { font-size: 40px; margin: 15px 0; }
 .star { color: #ddd; }
 .star.filled { color: #FFD93D; }
-
 .confirm-modal {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.85);
-  display:none;
-  justify-content:center;
-  align-items:center;
-  z-index:300;
-  padding:20px;
+  position:fixed; inset:0; background:rgba(0,0,0,0.85);
+  display:none; justify-content:center; align-items:center;
+  z-index:300; padding:20px;
 }
 .confirm-modal.show { display:flex; }
 .confirm-box {
-  background:white;
-  border-radius:20px;
-  padding:30px;
-  max-width:400px;
-  width:100%;
-  text-align:center;
+  background:white; border-radius:20px; padding:30px;
+  max-width:400px; width:100%; text-align:center;
   box-shadow:0 10px 40px rgba(0,0,0,0.5);
 }
 .confirm-box h2 { color:#333; margin-bottom:15px; font-size:24px; }
 .confirm-box .stats {
-  background:#f5f5f5;
-  border-radius:12px;
-  padding:15px;
-  margin:15px 0;
-  font-size:16px;
-  line-height:1.8;
-  color:#333;
+  background:#f5f5f5; border-radius:12px; padding:15px;
+  margin:15px 0; font-size:16px; line-height:1.8; color:#333;
 }
 .confirm-box .stats b { color:#667eea; }
-.confirm-box .warning {
-  color:#ff9800;
-  font-size:14px;
-  margin:10px 0;
-}
-.confirm-box .buttons {
-  display:flex;
-  gap:10px;
-  justify-content:center;
-  margin-top:20px;
-}
+.confirm-box .warning { color:#ff9800; font-size:14px; margin:10px 0; }
+.confirm-box .buttons { display:flex; gap:10px; justify-content:center; margin-top:20px; }
 .confirm-box .btn-cancel {
-  padding:12px 24px;
-  border-radius:50px;
-  border:none;
-  background:#e0e0e0;
-  color:#333;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+  padding:12px 24px; border-radius:50px; border:none;
+  background:#e0e0e0; color:#333; font-size:16px; font-weight:bold; cursor:pointer;
 }
 .confirm-box .btn-confirm {
-  padding:12px 24px;
-  border-radius:50px;
-  border:none;
+  padding:12px 24px; border-radius:50px; border:none;
   background:linear-gradient(135deg,#4CAF50,#2e7d32);
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+  color:white; font-size:16px; font-weight:bold; cursor:pointer;
 }
-.confirm-box .btn-cancel:active,
-.confirm-box .btn-confirm:active { transform:scale(0.95); }
-
+.confirm-box .btn-cancel:active, .confirm-box .btn-confirm:active { transform:scale(0.95); }
 .sublevel-menu {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.9);
-  display:none;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  color:white;
-  text-align:center;
-  padding:20px;
-  z-index:250;
+  position:fixed; inset:0; background:rgba(0,0,0,0.9);
+  display:none; flex-direction:column; justify-content:center;
+  align-items:center; color:white; text-align:center; padding:20px; z-index:250;
 }
 .sublevel-menu.show { display:flex; }
 .sublevel-menu h2 { font-size:28px; margin-bottom:20px; }
 .sublevel-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  max-width:400px;
-  width:100%;
-  margin:20px 0;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:15px; max-width:400px; width:100%; margin:20px 0;
 }
 .sublevel-card {
-  background:rgba(255,255,255,0.1);
-  border:2px solid rgba(255,255,255,0.3);
-  border-radius:15px;
-  padding:20px 15px;
-  cursor:pointer;
-  transition:all 0.2s;
+  background:rgba(255,255,255,0.1); border:2px solid rgba(255,255,255,0.3);
+  border-radius:15px; padding:20px 15px; cursor:pointer; transition:all 0.2s;
 }
 .sublevel-card:active { transform:scale(0.95); }
-.sublevel-card.active {
-  background:linear-gradient(135deg,#667eea,#764ba2);
-  border-color:#FFD93D;
-}
-.sublevel-card.locked {
-  opacity:0.5;
-  cursor:not-allowed;
-}
+.sublevel-card.active { background:linear-gradient(135deg,#667eea,#764ba2); border-color:#FFD93D; }
+.sublevel-card.locked { opacity:0.5; cursor:not-allowed; }
 .sublevel-card .number { font-size:32px; font-weight:bold; margin-bottom:5px; }
 .sublevel-card .name { font-size:14px; opacity:0.9; }
 .sublevel-card .status { font-size:12px; opacity:0.7; margin-top:5px; }
 .sublevel-card .status.soon { color:#FFD93D; }
 .sublevel-card .status.done { color:#00ff88; }
 .sublevel-menu .back-btn {
-  margin-top:20px;
-  padding:12px 30px;
-  border-radius:50px;
-  border:none;
-  background:rgba(255,255,255,0.2);
-  color:white;
-  font-size:16px;
-  cursor:pointer;
+  margin-top:20px; padding:12px 30px; border-radius:50px;
+  border:none; background:rgba(255,255,255,0.2); color:white;
+  font-size:16px; cursor:pointer;
 }
 </style>
 </head>
@@ -461,29 +246,21 @@ html, body {
 <div class="speech-bubble" id="speechBubble">
   <div class="word" id="bubbleWord">Слово</div>
   <div class="hint" id="bubbleHint">Переведите на английский</div>
-  
   <div class="volume-bar" id="volumeBar" style="display:none;">
     <div class="volume-fill" id="volumeFill"></div>
   </div>
-  
   <div class="mic-timer-display" id="micTimerDisplay" style="display:none;">
     <span>⏱️ Осталось:</span>
     <span class="timer-value" id="timerValue">15</span>
     <span>сек</span>
   </div>
-  
   <div class="status-row" id="statusRow">
     <span id="statusIcon">🎤</span>
     <span id="statusText">Микрофон запустится автоматически...</span>
   </div>
-  
   <button class="action-btn" id="bubbleStopBtn" style="display:none;">⏹ Стоп</button>
-  
   <div class="divider">— или введите вручную —</div>
-  
-  <input type="text" class="text-input" id="bubbleInput" 
-         placeholder="Введите слово на английском" 
-         autocomplete="off" autocapitalize="off" spellcheck="false">
+  <input type="text" class="text-input" id="bubbleInput" placeholder="Введите слово на английском" autocomplete="off" autocapitalize="off" spellcheck="false">
   <button class="check-btn" id="bubbleCheckBtn">✓ Проверить</button>
 </div>
 
@@ -507,7 +284,7 @@ html, body {
 </div>
 
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v010</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v011</span></h1>
   <p>Мобильный платформер с голосовым управлением</p>
   <p style="font-size:14px; opacity:0.8;">✨ Уникальные карты для каждого класса<br>🏁 Дойдите до FINISH чтобы завершить уровень<br>⏹ Или завершите досрочно</p>
   <select id="classSelect">
@@ -529,9 +306,7 @@ html, body {
     <option value="4">4 четверть</option>
   </select>
   <button id="startBtn">🚀 Выбрать подуровень</button>
-  <p style="font-size:12px; margin-top:20px; opacity:0.7;">
-    Управление: ◀▶ — движение, ▲ — прыжок
-  </p>
+  <p style="font-size:12px; margin-top:20px; opacity:0.7;">Управление: ◀▶ — движение, ▲ — прыжок</p>
 </div>
 
 <div class="screen" id="winScreen" style="display:none;">
@@ -547,12 +322,13 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v010
-   Изменения v010:
-   - Загрузка карт из maps.json
-   - Адаптивные координаты (y как смещение от земли)
-   - Применение тем для разных классов
-   - Fallback на процедурную генерацию если карты нет
+   MOBILE PLATFORMER — Super English Mario v011
+   Изменения v011:
+   - Карты на ПАТТЕРНАХ: количество барьеров = количество слов
+     в четверти (автоматически 10 для любого класса)
+   - worldWidth и finishX считаются от числа барьеров —
+     финиш сразу после последнего, без пустого пути
+   - Разные паттерны платформ для разных четвертей
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -636,15 +412,12 @@ const speech = {
   recognition: null,
   listening: false,
   currentWord: null,
-  
   audioContext: null,
   analyser: null,
   _micStream: null,
   _volumeInterval: null,
-  
   _timeLeft: MIC_TIMEOUT / 1000,
   _timeInterval: null,
-  
   _wasListeningBeforeHide: false,
   
   init() {
@@ -662,7 +435,6 @@ const speech = {
     this.recognition.onresult = (e) => {
       const last = e.results[e.results.length - 1];
       const transcript = last[0].transcript.toLowerCase().trim();
-      
       if (last.isFinal) {
         this.setStatus('analyzing', '⏳', 'Анализирую...');
         setTimeout(() => this.checkAnswer(transcript), 200);
@@ -670,23 +442,14 @@ const speech = {
         this.setStatus('speaking', '💬', `Слышу: "${transcript}"`);
       }
     };
-    
     this.recognition.onspeechstart = () => {
       this.setStatus('speaking', '🗣️', 'Слышу речь... Говорите!');
     };
-    
     this.recognition.onspeechend = () => {
       this.setStatus('analyzing', '⏳', 'Распознаю...');
     };
-    
-    this.recognition.onaudiostart = () => {
-      this.startRealVolumeMeter();
-    };
-    
-    this.recognition.onaudioend = () => {
-      this.stopRealVolumeMeter();
-    };
-    
+    this.recognition.onaudiostart = () => { this.startRealVolumeMeter(); };
+    this.recognition.onaudioend = () => { this.stopRealVolumeMeter(); };
     this.recognition.onerror = (e) => {
       console.error('Speech error:', e.error);
       const msgs = {
@@ -697,22 +460,16 @@ const speech = {
         'aborted': '⏹️ Прервано.'
       };
       this.setStatus('result-bad', '❌', msgs[e.error] || `Ошибка: ${e.error}`);
-      if (e.error !== 'network') {
-        this.stopMicSession();
-      }
+      if (e.error !== 'network') this.stopMicSession();
     };
-    
     this.recognition.onend = () => {
       if (this.listening && state.activeBarrier !== null) {
         const barrier = state.barriers[state.activeBarrier];
         if (barrier && !barrier.passed && this._timeLeft > 0) {
-          setTimeout(() => {
-            try { this.recognition.start(); } catch(e) {}
-          }, 300);
+          setTimeout(() => { try { this.recognition.start(); } catch(e) {} }, 300);
         }
       }
     };
-    
     return true;
   },
   
@@ -721,10 +478,8 @@ const speech = {
     const iconEl = document.getElementById('statusIcon');
     const textEl = document.getElementById('statusText');
     if (!row) return;
-    
     row.className = 'status-row ' + type;
     iconEl.textContent = icon;
-    
     if (type === 'analyzing') {
       textEl.innerHTML = '<span class="spinner"></span>' + text;
     } else {
@@ -734,14 +489,9 @@ const speech = {
   
   startRealVolumeMeter() {
     if (!this.audioContext) {
-      try {
-        this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      } catch (e) {
-        console.log('AudioContext не поддерживается');
-        return;
-      }
+      try { this.audioContext = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) { console.log('AudioContext не поддерживается'); return; }
     }
-    
     navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
       this._micStream = stream;
       const source = this.audioContext.createMediaStreamSource(stream);
@@ -749,10 +499,8 @@ const speech = {
       this.analyser.fftSize = 256;
       this.analyser.smoothingTimeConstant = 0.5;
       source.connect(this.analyser);
-      
       const dataArray = new Uint8Array(this.analyser.frequencyBinCount);
       document.getElementById('volumeBar').style.display = 'block';
-      
       this._volumeInterval = setInterval(() => {
         if (!this.analyser) return;
         this.analyser.getByteFrequencyData(dataArray);
@@ -777,14 +525,8 @@ const speech = {
   },
   
   stopRealVolumeMeter() {
-    if (this._volumeInterval) {
-      clearInterval(this._volumeInterval);
-      this._volumeInterval = null;
-    }
-    if (this._micStream) {
-      this._micStream.getTracks().forEach(t => t.stop());
-      this._micStream = null;
-    }
+    if (this._volumeInterval) { clearInterval(this._volumeInterval); this._volumeInterval = null; }
+    if (this._micStream) { this._micStream.getTracks().forEach(t => t.stop()); this._micStream = null; }
     const fill = document.getElementById('volumeFill');
     if (fill) fill.style.width = '0%';
     const bar = document.getElementById('volumeBar');
@@ -794,17 +536,12 @@ const speech = {
   startMicTimer() {
     this._timeLeft = Math.ceil(MIC_TIMEOUT / 1000);
     this.updateTimerDisplay();
-    
     document.getElementById('micTimerDisplay').style.display = 'flex';
     document.getElementById('btnMicTimer').style.display = 'block';
-    
     this._timeInterval = setInterval(() => {
       this._timeLeft--;
       this.updateTimerDisplay();
-      
-      if (this._timeLeft <= 0) {
-        this.handleMicTimeout();
-      }
+      if (this._timeLeft <= 0) this.handleMicTimeout();
     }, 1000);
   },
   
@@ -813,20 +550,14 @@ const speech = {
     const btnTimer = document.getElementById('btnMicTimer');
     if (timerValue) {
       timerValue.textContent = this._timeLeft;
-      if (this._timeLeft <= 5) {
-        timerValue.classList.add('urgent');
-      } else {
-        timerValue.classList.remove('urgent');
-      }
+      if (this._timeLeft <= 5) timerValue.classList.add('urgent');
+      else timerValue.classList.remove('urgent');
     }
     if (btnTimer) btnTimer.textContent = this._timeLeft;
   },
   
   stopMicTimer() {
-    if (this._timeInterval) {
-      clearInterval(this._timeInterval);
-      this._timeInterval = null;
-    }
+    if (this._timeInterval) { clearInterval(this._timeInterval); this._timeInterval = null; }
     document.getElementById('micTimerDisplay').style.display = 'none';
     document.getElementById('btnMicTimer').style.display = 'none';
   },
@@ -843,34 +574,22 @@ const speech = {
       return;
     }
     if (this.listening) return;
-    
     this.currentWord = word;
     this.listening = true;
-    
     document.getElementById('btnMic').classList.add('listening');
     document.getElementById('bubbleStopBtn').style.display = 'inline-block';
     document.getElementById('bubbleInput').disabled = true;
     document.getElementById('bubbleCheckBtn').disabled = true;
-    
     this.setStatus('listening', '🎧', 'Слушаю... Произнесите слово');
-    
     this.startMicTimer();
-    
-    try {
-      this.recognition.start();
-    } catch (e) {
-      console.error('Ошибка start():', e);
-    }
+    try { this.recognition.start(); } catch (e) { console.error('Ошибка start():', e); }
   },
   
   stopMicSession() {
     this.listening = false;
     this.stopMicTimer();
     this.stopRealVolumeMeter();
-    try {
-      if (this.recognition) this.recognition.stop();
-    } catch (e) {}
-    
+    try { if (this.recognition) this.recognition.stop(); } catch (e) {}
     document.getElementById('btnMic').classList.remove('listening');
     document.getElementById('bubbleStopBtn').style.display = 'none';
     document.getElementById('bubbleInput').disabled = false;
@@ -881,7 +600,6 @@ const speech = {
     if (!this.currentWord) return;
     const correct = this.currentWord.english.toLowerCase().replace(/[.,!?]/g, '').trim();
     const s = spoken.replace(/[.,!?]/g, '').trim();
-    
     if (s === correct || s.includes(correct) || this.calculateSimilarity(s, correct) > 0.8) {
       this.handleCorrect();
     } else {
@@ -917,14 +635,11 @@ const speech = {
     setTimeout(() => document.getElementById('btnMic').classList.remove('success'), 1000);
     this.setStatus('result-ok', '✅', `Верно! "${this.currentWord.english}"`);
     showFeedback('✓ Верно!', 'ok');
-    
     if (state.activeBarrier !== null) {
       state.barriers[state.activeBarrier].passed = true;
       state.activeBarrier = null;
     }
-    setTimeout(() => {
-      document.getElementById('speechBubble').classList.remove('show');
-    }, 1500);
+    setTimeout(() => { document.getElementById('speechBubble').classList.remove('show'); }, 1500);
     updateProgress();
     checkAllBarriersPassed();
   },
@@ -938,10 +653,7 @@ const speech = {
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    if (speech.listening) {
-      speech.stopMicSession();
-      speech._wasListeningBeforeHide = true;
-    }
+    if (speech.listening) { speech.stopMicSession(); speech._wasListeningBeforeHide = true; }
   } else {
     if (speech._wasListeningBeforeHide && state.activeBarrier !== null) {
       const barrier = state.barriers[state.activeBarrier];
@@ -975,7 +687,7 @@ function applyTheme(themeConfig) {
   state.themeConfig = themeConfig;
 }
 
-// НОВОЕ v010: адаптивная загрузка уровня
+// ============ ГЛАВНОЕ ИЗМЕНЕНИЕ v011: карта на паттернах ============
 async function loadLevel(classNum, quarter, sublevelId = 0) {
   state.classNum = classNum;
   state.quarter = quarter;
@@ -989,126 +701,96 @@ async function loadLevel(classNum, quarter, sublevelId = 0) {
   document.getElementById('progress').textContent = '0';
   document.getElementById('total').textContent = '0';
   
-  const mapData = englishDB.getMap(classNum, quarter, sublevelId);
+  // Слова берём из БАЗЫ — их всегда 10 на четверть
+  const words = englishDB.getWordsByQuarter(classNum, quarter);
+  if (words.length === 0) {
+    alert('Нет слов для этого класса/четверти!');
+    return;
+  }
   
-  if (mapData) {
-    applyTheme(mapData.themeConfig);
-    const layout = mapData.layout;
-    
-    state.worldWidth = layout.width;
-    state.finishX = layout.finishX;
-    
-    // АДАПТИВНЫЕ КООРДИНАТЫ
-    const groundY = canvas.height - 60;
-    const barrierY = canvas.height - 200;
-    
-    // Платформы: y — смещение от земли (0 = земля, отрицательное = выше)
-    state.platforms = (layout.platforms || []).map(p => {
-      let y;
-      if (p.isGround) {
-        y = canvas.height - p.h;
-      } else {
-        y = groundY + p.y; // p.y отрицательный = выше земли
-      }
-      return {
-        x: p.x,
-        y: y,
+  const mapData = englishDB.getMap(classNum, quarter, sublevelId);
+  applyTheme(mapData ? mapData.themeConfig : null);
+  
+  // Параметры карты (или дефолтные)
+  const layout = mapData ? mapData.layout : {};
+  const startX = layout.startX || 100;
+  const firstBarrierX = layout.firstBarrierX || 450;
+  const spacing = layout.barrierSpacing || 420;
+  const finishOffset = layout.finishOffset || 280;
+  const pattern = layout.platformPattern || [
+    {dx: -140, dy: -110, w: 110, h: 20},
+    {dx: 140, dy: -170, w: 100, h: 20}
+  ];
+  const decoSpacing = layout.decorationSpacing || 320;
+  
+  const groundY = canvas.height - 60;
+  const barrierY = canvas.height - 200;
+  const count = words.length; // ← 10 барьеров автоматически
+  
+  // Мир и финиш считаются ОТ числа барьеров
+  const lastBarrierX = firstBarrierX + (count - 1) * spacing;
+  state.finishX = lastBarrierX + finishOffset;
+  state.worldWidth = state.finishX + 300;
+  
+  // Земля
+  state.platforms = [
+    { x: 0, y: groundY, w: state.worldWidth, h: 60, color: state.themeConfig.groundColor }
+  ];
+  
+  // Барьеры — по одному на каждое слово
+  state.barriers = words.map((word, i) => ({
+    x: firstBarrierX + i * spacing,
+    y: barrierY,
+    w: 20,
+    h: 140,
+    word: word,
+    passed: false,
+    color: state.themeConfig.barrierColor
+  }));
+  
+  // Платформы — паттерн повторяется у каждого барьера
+  words.forEach((_, i) => {
+    const bx = firstBarrierX + i * spacing;
+    pattern.forEach(p => {
+      state.platforms.push({
+        x: bx + p.dx,
+        y: groundY + p.dy,
         w: p.w,
         h: p.h,
         color: p.color || state.themeConfig.platformColor
-      };
+      });
     });
-    
-    // Декорации
-    state.decorations = (layout.decorations || []).map(d => ({
-      x: d.x,
-      y: d.y,
-      type: d.type,
-      size: d.size
-    }));
-    
-    // Барьеры: фиксированная высота от земли
-    const words = englishDB.getWordsByQuarter(classNum, quarter);
-    state.barriers = (layout.barriers || []).map(b => ({
-      x: b.x,
-      y: barrierY,
-      w: 20,
-      h: 140,
-      word: words[b.wordIndex] || words[0],
-      passed: false,
-      color: state.themeConfig.barrierColor
-    }));
-    
-    player.x = layout.startX || 100;
-    player.y = groundY - 60;
-  } else {
-    applyTheme(null);
-    generateProceduralLevel(classNum, quarter);
-    player.x = 100;
-    player.y = canvas.height - 200;
+  });
+  
+  // Декорации
+  state.decorations = [];
+  for (let x = 100; x < state.worldWidth; x += decoSpacing) {
+    state.decorations.push({
+      x: x + Math.random() * 80,
+      y: Math.random() * 150 + 50,
+      type: 'cloud',
+      size: Math.random() * 25 + 25
+    });
   }
   
-  state.totalBarriers = state.barriers.length;
+  state.totalBarriers = count;
   state.activeBarrier = null;
   state.playerWasNearBarrier = false;
   state.allBarriersPassed = false;
   state.finishReached = false;
+  
+  player.x = startX;
+  player.y = groundY - 60;
   player.vx = 0;
   player.vy = 0;
   state.camera.x = 0;
   
   document.getElementById('total').textContent = state.totalBarriers;
-  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Дойдите до FINISH`;
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Барьеров: ${count} · Дойдите до FINISH`;
   updateProgress();
   state.running = true;
-}
-
-function generateProceduralLevel(classNum, quarter) {
-  const words = englishDB.getWordsByQuarter(classNum, quarter);
-  if (words.length === 0) return;
-
-  state.barriers = [];
-  state.platforms = [];
-  state.decorations = [];
-
-  const barrierSpacing = 400;
-  state.worldWidth = words.length * barrierSpacing + 800;
-  state.finishX = state.worldWidth - 200;
-
-  state.platforms.push({ x: 0, y: canvas.height - 60, w: state.worldWidth, h: 60, color: state.themeConfig.groundColor });
-
-  for (let i = 0; i < words.length; i++) {
-    const x = 300 + i * barrierSpacing;
-    if (i % 2 === 0) {
-      state.platforms.push({ x: x + 100, y: canvas.height - 180, w: 120, h: 20, color: state.themeConfig.platformColor });
-    } else {
-      state.platforms.push({ x: x + 150, y: canvas.height - 220, w: 100, h: 20, color: state.themeConfig.platformColor });
-      state.platforms.push({ x: x + 50, y: canvas.height - 150, w: 80, h: 20, color: state.themeConfig.platformColor });
-    }
-  }
-
-  words.forEach((word, i) => {
-    state.barriers.push({
-      x: 500 + i * barrierSpacing,
-      y: canvas.height - 200,
-      w: 20,
-      h: 140,
-      word: word,
-      passed: false,
-      color: state.themeConfig.barrierColor,
-    });
-  });
-
-  for (let i = 0; i < state.worldWidth / 200; i++) {
-    state.decorations.push({
-      x: i * 200 + Math.random() * 100,
-      y: Math.random() * 200 + 50,
-      type: 'cloud',
-      size: Math.random() * 30 + 20,
-    });
-  }
-
-  state.totalBarriers = words.length;
+  
+  console.log(`🗺️ Уровень: ${count} барьеров, мир ${state.worldWidth}px, финиш на ${state.finishX}px`);
 }
 
 function updateProgress() {
@@ -1123,9 +805,7 @@ function checkAllBarriersPassed() {
   if (passed >= state.totalBarriers && !state.allBarriersPassed) {
     state.allBarriersPassed = true;
     showFeedback('🏁 Все барьеры пройдены!', 'ok');
-    setTimeout(() => {
-      showFeedback('Идите к FINISH →', 'ok');
-    }, 1500);
+    setTimeout(() => { showFeedback('Идите к FINISH →', 'ok'); }, 1500);
   }
 }
 
@@ -1133,12 +813,10 @@ function requestFinish(early = false) {
   const passed = state.barriers.filter(b => b.passed).length;
   const total = state.totalBarriers;
   const allPassed = passed >= total;
-  
   const modal = document.getElementById('confirmModal');
   const title = document.getElementById('confirmTitle');
   const stats = document.getElementById('confirmStats');
   const warning = document.getElementById('confirmWarning');
-  
   if (early && !allPassed) {
     title.textContent = '⚠️ Завершить досрочно?';
     warning.style.display = 'block';
@@ -1147,26 +825,13 @@ function requestFinish(early = false) {
     title.textContent = '🏁 Завершить уровень?';
     warning.style.display = 'none';
   }
-  
   const accuracy = state.errors === 0 ? 100 : Math.round(((total - state.errors) / Math.max(total, 1)) * 100);
-  stats.innerHTML = `
-    <b>⭐ Очки:</b> ${state.score}<br>
-    <b>📋 Барьеры:</b> ${passed}/${total}<br>
-    <b>❌ Ошибки:</b> ${state.errors}<br>
-    <b>🎯 Точность:</b> ${accuracy}%
-  `;
-  
+  stats.innerHTML = `<b>⭐ Очки:</b> ${state.score}<br><b>📋 Барьеры:</b> ${passed}/${total}<br><b>❌ Ошибки:</b> ${state.errors}<br><b>🎯 Точность:</b> ${accuracy}%`;
   modal.classList.add('show');
 }
 
-function confirmFinish() {
-  document.getElementById('confirmModal').classList.remove('show');
-  winLevel();
-}
-
-function cancelFinish() {
-  document.getElementById('confirmModal').classList.remove('show');
-}
+function confirmFinish() { document.getElementById('confirmModal').classList.remove('show'); winLevel(); }
+function cancelFinish() { document.getElementById('confirmModal').classList.remove('show'); }
 
 const sublevels = [
   { id: 0, name: 'Ознакомление', desc: 'Пройдите барьеры', icon: '🚪', available: true },
@@ -1180,12 +845,10 @@ function showSublevelMenu() {
   const grid = document.getElementById('sublevelGrid');
   const title = document.getElementById('sublevelTitle');
   const subtitle = document.getElementById('sublevelSubtitle');
-  
   const classNum = document.getElementById('classSelect').value;
   const quarter = document.getElementById('quarterSelect').value;
   title.textContent = `Выберите подуровень`;
   subtitle.textContent = `Класс ${classNum} · Четверть ${quarter}`;
-  
   grid.innerHTML = '';
   sublevels.forEach(sl => {
     const card = document.createElement('div');
@@ -1205,7 +868,6 @@ function showSublevelMenu() {
     }
     grid.appendChild(card);
   });
-  
   menu.classList.add('show');
 }
 
@@ -1220,18 +882,12 @@ function startGame(classNum, quarter) {
 function isPlayerNearBarrier(player, barrier, maxDistance) {
   const yOverlap = !(player.y + player.h < barrier.y || player.y > barrier.y + barrier.h);
   if (!yOverlap) return false;
-  
   const playerRight = player.x + player.w;
   const playerLeft = player.x;
   const barrierLeft = barrier.x;
   const barrierRight = barrier.x + barrier.w;
-  
-  if (playerRight <= barrierLeft) {
-    return (barrierLeft - playerRight) <= maxDistance;
-  }
-  if (playerLeft >= barrierRight) {
-    return (playerLeft - barrierRight) <= maxDistance;
-  }
+  if (playerRight <= barrierLeft) return (barrierLeft - playerRight) <= maxDistance;
+  if (playerLeft >= barrierRight) return (playerLeft - barrierRight) <= maxDistance;
   return true;
 }
 
@@ -1246,11 +902,7 @@ function updatePlayer() {
   if (Math.abs(player.vx) > PHYS.maxSpeed) player.vx = Math.sign(player.vx) * PHYS.maxSpeed;
   if (Math.abs(player.vx) < 0.1) player.vx = 0;
 
-  if (input.jump && player.onGround) {
-    player.vy = -PHYS.jumpPower;
-    player.onGround = false;
-  }
-
+  if (input.jump && player.onGround) { player.vy = -PHYS.jumpPower; player.onGround = false; }
   player.vy += PHYS.gravity;
   if (player.vy > 15) player.vy = 15;
 
@@ -1262,7 +914,6 @@ function updatePlayer() {
       player.vx = 0;
     }
   }
-  
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.passed) continue;
@@ -1277,10 +928,7 @@ function updatePlayer() {
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.passed) continue;
-    if (isPlayerNearBarrier(player, b, 50)) {
-      nearBarrier = i;
-      break;
-    }
+    if (isPlayerNearBarrier(player, b, 50)) { nearBarrier = i; break; }
   }
   
   const isNear = nearBarrier !== null;
@@ -1289,30 +937,21 @@ function updatePlayer() {
   if (isNear && !wasNear) {
     state.activeBarrier = nearBarrier;
     showSpeechBubble(state.barriers[nearBarrier]);
-    
     if (state.autostartTimer) clearTimeout(state.autostartTimer);
     state.autostartTimer = setTimeout(() => {
       if (state.activeBarrier === nearBarrier) {
         const barrier = state.barriers[nearBarrier];
-        if (barrier && !barrier.passed) {
-          speech.startMicSession(barrier.word);
-        }
+        if (barrier && !barrier.passed) speech.startMicSession(barrier.word);
       }
     }, AUTOSTART_DELAY);
   }
   else if (!isNear && wasNear) {
-    if (state.autostartTimer) {
-      clearTimeout(state.autostartTimer);
-      state.autostartTimer = null;
-    }
-    if (speech.listening) {
-      speech.stopMicSession();
-    }
+    if (state.autostartTimer) { clearTimeout(state.autostartTimer); state.autostartTimer = null; }
+    if (speech.listening) speech.stopMicSession();
     state.activeBarrier = null;
     document.getElementById('speechBubble').classList.remove('show');
     state.playerWasNearBarrier = false;
   }
-  
   state.playerWasNearBarrier = isNear;
 
   player.y += player.vy;
@@ -1329,14 +968,8 @@ function updatePlayer() {
   if (player.y > canvas.height) {
     state.lives--;
     document.getElementById('lives').textContent = state.lives;
-    if (state.lives <= 0) {
-      alert('Игра окончена!');
-      location.reload();
-    } else {
-      player.x = 100;
-      player.y = canvas.height - 200;
-      player.vy = 0;
-    }
+    if (state.lives <= 0) { alert('Игра окончена!'); location.reload(); }
+    else { player.x = 100; player.y = canvas.height - 200; player.vy = 0; }
   }
 
   if (!state.finishReached && player.x >= state.finishX - 30) {
@@ -1376,8 +1009,7 @@ document.getElementById('bubbleStopBtn').addEventListener('click', () => {
   }
 });
 document.getElementById('bubbleStopBtn').addEventListener('touchend', (e) => {
-  e.preventDefault();
-  document.getElementById('bubbleStopBtn').click();
+  e.preventDefault(); document.getElementById('bubbleStopBtn').click();
 }, { passive: false });
 
 document.getElementById('btnMic').addEventListener('click', () => {
@@ -1385,15 +1017,11 @@ document.getElementById('btnMic').addEventListener('click', () => {
   if (state.activeBarrier === null) return;
   const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
-  if (speech.listening) {
-    speech.stopMicSession();
-  } else {
-    speech.startMicSession(barrier.word);
-  }
+  if (speech.listening) speech.stopMicSession();
+  else speech.startMicSession(barrier.word);
 });
 document.getElementById('btnMic').addEventListener('touchend', (e) => {
-  e.preventDefault();
-  document.getElementById('btnMic').click();
+  e.preventDefault(); document.getElementById('btnMic').click();
 }, { passive: false });
 
 document.getElementById('bubbleCheckBtn').addEventListener('click', () => {
@@ -1403,17 +1031,11 @@ document.getElementById('bubbleCheckBtn').addEventListener('click', () => {
   if (state.activeBarrier === null) return;
   const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
-  
   if (speech.listening) speech.stopMicSession();
-  
   const correct = barrier.word.english.toLowerCase().replace(/[.,!?]/g, '').trim();
   const s = word.replace(/[.,!?]/g, '').trim();
-  
-  if (s === correct || s.includes(correct) || speech.calculateSimilarity(s, correct) > 0.8) {
-    speech.handleCorrect();
-  } else {
-    speech.handleWrong();
-  }
+  if (s === correct || s.includes(correct) || speech.calculateSimilarity(s, correct) > 0.8) speech.handleCorrect();
+  else speech.handleWrong();
 });
 
 document.getElementById('bubbleInput').addEventListener('keydown', (e) => {
@@ -1446,12 +1068,8 @@ function render() {
     if (d.x < state.camera.x - 100 || d.x > state.camera.x + canvas.width + 100) continue;
     if (d.type === 'cloud') {
       ctx.fillStyle = 'rgba(255,255,255,0.8)';
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(d.x + d.size * 0.7, d.y + 5, d.size * 0.7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(d.x + d.size * 0.7, d.y + 5, d.size * 0.7, 0, Math.PI * 2); ctx.fill();
     }
   }
 
@@ -1466,10 +1084,7 @@ function render() {
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.x + b.w < state.camera.x || b.x > state.camera.x + canvas.width) continue;
-    
-    if (b.passed) {
-      ctx.globalAlpha = 0.3;
-    }
+    if (b.passed) ctx.globalAlpha = 0.3;
     if (i === state.activeBarrier) {
       ctx.fillStyle = '#FFD93D';
       ctx.fillRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
@@ -1508,22 +1123,14 @@ function render() {
   ctx.fillStyle = player.color;
   ctx.fillRect(player.x, player.y, player.w, player.h);
   ctx.fillStyle = '#FFD93D';
-  ctx.beginPath();
-  ctx.arc(player.x + player.w / 2, player.y - 10, 18, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(player.x + player.w / 2, player.y - 10, 18, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#000';
   const eo = player.facing > 0 ? 5 : -5;
-  ctx.beginPath();
-  ctx.arc(player.x + player.w / 2 + eo - 5, player.y - 12, 3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(player.x + player.w / 2 + eo + 5, player.y - 12, 3, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.beginPath(); ctx.arc(player.x + player.w / 2 + eo - 5, player.y - 12, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(player.x + player.w / 2 + eo + 5, player.y - 12, 3, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#000';
   ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(player.x + player.w / 2 + eo, player.y - 5, 6, 0, Math.PI);
-  ctx.stroke();
+  ctx.beginPath(); ctx.arc(player.x + player.w / 2 + eo, player.y - 5, 6, 0, Math.PI); ctx.stroke();
 
   ctx.restore();
 }
@@ -1538,18 +1145,14 @@ function showFeedback(text, type) {
 function winLevel() {
   state.running = false;
   document.getElementById('finalScore').textContent = state.score;
-  
   const stars = document.querySelectorAll('.star');
   stars.forEach(s => s.classList.remove('filled'));
   const starCount = state.errors === 0 ? 3 : state.errors <= 2 ? 2 : 1;
-  for (let i = 0; i < starCount; i++) {
-    stars[i].classList.add('filled');
-  }
+  for (let i = 0; i < starCount; i++) stars[i].classList.add('filled');
 
   const passed = state.barriers.filter(b => b.passed).length;
   const title = document.getElementById('winTitle');
   const text = document.getElementById('winText');
-  
   if (passed >= state.totalBarriers && state.finishReached) {
     title.textContent = '🎉 Уровень полностью пройден!';
     text.textContent = `Все ${state.totalBarriers} барьеров пройдены и FINISH достигнут!`;
@@ -1560,22 +1163,16 @@ function winLevel() {
     title.textContent = '⚠️ Уровень завершён досрочно';
     text.textContent = `Пройдено ${passed} из ${state.totalBarriers} барьеров.`;
   }
-
   document.getElementById('winScreen').style.display = 'flex';
 }
 
 function loop(timestamp) {
   if (!lastFrameTime) lastFrameTime = timestamp;
   const deltaTime = timestamp - lastFrameTime;
-  
   if (deltaTime >= FRAME_TIME) {
-    if (state.running) {
-      updatePlayer();
-      render();
-    }
+    if (state.running) { updatePlayer(); render(); }
     lastFrameTime = timestamp - (deltaTime % FRAME_TIME);
   }
-  
   requestAnimationFrame(loop);
 }
 
