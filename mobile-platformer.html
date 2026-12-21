@@ -6,13 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="screen-orientation" content="landscape">
-<title>Super English Mario v013</title>
+<title>Super English Mario v014</title>
 <link rel="stylesheet" href="css/mobile-platformer.css">
 </head>
 <body>
 <canvas id="gameCanvas"></canvas>
 
-<!-- ОВЕРЛЕЙ ПОВОРОТА v013 -->
 <div class="rotate-overlay" id="rotateOverlay">
   <div class="rotate-icon">📱</div>
   <h2>Поверните телефон</h2>
@@ -80,9 +79,9 @@
 </div>
 
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v013</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v014</span></h1>
   <p>Мобильный платформер с голосовым управлением</p>
-  <p style="font-size:14px; opacity:0.8;">📱 Поверните телефон горизонтально<br>✨ Уникальные карты для каждого класса<br>🏁 Дойдите до FINISH чтобы завершить уровень<br>⭐ Собирайте звёзды за прохождение!</p>
+  <p style="font-size:14px; opacity:0.8;">📱 Поверните телефон горизонтально<br>⚔️ 6 врагов в 6 секциях с пропастями<br>🏁 Дойдите до финиша, победив всех врагов<br>⭐ Собирайте звёзды за прохождение!</p>
   <select id="classSelect">
     <option value="2">2 класс — Знакомство</option>
     <option value="3">3 класс — Школа</option>
@@ -115,11 +114,8 @@
   <button id="nextBtn">➡️ К выбору подуровня</button>
 </div>
 
-<!-- БД и карты -->
 <script src="js/EnglishLearningDB.js"></script>
-<!-- Подуровень 1: Противники -->
 <script src="js/sublevel-enemies.js"></script>
-<!-- Логика игры -->
 <script src="js/mobile-platformer.js"></script>
 </body>
 </html>
