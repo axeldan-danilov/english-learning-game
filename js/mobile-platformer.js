@@ -1,6 +1,6 @@
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v012
-   v012: добавлен подуровень 1 — противники с заклинаниями
+   MOBILE PLATFORMER — Super English Mario v012.2
+   v012.2: система прогресса подуровней с localStorage
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -73,7 +73,7 @@ window.addEventListener('keydown', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
   if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = true;
-  if (e.code === 'KeyE') input.jump = true; // E тоже работает как взаимодействие
+  if (e.code === 'KeyE') input.jump = true;
 });
 window.addEventListener('keyup', e => {
   if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
@@ -369,6 +369,40 @@ function applyTheme(themeConfig) {
   state.themeConfig = themeConfig;
 }
 
+// ===== СИСТЕМА ПРОГРЕССА v012.2 =====
+function getProgressKey(classNum, quarter) {
+  return `english_progress_${classNum}_${quarter}`;
+}
+
+function getProgress(classNum, quarter) {
+  try {
+    const data = localStorage.getItem(getProgressKey(classNum, quarter));
+    if (data) return JSON.parse(data);
+  } catch (e) {}
+  return { completed: [], current: 0 };
+}
+
+function saveProgress(classNum, quarter, sublevelId) {
+  try {
+    const progress = getProgress(classNum, quarter);
+    if (!progress.completed.includes(sublevelId)) {
+      progress.completed.push(sublevelId);
+    }
+    progress.current = sublevelId + 1;
+    localStorage.setItem(getProgressKey(classNum, quarter), JSON.stringify(progress));
+    console.log(`💾 Прогресс сохранён: класс ${classNum}, четверть ${quarter}, подуровень ${sublevelId}`);
+  } catch (e) {
+    console.error('Ошибка сохранения прогресса:', e);
+  }
+}
+
+function isSublevelAvailable(classNum, quarter, sublevelId) {
+  if (sublevelId === 0) return true;
+  const progress = getProgress(classNum, quarter);
+  return progress.completed.includes(sublevelId - 1);
+}
+// ===== КОНЕЦ СИСТЕМЫ ПРОГРЕССА =====
+
 async function loadLevel(classNum, quarter, sublevelId = 0) {
   state.classNum = classNum;
   state.quarter = quarter;
@@ -522,11 +556,12 @@ function requestFinish(early = false) {
 function confirmFinish() { document.getElementById('confirmModal').classList.remove('show'); winLevel(); }
 function cancelFinish() { document.getElementById('confirmModal').classList.remove('show'); }
 
-const sublevels = [
-  { id: 0, name: 'Ознакомление', desc: 'Пройдите барьеры', icon: '🚪', available: true },
-  { id: 1, name: 'Противники', desc: 'Заклинания против врагов', icon: '⚔️', available: true },
-  { id: 2, name: 'Диалог-квест', desc: 'Постройте диалог', icon: '💬', available: false, soon: true },
-  { id: 3, name: 'Бонус', desc: 'Соберите все слова', icon: '⭐', available: false, soon: true },
+// ===== ШАБЛОН ПОДУРОВНЕЙ (без поля available) =====
+const sublevelsTemplate = [
+  { id: 0, name: 'Ознакомление', desc: 'Пройдите барьеры', icon: '🚪' },
+  { id: 1, name: 'Противники', desc: 'Заклинания против врагов', icon: '⚔️' },
+  { id: 2, name: 'Диалог-квест', desc: 'Постройте диалог', icon: '💬', soon: true },
+  { id: 3, name: 'Бонус', desc: 'Соберите все слова', icon: '⭐', soon: true },
 ];
 
 function showSublevelMenu() {
@@ -536,27 +571,49 @@ function showSublevelMenu() {
   const subtitle = document.getElementById('sublevelSubtitle');
   const classNum = document.getElementById('classSelect').value;
   const quarter = document.getElementById('quarterSelect').value;
+  
   title.textContent = `Выберите подуровень`;
   subtitle.textContent = `Класс ${classNum} · Четверть ${quarter}`;
+  
   grid.innerHTML = '';
-  sublevels.forEach(sl => {
+  
+  sublevelsTemplate.forEach(sl => {
+    const available = sl.soon ? false : isSublevelAvailable(classNum, quarter, sl.id);
+    const progress = getProgress(classNum, quarter);
+    const isCompleted = progress.completed.includes(sl.id);
+    
     const card = document.createElement('div');
-    card.className = 'sublevel-card' + (sl.available ? ' active' : ' locked');
+    card.className = 'sublevel-card' + (available ? ' active' : ' locked');
+    
+    let statusHtml = '';
+    if (sl.soon) {
+      statusHtml = '<div class="status soon">Скоро</div>';
+    } else if (isCompleted) {
+      statusHtml = '<div class="status done">✓ Пройдено</div>';
+    } else if (available) {
+      statusHtml = '<div class="status done">Доступно</div>';
+    } else {
+      statusHtml = '<div class="status soon">🔒 Пройдите предыдущий</div>';
+    }
+    
     card.innerHTML = `
       <div class="number">${sl.icon}</div>
       <div class="name">${sl.name}</div>
       <div class="desc" style="font-size:12px; opacity:0.8; margin-top:5px;">${sl.desc}</div>
-      ${sl.soon ? '<div class="status soon">Скоро</div>' : '<div class="status done">Доступно</div>'}
+      ${statusHtml}
     `;
-    if (sl.available) {
+    
+    if (available) {
       card.addEventListener('click', () => {
         state.sublevel = sl.id;
         menu.classList.remove('show');
         startGame(classNum, quarter);
       });
     }
+    
     grid.appendChild(card);
   });
+  
   menu.classList.add('show');
 }
 
@@ -584,7 +641,6 @@ let lastFrameTime = 0;
 const TARGET_FPS = 60;
 const FRAME_TIME = 1000 / TARGET_FPS;
 
-// Движение игрока (вынесено отдельно для подуровня 1)
 function updatePlayerMovement() {
   if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
   if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
@@ -593,7 +649,6 @@ function updatePlayerMovement() {
   if (Math.abs(player.vx) < 0.1) player.vx = 0;
 
   if (input.jump && player.onGround) {
-    // Для подуровня 1: если держим блок — бросаем, иначе прыгаем
     if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.playerHolding) {
       EnemiesSublevel.throwBlock();
       input.jump = false;
@@ -626,13 +681,12 @@ function updatePlayerMovement() {
     : state.worldWidth;
   if (player.x > worldWidth - player.w) player.x = worldWidth - player.w;
 
-  // Взаимодействие с блоками в подуровне 1
   if (state.sublevel === 1 && window.EnemiesSublevel && input.jump) {
     input.jump = false;
     EnemiesSublevel.state.blocks.forEach((block, i) => {
       if (block.taken || block.thrown) return;
       const dist = Math.hypot(player.x - block.x, player.y - block.y);
-      if (dist < 80) {
+      if (dist < 90) {
         EnemiesSublevel.interactWithBlock(i);
       }
     });
@@ -640,14 +694,12 @@ function updatePlayerMovement() {
 }
 
 function updatePlayer() {
-  // Для подуровня 1 — используем отдельную логику
   if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.running) {
     EnemiesSublevel.update();
     updatePlayerMovement();
     return;
   }
   
-  // Оригинальная логика для подуровня 0
   if (input.left) { player.vx -= PHYS.accel; player.facing = -1; }
   if (input.right) { player.vx += PHYS.accel; player.facing = 1; }
   player.vx *= PHYS.friction;
@@ -780,6 +832,24 @@ document.getElementById('bubbleCheckBtn').addEventListener('click', () => {
   const inputEl = document.getElementById('bubbleInput');
   const word = inputEl.value.toLowerCase().trim();
   if (!word) return;
+
+  // ===== ПОДУРОВЕНЬ 1: текстовый ввод заклинания =====
+  if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.currentBlock) {
+    const block = EnemiesSublevel.state.currentBlock;
+    const correct = block.expectedWord.english.toLowerCase().trim();
+    if (word === correct || word.includes(correct)) {
+      EnemiesSublevel.onWordRecognized(block.expectedWord);
+    } else {
+      EnemiesSublevel.state.errors++;
+      EnemiesSublevel.state.currentBlock = null;
+      EnemiesSublevel.hideBubble();
+      showFeedback('✗ Неверно!', 'bad');
+    }
+    if (speech.listening) speech.stopMicSession();
+    return;
+  }
+  // ====================================================
+
   if (state.activeBarrier === null) return;
   const barrier = state.barriers[state.activeBarrier];
   if (!barrier || barrier.passed) return;
@@ -845,13 +915,11 @@ function resetGame() {
 }
 
 function render() {
-  // Для подуровня 1 — рендерим его
   if (state.sublevel === 1 && window.EnemiesSublevel && EnemiesSublevel.state.running) {
     EnemiesSublevel.render();
     return;
   }
   
-  // Оригинальный рендер для подуровня 0
   const skyColors = state.themeConfig ? state.themeConfig.skyGradient : ['#87CEEB', '#E0F6FF'];
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
   sky.addColorStop(0, skyColors[0]);
@@ -961,6 +1029,13 @@ function winLevel() {
     title.textContent = '⚠️ Уровень завершён досрочно';
     text.textContent = `Пройдено ${passed} из ${state.totalBarriers} барьеров.`;
   }
+  
+  // ===== СОХРАНЯЕМ ПРОГРЕСС =====
+  if (passed >= state.totalBarriers && state.finishReached) {
+    saveProgress(state.classNum, state.quarter, state.sublevel);
+  }
+  // ================================
+  
   document.getElementById('winScreen').style.display = 'flex';
 }
 
