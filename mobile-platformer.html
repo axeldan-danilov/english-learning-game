@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Super English Mario v007</title>
+<title>Super English Mario v009</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { 
@@ -22,7 +22,6 @@ html, body {
   background:linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
   will-change: contents;
 }
-/* Тач-контролы */
 .touch-controls {
   position:fixed;
   bottom:20px;
@@ -91,7 +90,6 @@ html, body {
   0%,100% { transform:scale(1); }
   50% { transform:scale(1.1); }
 }
-/* HUD */
 .hud {
   position:fixed;
   top:10px;
@@ -108,7 +106,18 @@ html, body {
 .hud .task { color:#333; margin-top:4px; font-size:13px; }
 .hud .progress { margin-top:6px; background:#e0e0e0; border-radius:6px; height:8px; overflow:hidden; }
 .hud .progress-fill { height:100%; background:linear-gradient(90deg,#667eea,#764ba2); transition:width 0.3s; }
-/* Экраны */
+.hud .finish-btn {
+  margin-top:8px;
+  padding:8px 16px;
+  font-size:13px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(135deg,#f44336,#c62828);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+.hud .finish-btn:active { transform:scale(0.95); }
 .screen {
   position:fixed;
   inset:0;
@@ -146,7 +155,6 @@ html, body {
   box-shadow:0 5px 20px rgba(0,0,0,0.3);
 }
 .screen button:active { transform:scale(0.95); }
-/* Обратная связь */
 .feedback {
   position:fixed;
   top:50%;
@@ -163,7 +171,6 @@ html, body {
 .feedback.show { opacity:1; }
 .feedback.ok { color:#00ff88; }
 .feedback.bad { color:#ff4466; }
-/* Голосовой барьер */
 .speech-bubble {
   position:fixed;
   top:50%;
@@ -187,9 +194,6 @@ html, body {
 .speech-bubble .word { font-size:32px; font-weight:bold; color:#333; margin-bottom:8px; }
 .speech-bubble .hint { font-size:14px; color:#666; margin-bottom:15px; }
 
-/* ===== СТИЛИ v007 ===== */
-
-/* Полоска громкости */
 .volume-bar {
   width: 100%;
   height: 10px;
@@ -207,7 +211,6 @@ html, body {
   transition: width 0.1s linear;
 }
 
-/* Таймер в bubble */
 .mic-timer-display {
   display: flex;
   align-items: center;
@@ -233,7 +236,6 @@ html, body {
   50% { transform: scale(1.2); }
 }
 
-/* Статусная строка */
 .status-row {
   display: flex;
   align-items: center;
@@ -252,7 +254,6 @@ html, body {
 .status-row.result-bad { color: #f44336; font-weight: bold; font-size:16px; }
 .status-row.timeout { color: #ff9800; font-weight: bold; }
 
-/* Спиннер анализа */
 .spinner {
   display: inline-block;
   width: 18px;
@@ -266,7 +267,6 @@ html, body {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Кнопка действия в bubble */
 .action-btn {
   padding: 12px 24px;
   font-size: 16px;
@@ -283,7 +283,6 @@ html, body {
   opacity: 0.5;
   cursor: not-allowed;
 }
-/* ===== КОНЕЦ СТИЛЕЙ ===== */
 
 .text-input {
   width: 100%;
@@ -311,23 +310,148 @@ html, body {
 }
 .check-btn:active { transform: scale(0.95); }
 .divider { margin: 15px 0; color: #999; font-size: 13px; }
-/* Звёзды */
 .stars { font-size: 40px; margin: 15px 0; }
 .star { color: #ddd; }
 .star.filled { color: #FFD93D; }
+
+/* ===== НОВЫЕ СТИЛИ v009 ===== */
+
+/* Модалка подтверждения завершения */
+.confirm-modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:300;
+  padding:20px;
+}
+.confirm-modal.show { display:flex; }
+.confirm-box {
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  max-width:400px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+.confirm-box h2 { color:#333; margin-bottom:15px; font-size:24px; }
+.confirm-box .stats {
+  background:#f5f5f5;
+  border-radius:12px;
+  padding:15px;
+  margin:15px 0;
+  font-size:16px;
+  line-height:1.8;
+  color:#333;
+}
+.confirm-box .stats b { color:#667eea; }
+.confirm-box .warning {
+  color:#ff9800;
+  font-size:14px;
+  margin:10px 0;
+}
+.confirm-box .buttons {
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:20px;
+}
+.confirm-box .btn-cancel {
+  padding:12px 24px;
+  border-radius:50px;
+  border:none;
+  background:#e0e0e0;
+  color:#333;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.confirm-box .btn-confirm {
+  padding:12px 24px;
+  border-radius:50px;
+  border:none;
+  background:linear-gradient(135deg,#4CAF50,#2e7d32);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.confirm-box .btn-cancel:active,
+.confirm-box .btn-confirm:active { transform:scale(0.95); }
+
+/* Меню подуровней */
+.sublevel-menu {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  padding:20px;
+  z-index:250;
+}
+.sublevel-menu.show { display:flex; }
+.sublevel-menu h2 { font-size:28px; margin-bottom:20px; }
+.sublevel-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  max-width:400px;
+  width:100%;
+  margin:20px 0;
+}
+.sublevel-card {
+  background:rgba(255,255,255,0.1);
+  border:2px solid rgba(255,255,255,0.3);
+  border-radius:15px;
+  padding:20px 15px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.sublevel-card:active { transform:scale(0.95); }
+.sublevel-card.active {
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  border-color:#FFD93D;
+}
+.sublevel-card.locked {
+  opacity:0.5;
+  cursor:not-allowed;
+}
+.sublevel-card .number { font-size:32px; font-weight:bold; margin-bottom:5px; }
+.sublevel-card .name { font-size:14px; opacity:0.9; }
+.sublevel-card .status { font-size:12px; opacity:0.7; margin-top:5px; }
+.sublevel-card .status.soon { color:#FFD93D; }
+.sublevel-card .status.done { color:#00ff88; }
+.sublevel-menu .back-btn {
+  margin-top:20px;
+  padding:12px 30px;
+  border-radius:50px;
+  border:none;
+  background:rgba(255,255,255,0.2);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+/* ===== КОНЕЦ НОВЫХ СТИЛЕЙ ===== */
 </style>
 </head>
 <body>
 <canvas id="gameCanvas"></canvas>
 
-<!-- HUD -->
 <div class="hud" id="hud" style="display:none;">
   <div class="score">⭐ <span id="score">0</span> | ❤️ <span id="lives">3</span> | 📋 <span id="progress">0</span>/<span id="total">0</span></div>
   <div class="task" id="task">Загрузка...</div>
   <div class="progress"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <!-- НОВАЯ КНОПКА v009 -->
+  <button class="finish-btn" id="finishBtn">⏹ Завершить уровень</button>
 </div>
 
-<!-- Тач-контролы -->
 <div class="touch-controls" id="touchControls" style="display:none;">
   <div style="display:flex; gap:15px;">
     <div class="touch-btn" id="btnLeft">◀</div>
@@ -339,27 +463,22 @@ html, body {
   </div>
 </div>
 
-<!-- Обратная связь -->
 <div class="feedback" id="feedback"></div>
 
-<!-- Голосовой барьер v007 -->
 <div class="speech-bubble" id="speechBubble">
   <div class="word" id="bubbleWord">Слово</div>
   <div class="hint" id="bubbleHint">Переведите на английский</div>
   
-  <!-- Индикатор громкости -->
   <div class="volume-bar" id="volumeBar" style="display:none;">
     <div class="volume-fill" id="volumeFill"></div>
   </div>
   
-  <!-- Таймер микрофона -->
   <div class="mic-timer-display" id="micTimerDisplay" style="display:none;">
     <span>⏱️ Осталось:</span>
     <span class="timer-value" id="timerValue">15</span>
     <span>сек</span>
   </div>
   
-  <!-- Статусная строка -->
   <div class="status-row" id="statusRow">
     <span id="statusIcon">🎤</span>
     <span id="statusText">Микрофон запустится автоматически...</span>
@@ -375,11 +494,31 @@ html, body {
   <button class="check-btn" id="bubbleCheckBtn">✓ Проверить</button>
 </div>
 
-<!-- Стартовый экран -->
+<!-- НОВАЯ МОДАЛКА v009 -->
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-box">
+    <h2 id="confirmTitle">Завершить уровень?</h2>
+    <div class="stats" id="confirmStats"></div>
+    <div class="warning" id="confirmWarning" style="display:none;"></div>
+    <div class="buttons">
+      <button class="btn-cancel" id="btnCancelFinish">Продолжить</button>
+      <button class="btn-confirm" id="btnConfirmFinish">Завершить</button>
+    </div>
+  </div>
+</div>
+
+<!-- НОВОЕ МЕНЮ ПОДУРОВНЕЙ v009 -->
+<div class="sublevel-menu" id="sublevelMenu">
+  <h2 id="sublevelTitle">Выберите подуровень</h2>
+  <p id="sublevelSubtitle">Класс 2 · Четверть 1</p>
+  <div class="sublevel-grid" id="sublevelGrid"></div>
+  <button class="back-btn" id="backToClassSelect">← Назад к выбору класса</button>
+</div>
+
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v007</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v009</span></h1>
   <p>Мобильный платформер с голосовым управлением</p>
-  <p style="font-size:14px; opacity:0.8;">✨ Подойдите к барьеру — микрофон запустится сам<br>⏱️ У вас 15 секунд на ответ<br>🛑 Кнопка Стоп — остановить микрофон вручную</p>
+  <p style="font-size:14px; opacity:0.8;">✨ Подойдите к барьеру — микрофон запустится сам<br>⏱️ У вас 15 секунд на ответ<br>🛑 Кнопка Стоп — остановить микрофон вручную<br>🏁 Дойдите до FINISH чтобы завершить уровень</p>
   <select id="classSelect">
     <option value="2">2 класс — Знакомство</option>
     <option value="3">3 класс — Школа</option>
@@ -398,13 +537,12 @@ html, body {
     <option value="3">3 четверть</option>
     <option value="4">4 четверть</option>
   </select>
-  <button id="startBtn">🚀 Начать уровень</button>
+  <button id="startBtn">🚀 Выбрать подуровень</button>
   <p style="font-size:12px; margin-top:20px; opacity:0.7;">
     Управление: ◀▶ — движение, ▲ — прыжок
   </p>
 </div>
 
-<!-- Экран победы -->
 <div class="screen" id="winScreen" style="display:none;">
   <h1 id="winTitle">🎉 Уровень пройден!</h1>
   <div class="stars" id="starsDisplay">
@@ -412,25 +550,27 @@ html, body {
   </div>
   <p id="winText">Отличная работа!</p>
   <div style="font-size:20px; margin:15px;">⭐ Очки: <span id="finalScore">0</span></div>
-  <button id="nextBtn">➡️ Следующий уровень</button>
+  <button id="nextBtn">➡️ К выбору подуровня</button>
 </div>
 
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v007
-   Изменения:
-   - Автозапуск микрофона при подходе к барьеру (через 0.5 сек)
-   - Оптимизация производительности (убраны лаги)
-   - Кнопка "Стоп" вместо "Начать"
+   MOBILE PLATFORMER — Super English Mario v009
+   Изменения v009:
+   - Убрано автозавершение при прохождении всех барьеров
+   - Добавлена кнопка "Завершить уровень" в HUD
+   - Модалка подтверждения со статистикой
+   - Меню выбора подуровня после выбора четверти
+   - Финальная точка FINISH — достижение = завершение уровня
+   - Досрочное завершение с предупреждением о непройденных заданиях
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
-// ---------- НАСТРОЙКИ ----------
-const MIC_TIMEOUT = 15000; // 15 секунд на ответ
-const AUTOSTART_DELAY = 500; // задержка автозапуска (мс)
+const MIC_TIMEOUT = 15000;
+const AUTOSTART_DELAY = 500;
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -439,7 +579,6 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
-// ---------- ФИЗИКА ----------
 const PHYS = {
   gravity: 0.6,
   jumpPower: 13,
@@ -448,10 +587,10 @@ const PHYS = {
   friction: 0.85,
 };
 
-// ---------- СОСТОЯНИЕ ----------
 const state = {
   classNum: '2',
   quarter: '1',
+  sublevel: 0, // 0 = ознакомление
   score: 0,
   lives: 3,
   errors: 0,
@@ -465,10 +604,11 @@ const state = {
   totalBarriers: 0,
   activeBarrier: null,
   playerWasNearBarrier: false,
-  autostartTimer: null, // таймер автозапуска
+  autostartTimer: null,
+  allBarriersPassed: false, // НОВОЕ v009
+  finishReached: false,      // НОВОЕ v009
 };
 
-// ---------- ИГРОК ----------
 const player = {
   x: 100, y: 400, w: 40, h: 60,
   vx: 0, vy: 0,
@@ -477,7 +617,6 @@ const player = {
   color: '#FF6B6B',
 };
 
-// ---------- ВВОД ----------
 const input = { left: false, right: false, jump: false };
 
 function setupTouch(id, key) {
@@ -503,19 +642,16 @@ window.addEventListener('keyup', e => {
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = false;
 });
 
-// ---------- РАСПОЗНАВАНИЕ РЕЧИ v007 ----------
 const speech = {
   recognition: null,
   listening: false,
   currentWord: null,
   
-  // Анализатор громкости
   audioContext: null,
   analyser: null,
   _micStream: null,
   _volumeInterval: null,
   
-  // Таймеры
   _timeLeft: MIC_TIMEOUT / 1000,
   _timeInterval: null,
   
@@ -606,7 +742,6 @@ const speech = {
     }
   },
   
-  // ===== РЕАЛЬНЫЙ АНАЛИЗАТОР ГРОМКОСТИ (оптимизированный) =====
   startRealVolumeMeter() {
     if (!this.audioContext) {
       try {
@@ -628,7 +763,6 @@ const speech = {
       const dataArray = new Uint8Array(this.analyser.frequencyBinCount);
       document.getElementById('volumeBar').style.display = 'block';
       
-      // Оптимизация: обновляем реже (100мс вместо 50мс)
       this._volumeInterval = setInterval(() => {
         if (!this.analyser) return;
         this.analyser.getByteFrequencyData(dataArray);
@@ -667,7 +801,6 @@ const speech = {
     if (bar) bar.style.display = 'none';
   },
   
-  // ===== ТАЙМЕР МИКРОФОНА =====
   startMicTimer() {
     this._timeLeft = Math.ceil(MIC_TIMEOUT / 1000);
     this.updateTimerDisplay();
@@ -714,7 +847,6 @@ const speech = {
     document.getElementById('bubbleStopBtn').style.display = 'none';
   },
   
-  // ===== УПРАВЛЕНИЕ СЕССИЕЙ МИКРОФОНА =====
   startMicSession(word) {
     if (!this.recognition) {
       this.setStatus('result-bad', '⚠️', 'Голос недоступен. Введите вручную.');
@@ -725,7 +857,6 @@ const speech = {
     this.currentWord = word;
     this.listening = true;
     
-    // UI
     document.getElementById('btnMic').classList.add('listening');
     document.getElementById('bubbleStopBtn').style.display = 'inline-block';
     document.getElementById('bubbleInput').disabled = true;
@@ -733,10 +864,8 @@ const speech = {
     
     this.setStatus('listening', '🎧', 'Слушаю... Произнесите слово');
     
-    // Запускаем таймер
     this.startMicTimer();
     
-    // Запускаем распознавание
     try {
       this.recognition.start();
     } catch (e) {
@@ -746,19 +875,12 @@ const speech = {
   
   stopMicSession() {
     this.listening = false;
-    
-    // Останавливаем таймеры
     this.stopMicTimer();
-    
-    // Останавливаем анализатор
     this.stopRealVolumeMeter();
-    
-    // Останавливаем распознавание
     try {
       if (this.recognition) this.recognition.stop();
     } catch (e) {}
     
-    // Возвращаем UI
     document.getElementById('btnMic').classList.remove('listening');
     document.getElementById('bubbleStopBtn').style.display = 'none';
     document.getElementById('bubbleInput').disabled = false;
@@ -814,18 +936,16 @@ const speech = {
       document.getElementById('speechBubble').classList.remove('show');
     }, 1500);
     updateProgress();
-    checkWinCondition();
+    checkAllBarriersPassed(); // НОВОЕ v009
   },
   
   handleWrong() {
     state.errors++;
     this.setStatus('result-bad', '❌', `Неверно. Правильно: "${this.currentWord.english}"`);
     showFeedback('✗ Неверно', 'bad');
-    // Не останавливаем сессию — даём попробовать ещё раз, пока время есть
   }
 };
 
-// ---------- ОБРАБОТКА СВОРАЧИВАНИЯ ----------
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     if (speech.listening) {
@@ -844,14 +964,12 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// ---------- ЗАГРУЗКА БД ----------
 async function loadDB() {
   const ok = await englishDB.loadFromFile('data/english_db.json');
   if (!ok) { alert('Не удалось загрузить БД!'); return false; }
   return true;
 }
 
-// ---------- ГЕНЕРАЦИЯ УРОВНЯ ----------
 function generateLevel(classNum, quarter) {
   const words = englishDB.getWordsByQuarter(classNum, quarter);
   if (words.length === 0) return null;
@@ -900,6 +1018,8 @@ function generateLevel(classNum, quarter) {
   state.totalBarriers = words.length;
   state.activeBarrier = null;
   state.playerWasNearBarrier = false;
+  state.allBarriersPassed = false;
+  state.finishReached = false;
 
   player.x = 100;
   player.y = canvas.height - 200;
@@ -918,7 +1038,7 @@ function loadLevel(classNum, quarter) {
   document.getElementById('lives').textContent = '3';
   document.getElementById('progress').textContent = '0';
   document.getElementById('total').textContent = '0';
-  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Микрофон запустится автоматически`;
+  document.getElementById('task').textContent = `Класс ${classNum} · Четверть ${quarter} · Дойдите до FINISH`;
   generateLevel(classNum, quarter);
   document.getElementById('total').textContent = state.totalBarriers;
   updateProgress();
@@ -932,14 +1052,113 @@ function updateProgress() {
   document.getElementById('progress').textContent = passed;
 }
 
-function checkWinCondition() {
+// НОВОЕ v009: проверяем все барьеры, но НЕ завершаем уровень
+function checkAllBarriersPassed() {
   const passed = state.barriers.filter(b => b.passed).length;
-  if (passed >= state.totalBarriers) {
-    setTimeout(winLevel, 1000);
+  if (passed >= state.totalBarriers && !state.allBarriersPassed) {
+    state.allBarriersPassed = true;
+    showFeedback('🏁 Все барьеры пройдены!', 'ok');
+    setTimeout(() => {
+      showFeedback('Идите к FINISH →', 'ok');
+    }, 1500);
   }
 }
 
-// ---------- ПРОВЕРКА БЛИЗОСТИ ----------
+// НОВОЕ v009: завершение уровня с подтверждением
+function requestFinish(early = false) {
+  const passed = state.barriers.filter(b => b.passed).length;
+  const total = state.totalBarriers;
+  const allPassed = passed >= total;
+  
+  const modal = document.getElementById('confirmModal');
+  const title = document.getElementById('confirmTitle');
+  const stats = document.getElementById('confirmStats');
+  const warning = document.getElementById('confirmWarning');
+  
+  if (early && !allPassed) {
+    title.textContent = '⚠️ Завершить досрочно?';
+    warning.style.display = 'block';
+    warning.textContent = `Пройдено барьеров: ${passed} из ${total}. Непройдённые задания не будут засчитаны.`;
+  } else {
+    title.textContent = '🏁 Завершить уровень?';
+    warning.style.display = 'none';
+  }
+  
+  const accuracy = state.errors === 0 ? 100 : Math.round(((total - state.errors) / Math.max(total, 1)) * 100);
+  stats.innerHTML = `
+    <b>⭐ Очки:</b> ${state.score}<br>
+    <b>📋 Барьеры:</b> ${passed}/${total}<br>
+    <b>❌ Ошибки:</b> ${state.errors}<br>
+    <b>🎯 Точность:</b> ${accuracy}%
+  `;
+  
+  modal.classList.add('show');
+}
+
+function confirmFinish() {
+  document.getElementById('confirmModal').classList.remove('show');
+  winLevel();
+}
+
+function cancelFinish() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+// НОВОЕ v009: меню подуровней
+const sublevels = [
+  { id: 0, name: 'Ознакомление', desc: 'Пройдите барьеры', icon: '🚪', available: true },
+  { id: 1, name: 'Противники', desc: 'Заклинания против врагов', icon: '⚔️', available: false, soon: true },
+  { id: 2, name: 'Диалог-квест', desc: 'Постройте диалог', icon: '💬', available: false, soon: true },
+  { id: 3, name: 'Бонус', desc: 'Соберите все слова', icon: '⭐', available: false, soon: true },
+];
+
+function showSublevelMenu() {
+  const menu = document.getElementById('sublevelMenu');
+  const grid = document.getElementById('sublevelGrid');
+  const title = document.getElementById('sublevelTitle');
+  const subtitle = document.getElementById('sublevelSubtitle');
+  
+  const classNum = document.getElementById('classSelect').value;
+  const quarter = document.getElementById('quarterSelect').value;
+  title.textContent = `Выберите подуровень`;
+  subtitle.textContent = `Класс ${classNum} · Четверть ${quarter}`;
+  
+  grid.innerHTML = '';
+  sublevels.forEach(sl => {
+    const card = document.createElement('div');
+    card.className = 'sublevel-card' + (sl.available ? ' active' : ' locked');
+    card.innerHTML = `
+      <div class="number">${sl.icon}</div>
+      <div class="name">${sl.name}</div>
+      <div class="desc" style="font-size:12px; opacity:0.8; margin-top:5px;">${sl.desc}</div>
+      ${sl.soon ? '<div class="status soon">Скоро</div>' : '<div class="status done">Доступно</div>'}
+    `;
+    if (sl.available) {
+      card.addEventListener('click', () => {
+        state.sublevel = sl.id;
+        menu.classList.remove('show');
+        startGame(classNum, quarter);
+      });
+    }
+    grid.appendChild(card);
+  });
+  
+  menu.classList.add('show');
+}
+
+function startGame(classNum, quarter) {
+  speech.init();
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('hud').style.display = 'block';
+  document.getElementById('touchControls').style.display = 'flex';
+  loadLevel(classNum, quarter);
+}
+
+function checkWinCondition() {
+  // НОВОЕ v009: больше не автозавершаем
+  // Завершение только при достижении FINISH или через кнопку
+}
+
 function isPlayerNearBarrier(player, barrier, maxDistance) {
   const yOverlap = !(player.y + player.h < barrier.y || player.y > barrier.y + barrier.h);
   if (!yOverlap) return false;
@@ -958,7 +1177,6 @@ function isPlayerNearBarrier(player, barrier, maxDistance) {
   return true;
 }
 
-// ---------- ФИЗИКА (оптимизированная) ----------
 let lastFrameTime = 0;
 const TARGET_FPS = 60;
 const FRAME_TIME = 1000 / TARGET_FPS;
@@ -997,7 +1215,6 @@ function updatePlayer() {
     }
   }
   
-  // Proximity check
   let nearBarrier = null;
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
@@ -1011,12 +1228,10 @@ function updatePlayer() {
   const isNear = nearBarrier !== null;
   const wasNear = state.playerWasNearBarrier;
   
-  // Игрок ПОДОШЁЛ к барьеру — автозапуск
   if (isNear && !wasNear) {
     state.activeBarrier = nearBarrier;
     showSpeechBubble(state.barriers[nearBarrier]);
     
-    // Автозапуск микрофона через 0.5 сек
     if (state.autostartTimer) clearTimeout(state.autostartTimer);
     state.autostartTimer = setTimeout(() => {
       if (state.activeBarrier === nearBarrier) {
@@ -1027,7 +1242,6 @@ function updatePlayer() {
       }
     }, AUTOSTART_DELAY);
   }
-  // Игрок ОТОШЁЛ от барьера
   else if (!isNear && wasNear) {
     if (state.autostartTimer) {
       clearTimeout(state.autostartTimer);
@@ -1043,7 +1257,6 @@ function updatePlayer() {
   
   state.playerWasNearBarrier = isNear;
 
-  // Движение по Y
   player.y += player.vy;
   player.onGround = false;
   for (const p of state.platforms) {
@@ -1068,6 +1281,12 @@ function updatePlayer() {
     }
   }
 
+  // НОВОЕ v009: проверка достижения FINISH
+  if (!state.finishReached && player.x >= state.finishX - 30) {
+    state.finishReached = true;
+    requestFinish(false);
+  }
+
   const targetCameraX = player.x - canvas.width / 3;
   state.camera.x += (targetCameraX - state.camera.x) * 0.1;
   if (state.camera.x < 0) state.camera.x = 0;
@@ -1078,7 +1297,6 @@ function aabb(a, b) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-// ---------- ГОЛОСОВОЙ БАРЬЕР v007 ----------
 function showSpeechBubble(barrier) {
   document.getElementById('bubbleWord').textContent = barrier.word.translation;
   document.getElementById('bubbleHint').textContent = 'Переведите на английский';
@@ -1094,11 +1312,10 @@ function showSpeechBubble(barrier) {
   document.getElementById('speechBubble').classList.add('show');
 }
 
-// Кнопка Стоп в bubble
 document.getElementById('bubbleStopBtn').addEventListener('click', () => {
   if (speech.listening) {
     speech.stopMicSession();
-    speech.setStatus('listening', '🎤', 'Микрофон остановлен. Нажмите 🎤 в контролах для перезапуска');
+    speech.setStatus('listening', '🎤', 'Микрофон остановлен. Введите слово вручную.');
   }
 });
 document.getElementById('bubbleStopBtn').addEventListener('touchend', (e) => {
@@ -1106,7 +1323,6 @@ document.getElementById('bubbleStopBtn').addEventListener('touchend', (e) => {
   document.getElementById('bubbleStopBtn').click();
 }, { passive: false });
 
-// Кнопка микрофона в контролах (ручной запуск/остановка)
 document.getElementById('btnMic').addEventListener('click', () => {
   if (!state.running) return;
   if (state.activeBarrier === null) return;
@@ -1123,7 +1339,6 @@ document.getElementById('btnMic').addEventListener('touchend', (e) => {
   document.getElementById('btnMic').click();
 }, { passive: false });
 
-// Текстовый ввод
 document.getElementById('bubbleCheckBtn').addEventListener('click', () => {
   const inputEl = document.getElementById('bubbleInput');
   const word = inputEl.value.toLowerCase().trim();
@@ -1148,7 +1363,19 @@ document.getElementById('bubbleInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') document.getElementById('bubbleCheckBtn').click();
 });
 
-// ---------- РЕНДЕР (оптимизированный) ----------
+// НОВОЕ v009: кнопка завершения уровня
+document.getElementById('finishBtn').addEventListener('click', () => {
+  if (!state.running) return;
+  requestFinish(true);
+});
+document.getElementById('btnCancelFinish').addEventListener('click', cancelFinish);
+document.getElementById('btnConfirmFinish').addEventListener('click', confirmFinish);
+
+// НОВОЕ v009: кнопка "Назад" в меню подуровней
+document.getElementById('backToClassSelect').addEventListener('click', () => {
+  document.getElementById('sublevelMenu').classList.remove('show');
+});
+
 function render() {
   const sky = ctx.createLinearGradient(0, 0, 0, canvas.height);
   sky.addColorStop(0, '#87CEEB');
@@ -1159,7 +1386,6 @@ function render() {
   ctx.save();
   ctx.translate(-state.camera.x, 0);
 
-  // Декорации (рисуем только видимые)
   for (const d of state.decorations) {
     if (d.x < state.camera.x - 100 || d.x > state.camera.x + canvas.width + 100) continue;
     if (d.type === 'cloud') {
@@ -1173,7 +1399,6 @@ function render() {
     }
   }
 
-  // Платформы (рисуем только видимые)
   for (const p of state.platforms) {
     if (p.x + p.w < state.camera.x || p.x > state.camera.x + canvas.width) continue;
     ctx.fillStyle = p.color;
@@ -1182,7 +1407,6 @@ function render() {
     ctx.fillRect(p.x, p.y + p.h - 4, p.w, 4);
   }
 
-  // Барьеры (рисуем только видимые)
   for (let i = 0; i < state.barriers.length; i++) {
     const b = state.barriers[i];
     if (b.x + b.w < state.camera.x || b.x > state.camera.x + canvas.width) continue;
@@ -1203,16 +1427,30 @@ function render() {
     ctx.globalAlpha = 1;
   }
 
-  // Финиш
-  if (state.finishX >= state.camera.x && state.finishX <= state.camera.x + canvas.width) {
-    ctx.fillStyle = '#FFD93D';
+  // НОВОЕ v009: FINISH всегда виден, подсвечивается если все барьеры пройдены
+  if (state.finishX >= state.camera.x - 100 && state.finishX <= state.camera.x + canvas.width + 100) {
+    const finishColor = state.allBarriersPassed ? '#00ff88' : '#FFD93D';
+    ctx.fillStyle = finishColor;
     ctx.fillRect(state.finishX, canvas.height - 200, 60, 140);
+    // Флажок
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(state.finishX + 55, canvas.height - 200, 3, 140);
+    ctx.fillStyle = finishColor;
+    ctx.beginPath();
+    ctx.moveTo(state.finishX + 58, canvas.height - 200);
+    ctx.lineTo(state.finishX + 90, canvas.height - 185);
+    ctx.lineTo(state.finishX + 58, canvas.height - 170);
+    ctx.fill();
     ctx.fillStyle = '#333';
-    ctx.font = 'bold 20px Arial';
+    ctx.font = 'bold 16px Arial';
     ctx.fillText('FINISH', state.finishX + 30, canvas.height - 210);
+    if (state.allBarriersPassed) {
+      ctx.fillStyle = '#00c853';
+      ctx.font = 'bold 12px Arial';
+      ctx.fillText('✓ ОТКРЫТО', state.finishX + 30, canvas.height - 225);
+    }
   }
 
-  // Игрок
   ctx.fillStyle = player.color;
   ctx.fillRect(player.x, player.y, player.w, player.h);
   ctx.fillStyle = '#FFD93D';
@@ -1254,10 +1492,24 @@ function winLevel() {
     stars[i].classList.add('filled');
   }
 
+  const passed = state.barriers.filter(b => b.passed).length;
+  const title = document.getElementById('winTitle');
+  const text = document.getElementById('winText');
+  
+  if (passed >= state.totalBarriers && state.finishReached) {
+    title.textContent = '🎉 Уровень полностью пройден!';
+    text.textContent = `Все ${state.totalBarriers} барьеров пройдены и FINISH достигнут!`;
+  } else if (passed >= state.totalBarriers) {
+    title.textContent = '✅ Барьеры пройдены!';
+    text.textContent = `Все ${state.totalBarriers} барьеров пройдены, но FINISH не достигнут.`;
+  } else {
+    title.textContent = '⚠️ Уровень завершён досрочно';
+    text.textContent = `Пройдено ${passed} из ${state.totalBarriers} барьеров.`;
+  }
+
   document.getElementById('winScreen').style.display = 'flex';
 }
 
-// ---------- ИГРОВОЙ ЦИКЛ (оптимизированный) ----------
 function loop(timestamp) {
   if (!lastFrameTime) lastFrameTime = timestamp;
   const deltaTime = timestamp - lastFrameTime;
@@ -1273,40 +1525,16 @@ function loop(timestamp) {
   requestAnimationFrame(loop);
 }
 
-// ---------- СТАРТ ----------
+// НОВОЕ v009: кнопка "Выбрать подуровень" вместо "Начать уровень"
 document.getElementById('startBtn').addEventListener('click', async () => {
   const ok = await loadDB();
   if (!ok) return;
-  
-  const classNum = document.getElementById('classSelect').value;
-  const quarter = document.getElementById('quarterSelect').value;
-  
-  speech.init();
-  
-  document.getElementById('startScreen').style.display = 'none';
-  document.getElementById('hud').style.display = 'block';
-  document.getElementById('touchControls').style.display = 'flex';
-  
-  loadLevel(classNum, quarter);
+  showSublevelMenu();
 });
 
 document.getElementById('nextBtn').addEventListener('click', () => {
-  let q = parseInt(state.quarter) + 1;
-  if (q > 4) {
-    q = 1;
-    let c = parseInt(state.classNum) + 1;
-    if (c > 11) {
-      alert('Поздравляем! Вы прошли всю игру!');
-      location.reload();
-      return;
-    }
-    state.classNum = c.toString();
-    document.getElementById('classSelect').value = state.classNum;
-  }
-  state.quarter = q.toString();
-  document.getElementById('quarterSelect').value = state.quarter;
   document.getElementById('winScreen').style.display = 'none';
-  loadLevel(state.classNum, state.quarter);
+  showSublevelMenu();
 });
 
 requestAnimationFrame(loop);
