@@ -355,7 +355,7 @@ html, body {
 </div>
 
 <div class="screen" id="startScreen">
-  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v007.1</span></h1>
+  <h1>🏃 Super English Mario <span style="font-size:18px; opacity:0.7;">v007</span></h1>
   <p>Мобильный платформер с голосовым управлением</p>
   <p style="font-size:14px; opacity:0.8;">✨ Подойдите к барьеру — микрофон запустится сам<br>⏱️ У вас 15 секунд на ответ<br>🛑 Кнопка Стоп — остановить микрофон вручную</p>
   <select id="classSelect">
@@ -395,8 +395,8 @@ html, body {
 <script src="js/EnglishLearningDB.js"></script>
 <script>
 /* ============================================================
-   MOBILE PLATFORMER — Super English Mario v007 (с фиксом)
-   Фикс: убрана гонка условий после распознавания ответа
+   MOBILE PLATFORMER — Super English Mario v007 (фикс #2)
+   Фикс: правильная остановка микрофона после ответа
    ============================================================ */
 
 const canvas = document.getElementById('gameCanvas');
@@ -472,12 +472,12 @@ window.addEventListener('keyup', e => {
   if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') input.jump = false;
 });
 
-// ---------- РАСПОЗНАВАНИЕ РЕЧИ v007 + ФИКС ----------
+// ---------- РАСПОЗНАВАНИЕ РЕЧИ v007 (ФИКС #2) ----------
 const speech = {
   recognition: null,
   listening: false,
   currentWord: null,
-  _answerProcessed: false,  // ← НОВЫЙ ФЛАГ: ответ уже обработан
+  _correctAnswerGiven: false,  // ← НОВЫЙ ФЛАГ: правильный ответ дан
   
   audioContext: null,
   analyser: null,
@@ -506,11 +506,8 @@ const speech = {
       const transcript = last[0].transcript.toLowerCase().trim();
       
       if (last.isFinal) {
-        // ← ФИКС: помечаем ответ как обработанный ДО проверки
-        this._answerProcessed = true;
         this.setStatus('analyzing', '⏳', 'Проверяю ответ...');
-        // ← ФИКС: вызываем синхронно, без setTimeout
-        this.checkAnswer(transcript);
+        setTimeout(() => this.checkAnswer(transcript), 200);
       } else {
         this.setStatus('speaking', '💬', `Слышу: "${transcript}"`);
       }
@@ -521,8 +518,6 @@ const speech = {
     };
     
     this.recognition.onspeechend = () => {
-      // ← ФИКС: не показываем "Распознаю..." после ответа
-      if (this._answerProcessed) return;
       this.setStatus('analyzing', '⏳', 'Распознаю...');
     };
     
@@ -550,23 +545,34 @@ const speech = {
     };
     
     this.recognition.onend = () => {
-      // ← ФИКС: не перезапускаем, если ответ уже обработан
-      if (this._answerProcessed) {
+      // ← ФИКС: проверяем состояние барьера и флаг ответа
+      if (this._correctAnswerGiven) {
+        // Правильный ответ уже дан — не перезапускаем
+        this._correctAnswerGiven = false;
         this.listening = false;
+        this.currentWord = null;
         return;
       }
       
-      if (this.listening && state.activeBarrier !== null) {
-        const barrier = state.barriers[state.activeBarrier];
-        if (barrier && !barrier.passed && this._timeLeft > 0) {
-          setTimeout(() => {
-            try { this.recognition.start(); } catch(e) {}
-          }, 300);
-        }
-      } else {
+      // Если барьер пройден — не перезапускаем
+      if (state.activeBarrier === null) {
         this.listening = false;
-        document.getElementById('btnMic').classList.remove('listening');
-        this.stopRealVolumeMeter();
+        this.currentWord = null;
+        return;
+      }
+      
+      const barrier = state.barriers[state.activeBarrier];
+      if (!barrier || barrier.passed) {
+        this.listening = false;
+        this.currentWord = null;
+        return;
+      }
+      
+      // Перезапуск, если время ещё есть
+      if (this.listening && this._timeLeft > 0) {
+        setTimeout(() => {
+          try { this.recognition.start(); } catch(e) {}
+        }, 300);
       }
     };
     
@@ -703,7 +709,7 @@ const speech = {
     
     this.currentWord = word;
     this.listening = true;
-    this._answerProcessed = false;  // ← сброс флага
+    this._correctAnswerGiven = false;  // ← сброс флага
     
     document.getElementById('btnMic').classList.add('listening');
     document.getElementById('bubbleStopBtn').style.display = 'inline-block';
@@ -723,6 +729,7 @@ const speech = {
   
   stopMicSession() {
     this.listening = false;
+    this.currentWord = null;  // ← сброс текущего слова
     this.stopMicTimer();
     this.stopRealVolumeMeter();
     try {
@@ -768,6 +775,7 @@ const speech = {
   },
   
   handleCorrect() {
+    this._correctAnswerGiven = true;  // ← УСТАНАВЛИВАЕМ ФЛАГ
     this.stopMicSession();
     state.score += 10;
     document.getElementById('score').textContent = state.score;
